@@ -786,6 +786,45 @@ body.w-mu .panel h2, body.w-mu .panel h3, body.w-mu .nfig h3{max-width:none; tex
 body.w-mu .panel p, body.w-mu .nfig > p, body.w-mu figcaption, body.w-mu .files, body.w-mu .idea-day, body.w-mu .lim, body.w-mu .chat-row > p{max-width:none!important}
 /* 11-19: until there is audio and pictures, the plan reads as short labelled strips, not tall empty boxes */
 body.w-mu .slot, body.w-mu .grid2 .slot, body.w-mu .ptl .media .slot{aspect-ratio:auto; min-height:120px; padding:20px 24px}
+/* 12-01: the music page gets real figures, clip players and "Coming" lines instead of placeholder boxes.
+   Same rules as the figures: thin rules, one accent, dashed = not done yet. */
+.mu-songs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px; margin:22px 0 0}
+.mu-songs h3{margin:0 0 4px; font:400 24px/1.2 var(--display)}
+.mu-h3{margin:44px 0 6px; font:400 22px/1.2 var(--display)}
+.panel h2.mu-h2b{margin-top:64px}
+body.w-mu .ptl .what p + p{margin-top:8px!important}
+.mu-meta{font-size:13px; color:var(--w-muted); margin:0 0 12px!important}
+.coming{font-size:13.5px; color:var(--w-muted); border-top:1px dashed var(--w-rule); padding-top:10px; margin:18px 0 0!important}
+.coming b{color:var(--w-ink); font-weight:500; margin-right:8px}
+.mu-fig{margin:22px 0 10px}
+.mu-fig .nfig-scroll{margin:0}
+body.w-mu .mu-fig img{border:0; border-radius:0; min-width:720px}
+.ptl li.next{border-top-style:dashed} .ptl li.next .what b{color:var(--w-muted)}
+.clip{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.clip-l{font-size:13.5px; color:var(--w-muted)}
+.clip-bar{flex:1 1 100px; height:1px; background:var(--w-rule); position:relative}
+.clip-bar i{position:absolute; left:0; top:-1px; height:3px; width:0; background:var(--w-accent)}
+.clip-t{font:400 12px var(--mono); color:var(--w-muted); font-variant-numeric:tabular-nums}
+.mu-shot{margin:14px 0 0} .mu-shot img{max-width:260px}
+.ptl li > .full{grid-column:1 / -1; margin:6px 0 0}
+.mu-who{display:none}
+@media (max-width:700px){
+  .mu-grid .nfig-scroll{display:none}
+  .mu-who{display:block; margin:18px 0 0}
+  .mu-who-r{border-top:1px solid var(--w-rule); padding:12px 0}
+  .mu-who-r b{font-weight:600} .mu-who-r small{display:block; font-size:12.5px; color:var(--w-muted)}
+  .mu-who-r ul{list-style:none; margin:8px 0 0; padding:0}
+  .mu-who-r li{position:relative; padding-left:18px; margin:0 0 7px; font-size:14px; line-height:1.4}
+  .mu-who-r li::before{content:""; position:absolute; left:0; top:5px; width:8px; height:8px; border-radius:50%; border:1.2px solid var(--w-ink)}
+  .mu-who-r li.decision::before{background:var(--mu-accent); border-color:var(--mu-accent)}
+  .mu-who-r li.later{color:var(--w-muted)} .mu-who-r li.later::before{border-style:dashed; border-color:var(--w-muted)}
+  .mu-who-r li span{display:block; font-size:11.5px; color:var(--w-muted)}
+}
+.mu-sync-box{position:relative; min-width:720px; cursor:pointer}
+body.w-mu .mu-sync-box img{min-width:0; border:1px solid var(--w-rule); border-radius:0}
+.mu-head{position:absolute; top:0; bottom:0; width:2px; margin-left:-1px; background:var(--w-ink); box-shadow:0 0 0 1px rgba(255,255,255,.75); opacity:0; pointer-events:none; transition:opacity .2s}
+.mu-sync.on .mu-head{opacity:1}
+@media (max-width:860px){ .mu-songs{grid-template-columns:1fr; gap:28px} }
 body.w-mu .intro2{display:block} body.w-mu .intro2 > *{margin:0 0 14px!important}
 body.w-rd .panel h2, body.w-rd .panel h3, body.w-rd .nfig h3{max-width:none; text-wrap:wrap}
 body.w-rd .panel p, body.w-rd .nfig > p, body.w-rd figcaption, body.w-rd .files, body.w-rd .idea-day, body.w-rd .lim, body.w-rd .chat-row > p, body.w-rd p.vis{max-width:none!important}
@@ -1892,39 +1931,137 @@ function stemGainFor(curve, a) {
     },
   },
   mu: {
-    ready: ['experience', 'anatomy', 'process'],   // 11-19: the plan is public; idea and reflection join once written
+    ready: ['experience', 'anatomy', 'process'],   // idea and reflection join once written (12-02: Losing You + a guofeng piece; 月影入心 was only Suno's name for a draft)
     world: 'w-mu', title: 'Original Music', kind: 'Songs · 2026–27',
-    tools: ['Logic Pro', 'Ableton Live', 'e945 · 4i4'],
+    tools: ['Ableton Live', 'Logic Pro', 'Suno (arrangement drafts)', 'e945 · 4i4'],
     links: [],   // a Listen link goes here once a song is released
-    sub: { experience: 'listen · studio', idea: 'what the songs are about', anatomy: 'arrangement · session', process: 'drafts · recording', reflection: 'what I learned' },
+    sub: { experience: 'two songs', idea: 'what they are about', anatomy: 'my part and the tools', process: 'piano sketch to Ableton', reflection: 'AI use' },
     body: {
+      /* 12-01: figures come from music-lab/songs/电子-LosingYou/作品集证据/make_figures.py (it copies the SVGs into figs/);
+         the audio players are .clip rows, wired by wireClips() */
       experience: () => `
-        <h2>Two songs</h2>
-        <div class="grid2">
-          ${slot('Electronic song', 'In production · sung in English; written, produced and sung by me<br>player here when it is released, and the MV if there is one', 'keep')}
-          ${slot('Guofeng instrumental', 'In production · contemporary music in a traditional Chinese style<br>player here when it is released, and the MV if there is one', 'keep')}
-        </div>
-        ${slot('In the studio', 'Winter 2026–27 · recording the vocals: the mic, the room, short clips', 'keep')}`,
+        <h2>Losing You, and a guofeng piece</h2>
+        <p class="mu-meta">Songwriting and production</p>
+        <div class="mu-songs">
+          <div>
+            <h3>Losing You</h3>
+            <p class="mu-meta">Electronic, in English · Ableton Live</p>
+            <p>I found this melody at home in fall 2025, practicing piano; the piano was right there, so I recorded it on my phone. The melody, the piano part and the drum groove carried into Assignment 4 of my MUS 173A class, and Suno's cover kept all three. Since November I've been rebuilding the track in Ableton: I rewrote the bass and synth parts as MIDI under the AI lead and recorded the vocal myself.</p>
+            <p class="coming"><b>Coming</b>Rough mix, December 2026. The player here will always hold the newest version, labelled with its date.</p>
+          </div>
+          <div>
+            <h3>Guofeng piece <em class="draft">[title to come]</em></h3>
+            <p class="mu-meta">Guofeng instrumental · Logic Pro</p>
+            <p>Contemporary music in a traditional Chinese style, with the bamboo flute in the lead. The melody started as my own humming. I'm aiming for the sound of wuxia game and film scores like <i>Chinese Paladin</i> and <i>JX3</i>.</p>
+            <p><em class="draft">[What the moon in the title means to you, and the picture you want people to see. Title to come: 风月 / 月夜 …]</em></p>
+            <p class="coming"><b>Coming</b>Rough mix, December 2026.</p>
+          </div>
+        </div>`,
       idea: () => `
         <h2>What they're about</h2>
-        <p class="lead"><em class="draft">[Your story — two or three sentences per song.]</em></p>`,
+        <p class="lead"><em class="draft">[Losing You: two or three sentences on what it's about, and why it leans toward the mood of Alan Walker's Faded.]</em></p>
+        <p class="lead"><em class="draft">[Guofeng piece: two or three sentences on the wuxia picture you're after.]</em></p>`,
       anatomy: () => `
-        <h2>How they're built</h2>
-        ${slot('Arrangement map', 'Planned · drawn from the real session: sections across, instruments down, so you can see where each part enters', 'keep')}
-        <div class="grid2">${slot('Session', 'Planned · the Ableton / Logic session', 'keep')}${slot('Mix', 'Planned · before and after, playable', 'keep')}</div>`,
+        <h2>My part and the tools</h2>
+        <p class="lead">One example of my part: Suno's synth layer had a backing harmony buried in it. I heard it, took it out, and I'll sing that line myself. The table shows who did what at each stage.</p>
+        <!-- phones: the same table as a list (generated from CELLS in make_figures.py; regenerate when the table changes) -->
+        <div class="mu-who" aria-label="Who does what in Losing You">
+          <div class="mu-who-r"><b>Me</b><small>melody, ears, decisions</small><ul>
+          <li class=""><span>Sketch</span>Piano sketch of the hook, recorded on my phone</li>
+          <li class=""><span>Sketch</span>Class prototype, MUS 173A</li>
+          <li class="decision"><span>AI draft</span>Picked, cut and mashed up the covers</li>
+          <li class="decision"><span>Take apart</span>Corrected the melody MIDI by ear</li>
+          <li class="decision"><span>Take apart</span>Heard an AI harmony hidden in the synth</li>
+          <li class="decision"><span>Rebuild</span>Kept the AI drums after an hour of A/B</li>
+          <li class="decision"><span>Rebuild</span>AI lead on top, my synths and bass under it</li>
+          <li class="decision"><span>Rebuild</span>Push = dotted-eighth echo + repeated sixteenths</li>
+          <li class=""><span>Rebuild</span>Sang the lead vocal</li>
+          <li class="later"><span>Next</span>Sing the harmonies</li>
+          <li class="later"><span>Next</span>Mix it all into one space</li>
+          </ul></div>
+          <div class="mu-who-r"><b>Suno</b><small>arrangement draft (cloud)</small><ul>
+          <li class=""><span>AI draft</span>Covers my sketch and prototype, keeping my melody, piano part and kick pattern</li>
+          <li class=""><span>AI draft</span>Gives back a full arrangement, stems, MIDI</li>
+          </ul></div>
+          <div class="mu-who-r"><b>Open-source models</b><small>stem separation (local)</small><ul>
+          <li class=""><span>Take apart</span>Drums into 6 parts; lead vs backing vocal</li>
+          </ul></div>
+          <div class="mu-who-r"><b>Scripts + Claude</b><small>align, transcribe, check</small><ul>
+          <li class=""><span>Take apart</span>Real tempo: 77.02 BPM</li>
+          <li class=""><span>Take apart</span>Audio to MIDI</li>
+          <li class=""><span>Take apart</span>Flags what to listen to: bass 96% agrees, 4 of 99 chords clash</li>
+          <li class=""><span>Rebuild</span>Edits settings in Ableton; I A/B each one, keep or undo</li>
+          <li class=""><span>Rebuild</span>Measured my MIDI 35 ms late; shifted it</li>
+          <li class="later"><span>Next</span>Loudness numbers</li>
+          </ul></div>
+          </div>
+        <figure class="mu-fig mu-grid"><div class="nfig-scroll"><img src="figs/mu-pipeline-grid.svg" alt="Table of who does what in Losing You: rows for me, Suno, open-source models, and scripts with Claude; columns for each stage from the 2025 sketch to what comes next" loading="lazy"></div>
+          <figcaption><b>Who does what in Losing You.</b> Filled dots: decisions made by ear. Dashed: not done yet. Suno and the separation models each show up in one stage; every decision made by ear sits in my row.</figcaption></figure>
+        <details class="more"><summary>Step by step</summary>
+          <figure class="mu-fig"><div class="nfig-scroll"><img src="figs/mu-pipeline-swimlane.svg" alt="Step-by-step chart of how Losing You is made, moving between my lane, Suno, the separation models and the scripts" loading="lazy"></div>
+            <figcaption><b>How Losing You is made, step by step.</b> Filled dots: decisions made by ear. Dashed: not done yet. Models: DrumSep, Mel-Band RoFormer Karaoke and a UVR wind model, open source and run on my laptop. Scripts written with Claude Code: signal processing, not generation.</figcaption></figure>
+        </details>
+        <h3 class="mu-h3">Why I rebuild the AI stems</h3>
+        <p>On studio headphones, Suno's synth stem kept giving me sounds that don't belong to a synth: bass plucks, hi-hats, breath, the top of the vocals. It also holds more than my melody: a groove layer and a pad share the same track. So I measured it, bar by bar.</p>
+        <figure class="mu-fig"><div class="nfig-scroll"><img src="figs/mu-ly-synth-stem-per-bar.svg" alt="Stacked columns for each bar of Losing You showing how much of Suno's synth stem is my melody, a groove layer, a pad, and leftover noise and bleed" loading="lazy"></div>
+          <figcaption><b>What Suno's synth stem holds, bar by bar.</b> Split along the MIDI of the three synth parts; whatever none of them explains is "everything else". Where the synth is silent, about 39 dB of sound remains, and it rises and falls with the drums (correlation 0.61) and the percussion (0.51). For comparison, the guitar stem of a jazz track from the same tool is almost silent in its gaps, 68 dB down.</figcaption></figure>
+        <p class="coming"><b>Coming</b>Arrangement maps of both songs, drawn from the exported stems · the Ableton and Logic sessions · this chart for the guofeng piece</p>`,
       process: () => `
-        <h2>From draft to take</h2>
+        <h2>Losing You</h2>
+        <p class="mu-meta">From piano sketch to Ableton arrangement</p>
+        <p>One hook, B–D–E–A–F♯, runs through every version: my phone sketch, a class project, Suno's cover and the rebuild.</p>
+        <figure class="mu-fig"><div class="nfig-scroll"><img src="figs/mu-hook-four-versions.svg" alt="Piano-roll strips for four versions of Losing You; in each, the five hook notes B, D, E, A and F sharp are drawn in red on the same pitch scale" loading="lazy"></div>
+          <figcaption><b>The same hook in four versions, October 2025 to November 2026.</b> The first eight beats from where the hook starts. Red: the hook; grey: everything else sounding in those beats. Every row uses the same pitch scale. The notes are read from the files themselves: my phone recording (transcribed), the two Ableton projects, and Suno's MIDI export, whose synth plays the hook an octave lower.</figcaption></figure>
         <ol class="ptl">
-          <li><div class="when">—</div><div class="what"><b>Melody and lyrics</b><p><em class="draft">[When and how it started.]</em></p></div><div class="media">${slot('Draft', 'Planned · handwritten lyrics or a voice memo', 'keep')}</div></li>
-          <li><div class="when">—</div><div class="what"><b>Arrangement</b><p><em class="draft">[Which parts you played, which you built.]</em></p></div><div class="media">${slot('Session', 'Planned · software instruments, and the AI-generated material I cut and rework', 'keep')}</div></li>
-          <li><div class="when">—</div><div class="what"><b>Vocals</b><p><em class="draft">[Where and how you recorded.]</em></p></div><div class="media">${slot('Recording', 'Winter 2026–27 · photo or clip', 'keep')}</div></li>
-          <li><div class="when">—</div><div class="what"><b>Mix</b><p><em class="draft">[What changed between the first and last mix.]</em></p></div><div class="media">${slot('Mix', 'Planned · first mix against the last', 'keep')}</div></li>
-        </ol>`,
+          <li><div class="when">Oct 2025</div><div class="what"><b>Piano sketch</b><p>Practicing at home during the fall quarter, I found the melody at the piano and recorded it on my phone.</p></div>
+            <div class="media"><div class="clip" data-clip="audio/mu-ly-2025-10-piano-sketch.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">My phone recording, first 12 seconds</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:12</span></div></div></li>
+          <li><div class="when">Fall 2025</div><div class="what"><b>Class prototype</b><p>For Assignment 4 in MUS 173A, Electronic Music Production and Composition, I built a first track around it in Ableton.</p></div>
+            <div class="media"><div class="clip" data-clip="audio/mu-ly-2025-173a.mp3" data-sync="s173a"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">The class project, bars 1–9: the hook alone, then the drums come in at bar 5</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:26</span></div>
+</div>
+            <figure class="mu-fig mu-sync full" id="s173a" data-x0="0.3" data-x1="80.93" data-dur="25.6"><div class="nfig-scroll"><div class="mu-sync-box"><img src="media/mu-ly-2025-173a-session.jpg" alt="The MUS 173A project in Ableton, bars 1 to 9: the hook clip (without arp) plays alone for four bars, then the drum clip, the arpeggio and the new bass pattern start at bar 5" loading="lazy"><i class="mu-head" aria-hidden="true"></i></div></div>
+              <figcaption><b>The class project in Ableton, bars 1–9.</b> Bars 1–4: my melody over the pad and bass. At bar 5 the drums (yellow) and the arpeggio come in; press Play and the line follows the music.</figcaption></figure></li>
+          <li><div class="when">Jun 2026</div><div class="what"><b>AI cover</b><p>I uploaded the sketch and the class prototype to Suno, had it cover the sketch and mash the cover up with the prototype, then picked and cut the versions I liked.</p><p>Suno kept my melody, my piano part and my kick pattern (on 1, the last sixteenth of beat 2, and the and of 3: in 34 of its 56 bars with a kick drum) and turned them electronic. I rebuilt it because, on close listening, the AI version had flaws and some parts weren't clean. Suno can regenerate a few seconds at a time, but fixing one instrument that way took many tries, so I moved the work into Ableton.</p></div>
+            <div class="media"><div class="clip" data-clip="audio/mu-ly-2026-06-suno-cover.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Suno's cover, first 12 seconds</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:12</span></div>
+              <details class="more"><summary>Suno's settings</summary><figure class="shot mu-shot"><img src="media/mu-ly-suno-cover-settings.jpg" alt="Suno's page for the cover: Unnamed recording 216 (Cover) x Losing You (Mashup), style electronic music, Weirdness 21%, Style Influence 25%, Audio Influence 16%, cover of my upload" loading="lazy"><figcaption>Suno's settings for the cover: the upload is my piano sketch (Unnamed recording 216).</figcaption></figure></details></div></li>
+          <li><div class="when">Nov – Dec 2026</div><div class="what"><b>Take apart, rebuild</b><p>Open-source models split the AI arrangement into parts. Scripts written with Claude Code turned the parts into MIDI and flagged where they disagreed with the audio, so I knew where to listen. I kept the AI drums after an hour of comparing, put my synths and bass under the AI lead, and found that the push in the groove comes from a dotted-eighth echo and repeated sixteenth notes.</p></div>
+            <div class="media"></div></li>
+          <li><div class="when">Nov 2026</div><div class="what"><b>Vocal</b><p>I recorded the lead myself.</p><p><em class="draft">[Where you recorded it.]</em></p></div>
+            <div class="media"></div></li>
+          <li class="next"><div class="when">Next</div><div class="what"><b>Harmonies and mix</b><p>The AI harmony hidden in the synth will be replaced with my own voice. Then the mix. Next to the AI vocal, mine peaks about 5 dB higher above its average level, has 3–4 dB less air above 8 kHz, and sits dry while the synths carry their own reverb. That's where the mix starts.</p></div>
+            <div class="media"></div></li>
+        </ol>
+        <h2 class="mu-h2b">Guofeng piece <em class="draft">[title to come]</em></h2>
+        <p class="mu-meta">In progress, in Logic Pro</p>
+        <figure class="mu-fig"><div class="nfig-scroll"><img src="figs/mu-gf-source-chain.svg" alt="Where the guofeng piece came from: my humming, my voice and my piano, the Suno drafts made from them, and the Logic project that joins them" loading="lazy"></div>
+          <figcaption><b>Where the guofeng piece came from.</b> Red: my material. Open circles: Suno drafts made from my uploads; dates come from the files. Solid lines can be seen in the files or on Suno's pages; the dashed one is my account, still to be checked against the final mix.</figcaption></figure>
+        <ol class="ptl">
+          <li><div class="when">Oct 2025</div><div class="what"><b>From my humming</b><p>The first Suno draft (Oct 8) came from a melody I hummed. On Oct 29 I sang the melody again straight into Suno's recorder.</p></div>
+            <div class="media"></div></li>
+          <li><div class="when">Oct 29, 2025</div><div class="what"><b>An accompaniment, then my piano</b><p>Twenty minutes after that recording, Suno gave me a purely instrumental accompaniment. Six minutes later I was playing piano along with it, recorded on my phone; over the same accompaniment I wrote the guzheng and yueqin lines.</p></div>
+            <div class="media"></div></li>
+          <li><div class="when">Apr 2026</div><div class="what"><b>Mashup</b><p>I gave Suno the accompaniment and my piano recording together, and it made full versions from the two.</p></div>
+            <div class="media"></div></li>
+          <li><div class="when">Nov 2026</div><div class="what"><b>One piece in Logic</b><p>I'm joining the two: three flute passages from the first draft, whose melodies began as my humming, and guzheng climaxes from the covers of my second recording. The joins and the structure are mine; from Suno I borrowed where it laid down bass and chords.</p></div>
+            <div class="media"></div></li>
+          <li><div class="when">Nov 2026</div><div class="what"><b>The flute</b><p>I tried several ways of pulling the AI flute out of the mix, and I'm choosing between the two cleanest.</p></div>
+            <div class="media"></div></li>
+          <li class="next"><div class="when">Now</div><div class="what"><b>In progress</b><p>The sung melody now goes to a sampled dizi. The problem I'm working on is the breath and vibrato that make a flute sound played, not programmed.</p></div>
+            <div class="media"></div></li>
+        </ol>
+        <p class="coming"><b>Coming</b>The class prototype and my vocal as short clips · the AI flute before and after separation · the same eight bars, AI original against my rebuild</p>`,
       reflection: () => `
         <h2>What I'd do differently</h2>
         <p><em class="draft">[Your words.]</em></p>
         <h3 class="refl-h">How I used AI</h3>
-        <p class="draft-block"><em class="draft">[To write once the songs are finished, song by song: what you wrote, played, sang and mixed yourself, and where AI helped with the arrangement. Never claim an instrument you didn't play.]</em></p>`,
+        <div class="draft-block">
+          <p class="ai-k">I decided</p>
+          <ul class="lim todo"><li>Losing You: the melody, the lyrics and the lead vocal</li><li>Which AI versions to keep, cut and mash up</li><li>The melody MIDI, corrected by ear</li><li>Keeping the AI drums after an hour of A/B, the AI lead on top with my synths and bass under it, and where the push in the groove comes from</li></ul>
+          <p class="ai-k">AI did</p>
+          <ul class="lim todo"><li>Suno drafted arrangements from my piano sketch and class prototype</li><li>Open-source models (DrumSep, Mel-Band RoFormer Karaoke, a UVR wind model) split them into parts, on my laptop</li><li>Python scripts written with Claude Code turned the parts into MIDI and flagged where to listen: signal processing, not generation</li><li>Claude changes settings in the Ableton project; I A/B each change and keep or undo it</li></ul>
+          <p class="ai-k">Guofeng piece</p>
+          <ul class="lim todo"><li><em class="draft">[Who wrote the melody and the lyrics, and what Suno made.]</em></li></ul>
+        </div>
+        <p class="draft-note">Draft from my notes. Check every sentence before it goes public.</p>`,
     },
   },
 };
@@ -2162,13 +2299,53 @@ function project(id, sec) {
     </div>`;
   const m = document.getElementById('ssMount'); hat3d.mount(m);
   spyOn(id);
-  liveFigs(app); liveEmbeds(app); labelTables(app); drawPortraits(app); wirePortraitAudio(app); wireDemo(app); fillDiagrams(app); animateStem(app); drawIBI(app);
+  liveFigs(app); liveEmbeds(app); labelTables(app); drawPortraits(app); wirePortraitAudio(app); wireDemo(app); fillDiagrams(app); animateStem(app); drawIBI(app); wireClips(app);
   if (document.getElementById('ssPlotMount')) plotter().then(p => p.mount(document.getElementById('ssPlotMount'))).catch(console.warn);
   { const pm = document.getElementById('ssPlotMount'); let down = null;
     pm?.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
     pm?.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) <= 6) window.open('https://xiz190.github.io/sound-states/call-and-response/plotter.html', '_blank', 'noopener'); down = null; }); }
   setNav('work');
 }
+/* 12-01 music clips: one plays at a time, and leaving the music page stops it */
+let clipNow = null;
+function wireClips(root) {
+  clipNow?.pause();
+  const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  root.querySelectorAll('.clip[data-clip]').forEach(c => {
+    const btn = c.querySelector('button'), bar = c.querySelector('.clip-bar i'), out = c.querySelector('.clip-t'), total = out.textContent;
+    let a = null;
+    btn.addEventListener('click', () => {
+      if (!a) {
+        a = new Audio(c.dataset.clip);
+        a.addEventListener('timeupdate', () => { bar.style.width = `${a.currentTime / (a.duration || 1) * 100}%`; out.textContent = `${fmt(a.currentTime)} / ${total}`; });
+        a.addEventListener('play', () => { btn.textContent = 'Pause'; btn.setAttribute('aria-pressed', 'true'); });
+        a.addEventListener('pause', () => { btn.textContent = 'Play'; btn.setAttribute('aria-pressed', 'false'); });
+        a.addEventListener('ended', () => { a.currentTime = 0; bar.style.width = '0'; out.textContent = total; });
+        const fig = c.dataset.sync && root.querySelector('#' + c.dataset.sync);
+        if (fig) {   // a picture of the session: a line moves across it with the music
+          const head = fig.querySelector('.mu-head'), x0 = +fig.dataset.x0, x1 = +fig.dataset.x1, dur = +fig.dataset.dur;
+          const draw = () => { head.style.left = `${x0 + Math.min(a.currentTime / dur, 1) * (x1 - x0)}%`; if (!a.paused) requestAnimationFrame(draw); };
+          a.addEventListener('play', () => { fig.classList.add('on'); draw(); });
+          a.addEventListener('seeked', draw);
+          a.addEventListener('ended', () => fig.classList.remove('on'));
+        }
+      }
+      if (a.paused) { if (clipNow && clipNow !== a) clipNow.pause(); clipNow = a; a.play().catch(() => {}); }
+      else a.pause();
+    });
+  });
+  root.querySelectorAll('.mu-sync').forEach(fig => {   // click the session picture to jump there
+    const clip = root.querySelector(`.clip[data-sync="${fig.id}"]`); if (!clip) return;
+    fig.querySelector('.mu-sync-box').addEventListener('click', e => {
+      const r = e.currentTarget.getBoundingClientRect(), pct = (e.clientX - r.left) / r.width * 100;
+      const f = Math.max(0, Math.min(1, (pct - fig.dataset.x0) / (fig.dataset.x1 - fig.dataset.x0)));
+      const btn = clip.querySelector('button');
+      if (btn.getAttribute('aria-pressed') !== 'true') btn.click();
+      clipNow.currentTime = f * fig.dataset.dur;
+    });
+  });
+}
+addEventListener('hashchange', () => { if (!location.hash.startsWith('#mu')) clipNow?.pause(); });
 function nextLink(id) {
   const order = ['ss', 'rd', 'mu'].filter(k => secsOf(k).length), np = order[(order.indexOf(id) + 1) % order.length];
   if (np === id) return '';

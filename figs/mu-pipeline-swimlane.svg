@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1420" role="img" aria-label="How Losing You is made: what I do, what Suno, the models and the scripts do">
+<rect width="1200" height="1420" fill="#fbfaf7"/>
+<line x1="134" x2="134" y1="24" y2="1412" stroke="#e4e0d6"/>
+<text x="150" y="44" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1d1c19">Me</text>
+<text x="150" y="64" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">melody, ears, decisions</text>
+<line x1="400" x2="400" y1="24" y2="1412" stroke="#e4e0d6"/>
+<text x="416" y="44" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1d1c19">Suno</text>
+<text x="416" y="64" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">arrangement draft (cloud)</text>
+<line x1="666" x2="666" y1="24" y2="1412" stroke="#e4e0d6"/>
+<text x="682" y="44" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1d1c19">Open-source models</text>
+<text x="682" y="64" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">stem separation (local)</text>
+<line x1="932" x2="932" y1="24" y2="1412" stroke="#e4e0d6"/>
+<text x="948" y="44" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1d1c19">Scripts + Claude</text>
+<text x="948" y="64" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">align, transcribe, check</text>
+<line x1="1198" x2="1198" y1="24" y2="1412" stroke="#e4e0d6"/>
+<line x1="24" x2="1198" y1="80" y2="80" stroke="#e4e0d6"/>
+<text x="24" y="105" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#6a675f">2025</text>
+<text x="24" y="285" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#6a675f">Jun 2026</text>
+<text x="24" y="391" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#6a675f">Nov 2026</text>
+<text x="24" y="1163" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#6a675f">Dec 2026</text>
+<text x="24" y="1269" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#6a675f">Next</text>
+<circle cx="156" cy="100" r="5.5" fill="#fbfaf7" stroke="#1d1c19" stroke-width="1.2"/>
+<text x="172" y="105" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1d1c19">Piano sketch</text>
+<text x="172" y="124" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">I play and record the hook</text>
+<path d="M156 107V167" stroke="#6a675f" stroke-width="1" fill="none"/>
+<circle cx="156" cy="174" r="5.5" fill="#fbfaf7" stroke="#1d1c19" stroke-width="1.2"/>
+<text x="172" y="179" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1d1c19">Class prototype</text>
+<text x="172" y="198" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">Drums and synths added in Ableton</text>
+<path d="M156 181V258H422V273" stroke="#6a675f" stroke-width="1" fill="none"/>
+<circle cx="422" cy="280" r="5.5" fill="#fbfaf7" stroke="#1d1c19" stroke-width="1.2"/>
+<text x="438" y="285" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1d1c19">AI cover</text>
+<text x="438" y="304" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">Keeps my melody, piano and kick pattern</text>
+<text x="438" y="320" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">I pick, cut and mash up versions</text>
+<path d="M422 287V364H954V379" stroke="#6a675f" stroke-width="1" fill="none"/>
+<circle cx="954" cy="386" r="5.5" fill="#fbfaf7" stroke="#1d1c19" stroke-width="1.2"/>
+<text x="970" y="391" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1d1c19">Align</text>
+<text x="970" y="410" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">Real tempo: 77.02 BPM</text>
+<text x="970" y="426" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">and where beat 1 falls</text>
+<path d="M954 393V438H688V453" stroke="#6a675f" stroke-width="1" fill="none"/>
+<circle cx="688" cy="460" r="5.5" fill="#fbfaf7" stroke="#1d1c19" stroke-width="1.2"/>
+<text x="704" y="465" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1d1c19">Separate</text>
+<text x="704" y="484" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">Drums into 6 parts</text>
+<text x="704" y="500" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">Lead vs backing vocals; winds</text>
+<path d="M688 467V512H954V527" stroke="#6a675f" stroke-width="1" fill="none"/>
+<circle cx="954" cy="534" r="5.5" fill="#fbfaf7" stroke="#1d1c19" stroke-width="1.2"/>
+<text x="970" y="539" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1d1c19">Transcribe</text>
+<text x="970" y="558" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">Audio to MIDI: drums, bass,</text>
+<text x="970" y="574" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">chords, synth layers</text>
+<path d="M954 541V601" stroke="#6a675f" stroke-width="1" fill="none"/>
+<circle cx="954" cy="608" r="5.5" fill="#fbfaf7" stroke="#1d1c19" stroke-width="1.2"/>
+<text x="970" y="613" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1d1c19">Cross-check</text>
+<text x="970" y="632" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">Flag only the spots worth hearing</text>
+<text x="970" y="648" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">Bass 96% agree; 4/99 chords clash</text>
+<path d="M954 615V660H156V675" stroke="#6a675f" stroke-width="1" fill="none"/>
+<circle cx="156" cy="682" r="6.5" fill="#c0402c"/>
+<text x="172" y="687" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1d1c19">Listen and decide</text>
+<text x="172" y="706" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">Corrected the melody MIDI by ear</text>
+<text x="172" y="722" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">Heard an AI harmony in the synth</text>
+<path d="M156 689V734H954V749" stroke="#6a675f" stroke-width="1" fill="none"/>
+<circle cx="954" cy="756" r="5.5" fill="#fbfaf7" stroke="#1d1c19" stroke-width="1.2"/>
+<text x="970" y="761" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1d1c19">Suggest sounds</text>
+<text x="970" y="780" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">Top-10 lookalike drum samples</text>
+<text x="970" y="796" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">from the Ableton library</text>
+<path d="M954 763V808H156V823" stroke="#6a675f" stroke-width="1" fill="none"/>
+<circle cx="156" cy="830" r="6.5" fill="#c0402c"/>
+<text x="172" y="835" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1d1c19">Choose</text>
+<text x="172" y="854" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">Compared for an hour,</text>
+<text x="172" y="870" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">kept the AI drums</text>
+<path d="M156 837V897" stroke="#6a675f" stroke-width="1" fill="none"/>
+<circle cx="156" cy="904" r="5.5" fill="#fbfaf7" stroke="#1d1c19" stroke-width="1.2"/>
+<text x="172" y="909" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1d1c19">Lead vocal</text>
+<text x="172" y="928" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">Recorded my voice</text>
+<path d="M156 911V971" stroke="#6a675f" stroke-width="1" fill="none"/>
+<circle cx="156" cy="978" r="6.5" fill="#c0402c"/>
+<text x="172" y="983" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1d1c19">Layer</text>
+<text x="172" y="1002" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">AI lead stays on top,</text>
+<text x="172" y="1018" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">my synths and bass underneath</text>
+<path d="M156 985V1030H954V1045" stroke="#6a675f" stroke-width="1" fill="none"/>
+<circle cx="954" cy="1052" r="5.5" fill="#fbfaf7" stroke="#1d1c19" stroke-width="1.2"/>
+<text x="970" y="1057" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1d1c19">Edit the project</text>
+<text x="970" y="1076" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">Changes settings and timing</text>
+<text x="970" y="1092" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">I A/B each one, keep or undo</text>
+<path d="M954 1059V1136H156V1151" stroke="#6a675f" stroke-width="1" fill="none"/>
+<circle cx="156" cy="1158" r="6.5" fill="#c0402c"/>
+<text x="172" y="1163" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1d1c19">Find the push</text>
+<text x="172" y="1182" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">Dotted-eighth echo +</text>
+<text x="172" y="1198" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">repeated sixteenth notes</text>
+<path d="M156 1165V1257" stroke="#6a675f" stroke-width="1" fill="none"/>
+<circle cx="156" cy="1264" r="5.5" fill="#fbfaf7" stroke="#6a675f" stroke-width="1" stroke-dasharray="2 2"/>
+<text x="172" y="1269" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#6a675f">Harmonies</text>
+<text x="172" y="1288" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">Sung by me, in place of the AI one</text>
+<path d="M156 1271V1331" stroke="#6a675f" stroke-width="1" fill="none"/>
+<circle cx="156" cy="1338" r="5.5" fill="#fbfaf7" stroke="#6a675f" stroke-width="1" stroke-dasharray="2 2"/>
+<text x="172" y="1343" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#6a675f">Mix and export</text>
+<text x="172" y="1362" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">One shared space; Claude measures</text>
+<text x="172" y="1378" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#6a675f">loudness, I judge</text>
+</svg>
