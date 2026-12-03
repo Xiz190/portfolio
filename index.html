@@ -801,6 +801,7 @@ body.w-mu .ptl .what p + p{margin-top:8px!important}
 body.w-mu .mu-fig img{border:0; border-radius:0; min-width:720px}
 .ptl li.next{border-top-style:dashed} .ptl li.next .what b{color:var(--w-muted)}
 .clip{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.clip + .clip{margin-top:14px}
 .clip-l{font-size:13.5px; color:var(--w-muted)}
 .clip-bar{flex:1 1 100px; height:1px; background:var(--w-rule); position:relative}
 .clip-bar i{position:absolute; left:0; top:-1px; height:3px; width:0; background:var(--w-accent)}
@@ -2009,7 +2010,7 @@ function stemGainFor(curve, a) {
       process: () => `
         <h2>Losing You</h2>
         <p class="mu-meta">From piano sketch to Ableton arrangement</p>
-        <p>One hook, B–D–E–A–F♯, runs through every version: my phone sketch, a class project, Suno's cover and the rebuild.</p>
+        <p>One hook, B–D–E–A–F♯, runs through every version: my phone sketch, a class project, Suno's cover and the rebuild. The clips below are the earlier versions; my rebuild isn't mixed yet, and a rough mix goes up at the top of this page in December.</p>
         <figure class="mu-fig"><div class="nfig-scroll"><img src="figs/mu-hook-four-versions.svg" alt="Piano-roll strips for four versions of Losing You; in each, the five hook notes B, D, E, A and F sharp are drawn in red on the same pitch scale" loading="lazy"></div>
           <figcaption><b>The same hook in four versions, October 2025 to November 2026.</b> The first eight beats from where the hook starts. Red: the hook; grey: everything else sounding in those beats. Every row uses the same pitch scale. The notes are read from the files themselves: my phone recording (transcribed), the two Ableton projects, and Suno's MIDI export, whose synth plays the hook an octave lower.</figcaption></figure>
         <ol class="ptl">
@@ -2032,15 +2033,16 @@ function stemGainFor(curve, a) {
         </ol>
         <h2 class="mu-h2b">Guofeng piece <em class="draft">[title to come]</em></h2>
         <p class="mu-meta">In progress, in Logic Pro</p>
+        <p>The clips below are my own recordings and Suno's drafts from along the way, not the finished piece. My version is being built in Logic; a rough mix goes up at the top of this page in December.</p>
         <figure class="mu-fig"><div class="nfig-scroll"><img src="figs/mu-gf-source-chain.svg" alt="Where the guofeng piece came from: my humming, my voice and my piano, the Suno drafts made from them, and the Logic project that joins them" loading="lazy"></div>
           <figcaption><b>Where the guofeng piece came from.</b> Red: my material. Open circles: Suno drafts made from my uploads; dates come from the files. Solid lines can be seen in the files or on Suno's pages; the dashed one is my account, still to be checked against the final mix.</figcaption></figure>
         <ol class="ptl">
           <li><div class="when">Oct 2025</div><div class="what"><b>From my humming</b><p>The first Suno draft (Oct 8) came from a melody I hummed. On Oct 29 I sang the melody again straight into Suno's recorder.</p></div>
-            <div class="media"></div></li>
+            <div class="media"><div class="clip" data-clip="audio/mu-gf-2025-hum.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">My humming, Voice Memos on my phone</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:19</span></div><div class="clip" data-clip="audio/mu-gf-2025-10-suno-draft.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Suno's first draft from it (Oct 8)</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:18</span></div></div></li>
           <li><div class="when">Oct 29, 2025</div><div class="what"><b>An accompaniment, then my piano</b><p>Twenty minutes after that recording, Suno gave me a purely instrumental accompaniment. Six minutes later I was playing piano along with it, recorded on my phone; over the same accompaniment I wrote the guzheng and yueqin lines.</p></div>
-            <div class="media"></div></li>
-          <li><div class="when">Apr 2026</div><div class="what"><b>Mashup</b><p>I gave Suno the accompaniment and my piano recording together, and it made full versions from the two.</p></div>
-            <div class="media"></div></li>
+            <div class="media"><div class="clip" data-clip="audio/mu-gf-2025-10-sung.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">My voice, sung into Suno's recorder</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:15</span></div><div class="clip" data-clip="audio/mu-gf-2025-10-suno-accomp.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Suno's accompaniment from it</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:15</span></div><div class="clip" data-clip="audio/mu-gf-2025-10-piano.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">My piano along with it, Voice Memos on my phone</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:16</span></div></div></li>
+          <li><div class="when">Apr 2026</div><div class="what"><b>Mashup</b><p>I gave Suno the accompaniment and my piano recording together, and it made full versions from the two. They were a reference for me, not the piece itself: what I took from them is in the next step.</p></div>
+            <div class="media"><div class="clip" data-clip="audio/mu-gf-2026-04-mashup.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">One of the mashups (a reference), opening</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:15</span></div></div></li>
           <li><div class="when">Nov 2026</div><div class="what"><b>One piece in Logic</b><p>I'm joining the two: three flute passages from the first draft, whose melodies began as my humming, and guzheng climaxes from the covers of my second recording. The joins and the structure are mine; from Suno I borrowed where it laid down bass and chords.</p></div>
             <div class="media"></div></li>
           <li><div class="when">Nov 2026</div><div class="what"><b>The flute</b><p>I tried several ways of pulling the AI flute out of the mix, and I'm choosing between the two cleanest.</p></div>
@@ -2048,7 +2050,7 @@ function stemGainFor(curve, a) {
           <li class="next"><div class="when">Now</div><div class="what"><b>In progress</b><p>The sung melody now goes to a sampled dizi. The problem I'm working on is the breath and vibrato that make a flute sound played, not programmed.</p></div>
             <div class="media"></div></li>
         </ol>
-        <p class="coming"><b>Coming</b>The class prototype and my vocal as short clips · the AI flute before and after separation · the same eight bars, AI original against my rebuild</p>`,
+        <p class="coming"><b>Coming</b>My vocal as a short clip · the AI flute before and after separation · the same eight bars, AI original against my rebuild</p>`,
       reflection: () => `
         <h2>What I'd do differently</h2>
         <p><em class="draft">[Your words.]</em></p>
