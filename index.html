@@ -63,6 +63,10 @@ figure.worn{max-width:460px; margin:0}
 /* a photo in a cover cell: its labels sit on small paper chips so they read over the picture */
 .sc-cell:has(img) .tag, .sc-cell:has(img) .hint{background:rgba(251,250,247,.92); color:var(--ink); padding:3px 7px; border-radius:3px; opacity:1}
 .sc-cell:has(img) .tag{left:10px; top:10px} .sc-cell:has(img) .hint{right:10px; bottom:10px}
+/* 12-05: the photo cell reads like the 3D cell below it: labels as plain text above and below, the photo between them */
+.sc-cell:has(img) .tag, .sc-cell:has(img) .hint{background:none; padding:0; border-radius:0; color:var(--studio-ink)}
+.sc-cell:has(img) .tag{left:0; top:0} .sc-cell:has(img) .hint{right:0; bottom:0; color:var(--studio-muted)}
+.sc-cell:has(img) img{top:24px; bottom:22px; height:calc(100% - 46px)}
 figure.worn img{aspect-ratio:4/5; object-fit:cover; object-position:50% 35%}
 .covers{display:flex; flex-direction:column; gap:72px; padding-top:4px}
 /* a project with nothing to hear yet: one line under the covers, not an empty frame */
@@ -110,7 +114,7 @@ figure.worn img{aspect-ratio:4/5; object-fit:cover; object-position:50% 35%}
 .f-ss .tag{left:0; top:0} .f-ss .hint{right:0; bottom:0}   /* no frame any more: labels line up with the text below */ .sc-phys .cell .tag{color:var(--studio-ink)} .sc-phys .cell .hint,.sc-phys .sc-credit{color:var(--studio-muted)}
 .sc-phys .loading{color:var(--studio-muted)}
 .sc-sound{display:grid; place-items:center}
-.sc-pair{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:4%; width:84%}
+.sc-pair{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:3%; width:96%}   /* 12-05: the portraits fill their half of the cover */
 .sc-pair figure{margin:0; text-align:center}
 .sc-pair canvas{width:100%; height:auto; aspect-ratio:1; display:block}
 .sc-pair figcaption{margin-top:10px; font-size:13px; color:var(--studio-ink); max-width:none}
@@ -137,21 +141,35 @@ figure.worn img{aspect-ratio:4/5; object-fit:cover; object-position:50% 35%}
 .frame iframe.film{position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none}
 .frame video.film{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none}
 .f-rd .tag{color:var(--ink)}
+.f-ssfilm{background:#ecebe7 center/cover no-repeat; border:1px solid var(--rule)} .f-ssfilm .tag{color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.45)} .f-ssfilm .hint{color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.45)}   /* 12-05: the Sound States film cover */
 .f-rd .hint{color:var(--muted); left:16px; right:auto; top:34px; bottom:auto}   /* under the label: the film's lower right is where the devices pass */
 @media (max-width:560px){ .f-rd .hint{display:none} }   /* 11-20: on a phone the second line ran into the laptop in the film */
 
 /* Music cover: until there is audio and footage, just the two songs, set in type (no fake footage).
    It is only as tall as its words, a strip rather than an empty poster; give it the full frame again once there is a real cover */
-.f-mu{background:#efe9df; border:1px solid var(--rule)}
+/* 12-06 user: no tinted panel or box here; the cards sit on the page's own off-white, set off by one rule like the rest of the site.
+   Before: index-before-mu-home-flat-2026-12-06.html */
+.f-mu{background:transparent; border:0; border-top:1px solid var(--rule); border-radius:0}
 .frame.f-mu{aspect-ratio:auto}
-.mu-type{position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:0 6%; padding:clamp(22px,4vw,48px)}
-.mu-type .k{grid-column:1 / -1; font-size:13px; color:var(--mu-accent); margin-bottom:clamp(24px,4vw,44px)}
+.mu-type{position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:clamp(28px,3vw,40px) 8%; padding:clamp(18px,2.4vw,28px) 0 0}
+.mu-type .k{grid-column:1 / -1; font-size:13px; color:var(--mu-accent); margin-bottom:clamp(6px,1.2vw,14px)}
 .mu-song b{display:block; font:400 clamp(26px,2.9vw,38px)/1.05 var(--display); letter-spacing:-.02em; color:var(--ink)}
 .mu-song span{display:block; margin-top:12px; font-size:14px; color:var(--muted); max-width:34ch}
 .mu-song i{display:block; width:42px; height:3px; background:var(--mu-accent); margin-bottom:16px; border-radius:2px}
+/* 12-05: the three cards share rows (line, title, text, link), so a title that wraps to two lines doesn't push its card down */
+a.mu-song{text-decoration:none; margin:-14px; padding:14px; border-radius:4px; transition:background .2s}
+.mu-song{display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0; align-content:start}
+.mu-song b{align-self:start} .mu-song .mu-go{align-self:end}
+.mu-song .mu-go{display:block; margin-top:16px; font-style:normal; font-size:13px; color:var(--mu-accent)}
+.mu-song.soon .mu-go{color:var(--muted)}
+.mu-strip{display:block; font:400 12px var(--mono); color:var(--muted); border:1px dashed rgba(0,0,0,.18); border-radius:3px; padding:10px 12px; margin-bottom:16px; font-style:normal}
+@media (hover:hover){ a.mu-song:hover{background:rgba(0,0,0,.035)} a.mu-song:hover b{text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px} }
+a.mu-song:focus-visible{outline:2px solid var(--mu-accent); outline-offset:2px}
+.cover.split .frame{cursor:default} .cover.split .under h2 a{color:inherit; text-decoration:none} .cover.split .under a.go{text-decoration:none}
+@media (hover:hover){ .cover.split:hover h2{text-decoration:none} .cover.split:hover .under .go{color:var(--muted)} .cover.split .under h2 a:hover{text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px} .cover.split .under .go:hover{color:var(--ink)} }
 @media (max-width:560px){
   /* on a phone the two titles stack */
-  .mu-type{grid-template-columns:1fr; gap:22px}
+  .mu-type{grid-template-columns:1fr; gap:22px} .mu-song{grid-row:auto; grid-template-rows:none}
   .mu-type .k{margin-bottom:0}
 }
 
@@ -198,7 +216,9 @@ details.more[open]::details-content{block-size:auto}
 .panel h2{margin:0 0 16px; font:400 30px/1.15 var(--display); letter-spacing:-.01em; text-wrap:balance; max-width:28ch}
 .panel p{max-width:62ch; margin:0 0 14px}
 .panel .lead{font-size:17px; line-height:1.55}
+.panel .take{font:500 clamp(19px,1.8vw,22px)/1.4 var(--display); color:var(--w-ink); letter-spacing:-.005em; margin:6px 0 12px}   /* 12-05: one takeaway line per section/part; read alone, it tells the story */
 figure{margin:22px 0 26px}
+img{max-width:100%; height:auto}   /* 12-05: every <img> carries its real width/height, so its space is kept before it loads and the page doesn't jump */
 figure img{display:block; width:100%; border-radius:4px; border:1px solid var(--w-rule)}
 .livefig{position:relative; width:100%; overflow:hidden; border-radius:4px; border:1px solid var(--w-rule); background:var(--page); min-height:120px}
 .livefig iframe{position:absolute; left:0; top:0; border:0; transform-origin:0 0; display:block}
@@ -216,6 +236,17 @@ figcaption b{color:var(--w-ink); font-weight:500}
 .grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:22px 0}
 .grid2 .slot, .grid3 .slot{aspect-ratio:4/3}
 .gdev{grid-template-columns:2.6fr 1fr; align-items:start}
+/* 12-05: Call and Response, two columns on shared rows: title, meta, line, film, caption, 3D, link, note */
+.ch2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 32px; margin:18px 0 8px}
+.ch2 .chap{display:grid; grid-row:span 8; grid-template-rows:subgrid; row-gap:0; align-content:start}
+.ch2 h3.ch{margin-top:0}
+.chvid{position:relative; aspect-ratio:16/9; margin-top:6px} .chvid iframe{position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:4px; background:#000}
+.chvid .slot{height:100%; aspect-ratio:auto!important}
+.chcap{font-size:13px; color:var(--w-muted); margin:8px 0 14px!important} .chcap b{font-weight:500; color:var(--w-ink)}
+.ch2 .live3d{aspect-ratio:4/3}
+.popup-wip{margin-top:36px} .pop-grid{display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:12px} .pop-grid .slot{aspect-ratio:auto; min-height:160px}
+.public .popup-wip{display:none}   /* until there is material from Dec 9 */
+@media (max-width:760px){ .ch2{grid-template-columns:minmax(0,1fr); gap:40px} .ch2 .chap{display:block; grid-row:auto} .pop-grid{grid-template-columns:1fr 1fr} .pop-grid .slot:first-child{grid-column:1 / -1} }
 .chapters .live3d{aspect-ratio:4/3}
 .chapters{gap:28px}
 h3.ch{margin:16px 0 2px; font-size:18px; font-weight:500}
@@ -266,6 +297,7 @@ table.cmp:not(.eng){max-width:980px}   /* two text columns: keep each line reada
 .intro2{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:start; margin-bottom:22px}
 .intro2 p{margin:0!important; max-width:none!important}
 .intro2 .contrib{border-top:2px solid #b4441f; padding-top:10px} .intro2 .contrib b{display:block; margin:0 0 4px}
+.rd-open{margin-bottom:28px} .rd-open .lead{margin:0 0 16px!important} .rd-open .contrib{border-top:2px solid #b4441f; padding-top:10px; margin:0!important} .rd-open .contrib b{display:block; margin:0 0 4px}   /* 12-05: a real note next to the film opens the page */
 .chat-row{margin-top:30px; padding-top:20px; border-top:1px solid var(--w-rule)} .chat-row .idea-h{margin-top:0} .chat-row > p{max-width:76ch} .chat-row details{margin-top:4px}
 .chat-row .cmp-wrap{margin-top:14px}
 .duo-tight{margin-top:30px; padding-top:22px; border-top:1px solid var(--w-rule)} .duo-tight .idea-h{margin-top:0}
@@ -285,8 +317,8 @@ table.cmp:not(.eng){max-width:980px}   /* two text columns: keep each line reada
 .note-ex p{font:400 20px/1.45 "Newsreader", Georgia, serif; color:#b4441f; margin:0 0 12px!important; max-width:none!important}
 .note-ex ul{list-style:none; margin:0; padding:12px 0 0; border-top:1px solid var(--w-rule); display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--w-muted)}
 .note-ex li::before{content:"→ "; color:#b4441f}
-.turns{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; margin:8px 0 18px}
-.turns > div{border-top:2px solid #b4441f; padding-top:12px} .turns small{display:block; font-size:13px; color:var(--w-faint)}
+.turns{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:28px; margin:8px 0 18px}   /* 12-05: three or four turns */
+.turns > div{border-top:2px solid #b4441f; padding-top:12px} body.w-ss .turns > div{border-top-color:var(--w-accent)} .turns small{display:block; font-size:13px; color:var(--w-faint)}
 .turns b{display:block; font-weight:500; font-size:16.5px; margin:4px 0 10px}
 .turns p{font-size:15px; color:var(--w-muted); margin:0 0 10px!important} .turns i{display:block; font-style:normal; font-size:13px; color:var(--w-ink); font-weight:500; margin-bottom:2px}
 @media (max-width:860px){ .turns{grid-template-columns:1fr} }
@@ -344,6 +376,9 @@ pre.code .c{color:var(--w-faint)}
 .timeline li{padding:0 0 18px 18px; position:relative}
 .timeline li::before{content:""; position:absolute; left:-4px; top:8px; width:7px; height:7px; border-radius:50%; background:var(--w-accent)}
 .timeline .when{font:400 12px var(--mono); color:var(--w-muted)}
+.piecenav{display:flex; justify-content:space-between; gap:20px; border-top:1px solid var(--w-rule); margin-top:48px; padding-top:18px}
+.piecenav a{text-decoration:none; font:400 20px var(--display); color:var(--w-ink)} .piecenav a small{display:block; font-size:12.5px; color:var(--w-muted)} .piecenav .pn-next{text-align:right} .piecenav a:hover{text-decoration:underline; text-underline-offset:4px}
+.piecenav + .next{margin-top:18px}
 .next{display:flex; justify-content:flex-end; border-top:1px solid var(--w-rule); margin-top:36px; padding-top:18px}
 .next a{text-decoration:none; font:400 20px var(--display)}
 .next a small{display:block; font-size:12.5px; color:var(--w-muted); text-align:right}
@@ -504,7 +539,7 @@ body.w-ss .foot .mailtxt, body.w-rd .foot .mailtxt, body.w-mu .foot .mailtxt{col
 .ptl .when{font-size:13px; color:var(--w-muted); padding-top:2px; font-variant-numeric:tabular-nums}
 .ptl .what b{display:block; font-size:15.5px; font-weight:500; margin-bottom:4px}
 .ptl .what p{font-size:15px; color:var(--w-muted); margin:0!important}
-.ptl .media img{border-radius:4px; border:1px solid var(--w-rule); display:block; width:100%}
+.ptl .media img{border-radius:4px; display:block; width:100%}   /* 12-05 user: no frame around pictures */
 .ptl .media .slot{aspect-ratio:16/9}
 .ibi{border:1px solid var(--w-rule); border-radius:4px; padding:10px 10px 8px}
 .ibi canvas{width:100%; height:auto; display:block}
@@ -531,6 +566,8 @@ body.w-ss .foot .mailtxt, body.w-rd .foot .mailtxt, body.w-mu .foot .mailtxt{col
 .pt-list a:hover{color:var(--w-ink)}
 .pt-list a[aria-current="true"]{color:var(--w-ink); background:rgba(127,127,127,.14)}
 .pt-links{display:flex; gap:16px; font-size:13.5px; white-space:nowrap}
+.pt-all{font:inherit; font-size:13px; color:var(--w-muted); background:none; border:1px solid var(--w-rule); border-radius:999px; padding:4px 12px; cursor:pointer; white-space:nowrap}
+.pt-all:hover{color:var(--w-ink); border-color:var(--w-muted)} .pt-all[aria-pressed="true"]{color:var(--w-ink); background:rgba(127,127,127,.10)}
 .pt-links a{color:var(--w-muted)}
 .pt-links-m{display:none}
 @media (max-width:560px){
@@ -540,7 +577,7 @@ body.w-ss .foot .mailtxt, body.w-rd .foot .mailtxt, body.w-mu .foot .mailtxt{col
   .pt-back span{display:none}
   .pt-back{font-size:18px; padding:0 8px 0 2px}
   .pt-list{order:0!important; flex-basis:auto!important; -webkit-mask-image:linear-gradient(90deg,#000 82%,transparent); mask-image:linear-gradient(90deg,#000 82%,transparent); padding-right:28px}
-  .pt-links{display:none!important}
+  .pt-links{display:none!important} .pt-all{display:none}
   .pt-links-m{display:flex; gap:18px; font-size:14px; margin:0 0 22px}
   .pt-links-m a{color:var(--w-muted)}
   .panel{scroll-margin-top:30px}
@@ -569,6 +606,8 @@ body.w-ss .foot .mailtxt, body.w-rd .foot .mailtxt, body.w-mu .foot .mailtxt{col
 .demo h3{margin:0; font-size:19px; font-weight:500}
 .demo-grid{grid-template-columns:repeat(2,minmax(0,260px)) minmax(240px,1fr); align-items:center; gap:28px; margin:20px 0 4px}
 .demo-what{font-size:15px; margin:0 0 12px!important} .demo-what b{font-weight:500; color:var(--w-ink)}
+.demo-start{display:flex; align-items:center; gap:14px 18px; flex-wrap:wrap} .demo-start .demo-what{margin:0!important}   /* 12-05: the hint sits by the button it belongs to */
+.pt-table tr.hl th, .pt-table tr.hl td{color:var(--w-ink); font-weight:500}
 .demo .nfig-hint a{color:var(--w-ink)}
 .demo-link{margin:6px 0 0!important}
 @media (max-width:900px){ .demo-grid{grid-template-columns:1fr 1fr; gap:18px} .demo-side{grid-column:1/-1} }
@@ -789,6 +828,18 @@ body.w-mu .slot, body.w-mu .grid2 .slot, body.w-mu .ptl .media .slot{aspect-rati
 /* 12-01: the music page gets real figures, clip players and "Coming" lines instead of placeholder boxes.
    Same rules as the figures: thin rules, one accent, dashed = not done yet. */
 .mu-songs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px; margin:22px 0 0}
+/* 12-06 user: Listen page as a two-column wall, the work first (film, figure, clip), then the words. No tint, no boxes, like the home page.
+   Before: index-before-mu-final-layout-2026-12-06.html */
+.mu-wall{list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(40px,4.5vw,64px) clamp(28px,3.5vw,56px); margin:26px 0 0; padding:28px 0 0; border-top:1px solid var(--w-rule)}
+.mu-wall > li{display:flex; flex-direction:column; min-width:0}
+.mu-wall .mu-media{display:block; aspect-ratio:16/9; margin:0 0 14px; overflow:hidden}
+.mu-wall .mu-media img{display:block; width:100%; height:100%; object-fit:contain}
+.mu-wall .mu-media .filmvid{margin:0; height:100%}
+.mu-wall .clip{margin:0 0 16px}
+.mu-wall h3{margin:0 0 4px; font:400 24px/1.2 var(--display)} .mu-wall h3 a{color:inherit; text-decoration:none} .mu-wall h3 a:hover{text-decoration:underline}
+.mu-wall .mu-open{margin-top:auto; padding-top:14px; font-size:13px; color:var(--mu-accent); text-decoration:none} .mu-wall .mu-open:hover{text-decoration:underline}
+@media (max-width:860px){ .mu-wall{grid-template-columns:1fr} }
+.mu-list{list-style:none; margin:22px 0 0; padding:0} .mu-list li{border-top:1px solid var(--w-rule); padding:22px 0 26px} .mu-list h3{margin:0 0 4px; font:400 24px/1.2 var(--display)} .mu-list h3 a{color:inherit; text-decoration:none} .mu-list h3 a:hover{text-decoration:underline}
 .mu-songs h3{margin:0 0 4px; font:400 24px/1.2 var(--display)}
 .mu-h3{margin:44px 0 6px; font:400 22px/1.2 var(--display)}
 .panel h2.mu-h2b{margin-top:64px}
@@ -808,6 +859,16 @@ body.w-mu .mu-fig img{border:0; border-radius:0; min-width:720px}
 .clip-t{font:400 12px var(--mono); color:var(--w-muted); font-variant-numeric:tabular-nums}
 .mu-shot{margin:14px 0 0} .mu-shot img{max-width:260px}
 .ptl li > .full{grid-column:1 / -1; margin:6px 0 0}
+.ptl .sub-step{margin-top:16px; padding-top:14px; border-top:1px dashed var(--w-rule)} .ptl .sub-step .when{display:block; margin-bottom:2px; padding:0}   /* 12-05 user: two dated steps in one card */
+/* 12-05 user: every step sits two to a row; a step's picture, chart or clip goes under its date and text, so nothing leaves an empty column.
+   Only a wide figure (.full) or an odd one out takes the full row (pairTimelines) */
+@media (min-width:861px){
+  .ptl.paired{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 48px}
+  .ptl.paired > li{grid-template-columns:90px minmax(0,1fr)}
+  .ptl.paired > li:not(.wide) > .media{grid-column:1 / -1; margin-top:6px} .ptl.paired > li > .media:empty{display:none}
+  .ptl.paired > li.wide{grid-column:1 / -1; grid-template-columns:90px minmax(0,1fr) minmax(0,1.3fr)}
+  .ptl.paired > li.wide:has(> .media:empty) .what{grid-column:2 / -1}
+}
 .mu-who{display:none}
 @media (max-width:700px){
   .mu-grid .nfig-scroll{display:none}
@@ -825,6 +886,19 @@ body.w-mu .mu-fig img{border:0; border-radius:0; min-width:720px}
 body.w-mu .mu-sync-box img{min-width:0; border:1px solid var(--w-rule); border-radius:0}
 .mu-head{position:absolute; top:0; bottom:0; width:2px; margin-left:-1px; background:var(--w-ink); box-shadow:0 0 0 1px rgba(255,255,255,.75); opacity:0; pointer-events:none; transition:opacity .2s}
 .mu-sync.on .mu-head{opacity:1}
+/* 12-05 MP3 Visor: sketches over film frames, two by two */
+.vz-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:14px 0 0} .vz-grid figure{margin:0}
+.vz-grid img{display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border:0!important; border-radius:3px}
+.vz-two{margin-top:26px}
+.vz-proj{margin-top:18px} .vz-proj img{border:0!important}
+.vz-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#visorSync .mu-sync-box{cursor:ew-resize; touch-action:none; user-select:none} #visorSync img{pointer-events:none}
+h4.vz-h{margin:22px 0 6px; font-size:15px; font-weight:500; color:var(--w-ink)}
+.vz-strip{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin:12px 0 0} .vz-strip figure{margin:0}
+.vz-strip img{display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border:0!important; border-radius:3px}
+.vz-strip figcaption{font-size:12.5px; color:var(--w-muted); margin-top:4px} .vz-strip figcaption b{color:var(--w-ink); font-weight:500; margin-right:4px}
+@media (max-width:760px){ .vz-three{grid-template-columns:1fr 1fr} .vz-strip{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.vz-cap{font-size:14px; color:var(--w-muted); margin:8px 0 0!important} .vz-cap b{font-weight:500; color:var(--w-ink)}
 @media (max-width:860px){ .mu-songs{grid-template-columns:1fr; gap:28px} }
 body.w-mu .intro2{display:block} body.w-mu .intro2 > *{margin:0 0 14px!important}
 body.w-rd .panel h2, body.w-rd .panel h3, body.w-rd .nfig h3{max-width:none; text-wrap:wrap}
@@ -1057,6 +1131,10 @@ const slot = (title, note, cls = '') => `<div class="slot ${cls}"><div><b>${titl
 const EMAIL = 'xiz190@ucsd.edu';
 const LINKEDIN = '';
 /* the midterm video (Google Drive, "anyone with the link can view"); the link shows once this is filled in */
+/* 12-05 (user chose A): the Sound States cover becomes one short muted loop of the finished piece, hat and plotter at work
+   together, like Creator Radar's film cover. Fill in the two files once the footage exists; until then the cover stays as it is. */
+const SS_COVER_FILM = '';     // e.g. ss-cover.mp4 in the media folder (10–15 s loop, 1280×720, no sound needed)
+const SS_COVER_POSTER = '';   // e.g. ss-cover-poster.jpg in the media folder (a frame from it). 12-06: not written as a path here, or build-public.sh tries to copy it
 const MIDTERM_VIDEO = 'https://drive.google.com/file/d/1FqIkD63cqGuE00N4XDWmq7jDyI3Zk16-/view?usp=drive_link';   // full https:// link; the icon stays hidden while this is empty
 /* DRAFT = true shows the writing prompts, dashed placeholder boxes, editor notes and unfinished sections, so I can see what's left.
    Set it to false before showing the site to anyone: all of those disappear, and a project with no section ready stops being a link.
@@ -1172,13 +1250,13 @@ function portraits() {
 /* Experience, first screen: one song heard in two states, plus a 20-second run from one to the other */
 function demoPair() {
   return `<section class="nfig dk demo" aria-label="One song, two states">
-    <div class="demo-head"><h3>One song, two states</h3><button type="button" class="mx-play demo-go" aria-pressed="false">▶ Hear it settle · 20 s</button></div>
+    <div class="demo-head"><h3>One song, two states</h3><div class="demo-start"><p class="demo-what">Listen for the <b>drums stepping back</b> while the <b>Rhodes stays</b>.</p><button type="button" class="mx-play demo-go" aria-pressed="false">▶ Hear it settle · 20 s</button></div></div>
     <div class="pt-grid demo-grid">
       ${[['aroused', 'Matched start'], ['calm', 'Calm landing']].map(([k, l]) => `<div class="pt big"><div class="ptc" data-state="${k}" role="button" tabindex="0" aria-pressed="false" aria-label="Hear Bossa Afternoon: ${l.toLowerCase()}"><canvas width="600" height="600" data-state="${k}" data-col="${PORTRAIT_BOARD.relax[1]}"></canvas>${HAND}${PLAY}</div><b>${l}</b></div>`).join('')}
       <div class="demo-side">
-        <p class="demo-what">Listen for the <b>drums stepping back</b> while the <b>Rhodes stays</b>.</p>
+        <p class="demo-what">Then compare the two moments yourself: <b>click either circle</b> to switch at the same moment in the song.</p>
         <table class="pt-table"><thead><tr><th></th><th>Start</th><th>Landing</th></tr></thead><tbody data-spec-table></tbody></table>
-        <p class="nfig-hint">Bossa Afternoon, real stems. These are the two ends of the Relax guide (openness 100 and 45), set by hand, not a live heart reading. Click either circle to switch at the same moment in the song. <a href="#ss-anatomy">How it works →</a></p>
+        <p class="nfig-hint">Bossa Afternoon, real stems. These are the two ends of the Relax guide (openness 100 and 45), set by hand, not a live heart reading. <a href="#ss-anatomy">How it works →</a></p>
       </div>
     </div>
   </section>`;
@@ -1230,7 +1308,7 @@ function drawPortraits(root) {
     if (tb && St.calm && St.aroused) {
       const n = x => (+x).toFixed(2), lp = d => d.cutoff >= 18000 ? 'open' : (d.cutoff / 1000).toFixed(1) + ' kHz';
       const rows = [['openness', d => Math.round(d.a * 100)], ['low-pass', lp], ['Rhodes', d => n(d.gains.piano)], ['color', d => n(d.gains.synth)], ['bass', d => n(d.gains.bass)], ['drums', d => n(d.gains.drums)]];
-      tb.innerHTML = rows.map(([k, f]) => `<tr><th>${k}</th><td>${f(St.aroused)}</td><td>${f(St.calm)}</td></tr>`).join('');
+      tb.innerHTML = rows.map(([k, f]) => `<tr${k === 'Rhodes' || k === 'drums' ? ' class="hl"' : ''}><th>${k}</th><td>${f(St.aroused)}</td><td>${f(St.calm)}</td></tr>`).join('');
     }
   }).catch(err => console.warn('portrait data', err));
 }
@@ -1633,30 +1711,37 @@ const PROJECTS = {
         <p class="lead"><span class="tbc">Sound States is music on the web that rearranges itself: you choose the state, and your heart rate tunes how the song is arranged inside it.</span></p>
         ${demoPair()}
         <p class="demo-link"><a class="deep" href="https://xiz190.github.io/sound-states/" target="_blank" rel="noopener">Try the full site in your browser ↗</a></p>
-        <p class="wip-note"><b>Work in progress · Nov 2026.</b> I. Answer was shown at the midterm critique on Nov 18; II. Record will be shown on Dec 3. Next: a wearable heart sensor, so the piece runs hands-free, and a page that responds without tapping or watching a screen.</p>
-        <div class="worn-row">
-          <figure class="worn"><img src="media/hat-worn.jpg" alt="Wearing the hat: a black robotic hand rests over the right ear" loading="lazy">
-            <figcaption><b>I. Answer at the midterm, Nov 18, 2026.</b> The heart sensor is still held in the other hand; making it wearable is the next step.</figcaption></figure>
-          ${slot('Film', 'Coming once the heart sensor is wearable and the whole piece runs together.' + (MIDTERM_VIDEO ? `<br><a href="${MIDTERM_VIDEO}" target="_blank" rel="noopener">For now, watch the midterm video ↗</a>` : ''), 'keep film-slot')}
-        </div>
+        <p class="wip-note"><b>Work in progress · Dec 2026.</b> I. Answer was shown at the midterm critique on Nov 18. II. Record is built and draws real cards; a film of it is coming, and a public pop-up on Dec 9. Next for the hat: a wearable heart sensor, so the piece runs hands-free, and a page that responds without tapping or watching a screen.</p>
+        <!-- 12-05 user: each piece gets its own film at the top of its column (the worn photo goes; the films show the hat worn);
+             the two columns share rows so they line up; the Dec 9 pop-up gets its own row under both -->
         <h3 class="sub-h">Call and Response, the physical chapter</h3>
-        <div class="grid2 chapters">
-          <div>
-            <div class="live3d" id="ssMount" title="See how the hat works"><div class="loading">Loading the hat…</div></div>
+        <div class="chapters ch2">
+          <div class="chap">
             <h3 class="ch">I. Answer</h3>
             <div class="chmeta">Midterm · worn · critique Nov 18</div>
             <p class="chlead">A hat with a hand at the right ear and a single finger at the left. In Relax, how far the hand opens is how many voices of the song you can hear right now; the single finger taps each heartbeat.</p>
+            <div class="chvid">${MIDTERM_VIDEO ? `<iframe src="${MIDTERM_VIDEO.replace(/\/view.*$/, '/preview')}" title="I. Answer at the midterm critique, Nov 18, 2026" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>` : slot('I. Answer, the film', 'placeholder', 'keep')}</div>
+            <p class="chcap"><b>At the midterm critique, Nov 18.</b> The heart sensor is still held in the other hand.</p>
+            <div class="live3d" id="ssMount" title="See how the hat works"><div class="loading">Loading the hat…</div></div>
             <a class="deep" href="https://xiz190.github.io/sound-states/call-and-response/hat.html" target="_blank" rel="noopener">Play the hat in 3D ↗</a>
             <p class="chnote">3D model of the midterm piece. Open it to hear the song and watch the hand follow: choose the state, how the hand moves and the heart, then click the hand or the finger to see the parts.</p>
           </div>
-          <div>
-            <div class="live3d" id="ssPlotMount" title="Watch it draw a card"><div class="loading">Loading the plotter…</div></div>
+          <div class="chap">
             <h3 class="ch">II. Record</h3>
-            <div class="chmeta">Final · shown Dec 3</div>
+            <div class="chmeta">Final · built Dec 2026 · pop-up Dec 9</div>
             <p class="chlead">Listen for two or three minutes. While you listen, a pen draws your heartbeat; when the music ends, it adds the four voices you heard, and you take the card home.</p>
+            <div class="chvid">${slot('II. Record, the film', 'Coming: the real machine drawing a card.', 'keep')}</div>
+            <p class="chcap"><em class="draft">[Caption: where and when it was filmed.]</em></p>
+            <div class="live3d" id="ssPlotMount" title="Watch it draw a card"><div class="loading">Loading the plotter…</div></div>
             <a class="deep" href="https://xiz190.github.io/sound-states/call-and-response/plotter.html" target="_blank" rel="noopener">Watch it draw a card ↗</a>
-            <p class="chnote">3D model on simulated data. It still draws an earlier card design and will be updated once the piece is built.</p>
+            <p class="chnote">3D model on simulated data. It still draws an earlier card design; next, I rebuild it from the real machine the same way as the hat.</p>
           </div>
+        </div>
+        <div class="popup-wip">
+          <h3 class="sub-h">In public: the pop-up, Dec 9</h3>
+          <p><em class="draft">[One or two sentences: where it ran, how many people sat down and listened, what the questionnaire and my notes showed.]</em></p>
+          <div class="pop-grid">${slot('Pop-up', 'video: someone listening while the card is drawn')}${slot('Photo', 'the setup in place')}${slot('Photo', 'a listener with their card')}${slot('Photo', 'cards from the day')}</div>
+        </div>
         </div>`,
       idea: () => `
         <h2>You choose the state. Your heart rate tunes it.</h2>
@@ -1694,9 +1779,35 @@ function stemGainFor(curve, a) {
     case 'peak':  return Math.pow(a, 1.6);       <span class="c">// drums: only near the top</span>
   }
 }</pre>
-        <figcaption>The same function sets the speaker levels and how far each finger opens.</figcaption>`,
+        <figcaption>The same function sets the speaker levels and how far each finger opens.</figcaption>
+        <!-- 12-05 facts: 文书/我的决定-总记录.md §六; hat.html "runs the same rule as the hat's phone page" (last changed Nov 19);
+             147B/sound_states_hat backups 11-30 (ear filter), 12-02 (rest straight + signal off). Web hat not yet updated for Dec 2. -->
+        <h3 class="sub-h">The hat on the web and the hat on my head</h3>
+        <p class="take">The 3D hat runs the same rule as the phone page that drives the real one.</p>
+        <p>I rebuilt the piece in 3D from its real parts. I gave AI the printed parts (STL files), measured sizes, photos, the wiring and the code; its first draft had parts passing through each other and stacked the wrong way, so I corrected them one by one in Blender. Online, the rule that turns each layer's volume into how far each finger opens is the same one the phone sends to the hat, so the model moves the way the real hand does.</p>
+        <details class="more"><summary>When the real piece changed, the code changed: three examples</summary>
+          <ul class="lim">
+            <li><b>The resting hand.</b> The code used to rest the hand curled over the ear, which kept the servos pulling against the line, and they started to burn out. Now, with no music, the fingers straighten and the signal is cut, and a finger held curled for more than four seconds eases off (Dec 2, in the hat's firmware and phone page). The 3D hat rests the same way.</li>
+            <li><b>The hand over the ear.</b> When the hand closes, the phone page now muffles the sound, the way cupping your ear does (Nov 30).</li>
+            <li><b>The plotter's pen.</b> After an interrupted run the pen sat off its mark. The page the hat serves on its own Wi-Fi hotspot now nudges the pen and the board by a millimetre or a centimetre and lifts or lowers the pen, so I can line the plotter up again from my seat, by eye.</li>
+          </ul>
+        </details>`,
       process: () => `
         <h2>How it got here</h2>
+        <!-- 12-05: same pattern as Creator Radar's process: three turns open, the whole timeline (unchanged) in one fold -->
+        <h3 class="idea-h">Three turns</h3>
+        <div class="turns">
+          <div><small>Jul – Aug 2026</small><b>Listeners heard other states</b>
+            <p><i>What happened</i>I sent the Relax, Imagine and Motion songs to five friends without saying which state each was for, and asked what state, feeling and image came to mind.</p>
+            <p><i>What I changed</i>I changed the songs from their answers and asked again, over several rounds; a song stayed only once their answers matched its state.</p></div>
+          <div><small>Sep 20</small><b>Heart rate is arousal, not mood</b>
+            <p><i>What happened</i>At first, heart rate was meant to pick the music. But it can only say how stirred up you are, not what you feel.</p>
+            <p><i>What I changed</i>You choose the state, and heart rate only tunes the sound inside it.</p></div>
+          <div><small>Oct 12</small><b>A wave in my own heartbeat</b>
+            <p><i>What happened</i>Breathing normally, my beat-to-beat intervals wander. Following a slow pace, they swing in a wave every eight seconds.</p>
+            <p><i>What I changed</i>That wave became what Record, the final piece, draws.</p></div>
+        </div>
+        <details class="more"><summary>Full timeline, Mar → Dec: 13 steps, with the breathing chart and build photos</summary>
         <ol class="ptl">
           <li><div class="when">Mar – Apr 2026</div><div class="what"><b>The idea</b><p>After Musical Psychoacoustics (MUS 175, fall 2025), I started planning music that changes with the listener's state: which states, what each one needs from the sound, and what research could ground it.</p></div>
             <div class="media"></div></li>
@@ -1704,9 +1815,8 @@ function stemGainFor(curve, a) {
             <div class="media"></div></li>
           <li><div class="when">Jul – Aug 2026</div><div class="what"><b>Blind listening</b><p>I sent the Relax, Imagine and Motion songs to five friends without saying which state each was for, and asked what state, what feeling, what image came to mind. I changed the songs from their answers and asked again, over several rounds; a song stayed only once their answers matched its state.</p></div>
             <div class="media"></div></li>
-          <li><div class="when">Aug 2026</div><div class="what"><b>EQ presets and the emotion model</b><p>EQ presets (Grand, Power, Clear) shape each song's character and space, and the emotion model arrives: Russell's circumplex, valence and arousal.</p></div>
-            <div class="media"></div></li>
-          <li><div class="when">Sep 20</div><div class="what"><b>Heart rate is arousal, not mood</b><p>At first, heart rate was meant to pick the music. But it can only say how stirred up you are, not what you feel. So you choose the state, and heart rate only tunes the sound inside it.</p></div>
+          <li><div class="when">Aug – Sep 2026</div><div class="what"><b>EQ presets and the emotion model</b><p>EQ presets (Grand, Power, Clear) shape each song's character and space, and the emotion model arrives: Russell's circumplex, valence and arousal.</p>
+              <div class="sub-step"><span class="when">Sep 20</span><b>Heart rate is arousal, not mood</b><p>At first, heart rate was meant to pick the music. But it can only say how stirred up you are, not what you feel. So you choose the state, and heart rate only tunes the sound inside it.</p></div></div>
             <div class="media"></div></li>
           <li><div class="when">Late Sep 2026</div><div class="what"><b>The website</b><p>A disc to choose your state, real stems in Relax, heart rate, and an A/B listening test to tune how each layer follows it.</p></div>
             <div class="media">${slot('Website screen recording', 'placeholder')}</div></li>
@@ -1717,20 +1827,33 @@ function stemGainFor(curve, a) {
           <li><div class="when">Nov 3</div><div class="what"><b>Match briefly, then guide</b><p>A 2026 experiment (Lowe-Brown et al.) found that matching the listener first calmed people no better than going straight to calm music. So Relax now matches you for only a few seconds, and the guide toward calm does the work.</p></div>
             <div class="media"></div></li>
           <li><div class="when">Nov 8</div><div class="what"><b>The hand, modelled</b><p>Every printed part, servo, pulley and line placed in 3D from the real build, so the web version moves like the real one.</p></div>
-            <div class="media"><img src="media/mano-hardware.jpg" alt="Isometric render of the printed hand with servos, pulleys and fishing line" loading="lazy"></div></li>
+            <div class="media"><img width="1400" height="1050" src="media/mano-hardware.jpg" alt="Isometric render of the printed hand with servos, pulleys and fishing line" loading="lazy"></div></li>
           <li><div class="when">Nov 18</div><div class="what"><b>I. Answer</b><p>The hat, worn, at the midterm critique. The boards sit on the brim, wired by hand; tidying the wiring is part of the next round.</p></div>
-            <div class="media"><img src="media/hat-build.jpg" alt="The brim of the hat: the servo driver and the ESP32, with servo cables running to the hand" loading="lazy"></div></li>
-          <li><div class="when">Dec 3</div><div class="what"><b>II. Record</b><p>The plotter, printed and assembled; the first cards.</p></div>
+            <div class="media"><img width="1400" height="1050" src="media/hat-build.jpg" alt="The brim of the hat: the servo driver and the ESP32, with servo cables running to the hand" loading="lazy"></div></li>
+          <li><div class="when">Dec 2026</div><div class="what"><b>II. Record</b><p>The plotter, printed and assembled; the first cards.</p></div>
             <div class="media">${slot('The plotter', 'placeholder — print, assembly, first card')}</div></li>
-        </ol>`,
+          <li><div class="when">Dec 9</div><div class="what"><b>Pop-up</b><p><em class="draft">[Where it ran, how many people sat down, what the questionnaire and my notes showed.]</em></p></div>
+            <div class="media">${slot('Pop-up', 'placeholder: footage and photos from the pop-up, Dec 9')}</div></li>
+        </ol>
+        </details>`,
       reflection: () => `
         <h2>What it can't do</h2>
         <div class="stack"><p>Heart rate measures arousal, not emotion, so it never picks the mood. At rest the sensor is noisy; slow breathing makes the signal readable again.</p>
         <p>The hand at the ear is a gesture of listening, not an acoustic filter. There are gaps between the fingers, so it changes what you hear only a little. I'll put the measurement here once it's done.</p>
         </div>
         <h3 class="refl-h">How I used AI</h3>
-        <div class="stack"><p class="draft-block">The songs in Relax, Imagine and Motion were generated by AI from my keywords and refined over many rounds. For some, I joined the best sections of different versions and had the AI re-cover the joined take until the seams held. In Ableton Live and Logic Pro I shaped each toward the colour I hear for the whole piece, pulling back sudden jumps that would jolt a listener and taming sounds that don't fit, and split the Relax songs into stems. Work and Sleep are soundscapes, not songs. Some of their sounds (rain, fire, birds, a keyboard) were generated by AI; I edited them into seamless loops and pools of one-off events placed around the listener. The rest (noise beds, wind, drips, bells) are synthesised in code. I wrote the code with an AI coding assistant.</p>
-        <p class="draft-block">The decisions are mine: that heart rate only measures arousal and never picks the mood, the five states and their tempo ranges, which layer follows which curve (tuned by my own A/B listening), and what the system won't claim.</p>
+        <div class="stack"><p class="draft-block"><b>Music.</b> The songs in Relax, Imagine and Motion were generated by AI from my keywords and refined over many rounds. For some, I joined the best sections of different versions and had the AI re-cover the joined take until the seams held. In Ableton Live and Logic Pro I shaped each toward the colour I hear for the whole piece, pulling back sudden jumps that would jolt a listener and taming sounds that don't fit, and split the Relax songs into stems. Work and Sleep are soundscapes, not songs. Some of their sounds (rain, fire, birds, a keyboard) were generated by AI; I edited them into seamless loops and pools of one-off events placed around the listener. The rest (noise beds, wind, drips, bells) are synthesised in code.</p>
+        <!-- 12-05 sources: 147B/sound_states_hat/README.md + .ino (12-02), 147B/plotlet-固件/plotter_esp_arduino.ino (11-28/29 notes),
+             voice/sound-states-demo/事实表-单一来源.md (A6/A7, Web Serial), sound-states-public/call-and-response/hat.html, 文书/我的决定-总记录.md §六 -->
+        <div class="draft-block"><p><b>Code.</b> Claude Code wrote the code. I said what each part should do, ran every change on the real hat and plotter, and said what to fix. It covers:</p>
+          <ul class="lim">
+            <li><b>The website.</b> The five states in Web Audio; each Relax layer's volume curve and the low-pass, tuned by my A/B listening; heart rate from the sensor over USB (Web Serial).</li>
+            <li><b>The hat.</b> An ESP32 runs its own Wi-Fi hotspot and serves the phone page; it takes each heartbeat from the sensor board over ESP-NOW and drives six servos through a PCA9685. The four Relax stems, compressed to fit the board's 5 MB, play from the hat itself. A calibration page sets each finger's two ends, stopping before the servo strains the line.</li>
+            <li><b>The plotter.</b> Plotlet's firmware (Lingdong Huang, MIT), changed after my tests: one Y motor runs its steps in reverse to match my wiring; two coils on per step for more torque, after the gantry lost steps on a test square; coils off between moves so the motors don't heat up. The phone page sends it the card over Web Bluetooth.</li>
+            <li><b>The 3D pages</b>, in three.js (below).</li>
+          </ul></div>
+        <p class="draft-block"><b>3D models.</b> I gave AI the printed parts (STL files from InMoov and Plotlet), sizes I measured, photos, the wiring and the code. It assembled a first model in Blender; parts passed through each other and some sat the wrong way round, so I placed them one by one by hand. The exported model runs in three.js with a joint for every finger segment: each pulley turns as far as its finger is told to close, and the fishing line follows. The 3D hat runs the same rule as the hat's phone page, and since Dec 5 it rests the way the real one does. The plotter's model is next, rebuilt the same way.</p>
+        <p class="draft-block"><b>Decisions.</b> Mine: that heart rate only measures arousal and never picks the mood, the five states and their tempo ranges, which layer follows which curve (tuned by my own A/B listening), and what the system won't claim. On the physical side: a hand at the ear, because cupping your ear changes what you hear; one card per song; and a hand that straightens and goes quiet at rest.</p>
         </div>
         <p class="draft-note">Draft from my notes. Check every sentence before it goes public.</p>`,
     },
@@ -1740,15 +1863,16 @@ function stemGainFor(curve, a) {
     world: 'w-rd', title: 'Creator Radar', kind: 'AI-assisted dashboards · 2026',
     tools: ['Next.js', 'Postgres', 'GitHub Actions', 'DeepSeek API', 'Blender'],
     links: [['Open Creator Radar ↗', 'https://creator-radar-xiz.vercel.app'], ['Code ↗', 'https://github.com/Xiz190/creator-radar']],
-    sub: { experience: 'the film · two radars', idea: 'why · a day · vs a chatbot', anatomy: 'the note · what gets kept · two fields', process: 'three turns', reflection: 'limits · AI use · next' },
+    sub: { experience: 'the film · two radars', idea: 'why · a day · vs a chatbot', anatomy: 'the note · what gets kept · two fields', process: 'four turns', reflection: 'limits · AI use · next' },
     body: {
       experience: () => `
-        <h2>On desktop and phone</h2>
-        <div class="intro2"><p class="lead">Creator Radar checks 15 AI-music and creative-tech sources, puts what matters to my work on top, and adds one line on what each change means for a creator. Policy Radar is the same engine, pointed at Chinese AI policy.</p>
+        <div class="duo rd-open"><div><h2>What changed this week, and what it means for my work</h2>
+          <p class="lead">Creator Radar checks 15 AI-music and creative-tech sources, puts what matters to my work on top, and adds one line on what each change means for a creator. Policy Radar is the same engine, pointed at Chinese AI policy.</p>
           <p class="contrib"><b>My part</b>I chose the sources, wrote the rules for filtering, rating and the notes, and designed how the desk, the phone and the morning email divide the work. An AI assistant wrote most of the code.</p></div>
+          <div>${radarLensCard()}</div></div>
         <video class="filmvid" controls playsinline preload="metadata" poster="media/radar-film-poster.jpg" src="media/radar-film.mp4" aria-label="Creator Radar product film, 24 seconds, with sound"></video>
-        <div class="film-cap"><p><b>The film.</b> Rendered in Blender from the live sites as they stood on Nov 13, 2026: real items, notes and counts.</p>
-          <p>Music: generated with Suno, edited and mixed by me in Ableton Live<br>Interface sounds: synthesised in code</p></div>
+        <div class="film-cap"><p><b>The film.</b> Rendered in Blender from the live sites as they stood on Nov 13, 2026: real items, notes and counts. I directed it: a short, fast phone-keynote style; the desktop and the phone companion; which radar leads; when each screen wakes, how the camera moves, where each item rises in. AI built the scenes in Blender from that direction.</p>
+          <p>Music: generated with Suno from four or five sets of my keywords, 20-odd takes; I picked, edited and mixed it in Ableton Live<br>Interface sounds: synthesised in code; I cut most of them</p></div>
         <div class="two-radars">
           <section class="rr cr">
             <h3>Creator Radar</h3>
@@ -1764,21 +1888,22 @@ function stemGainFor(curve, a) {
           </section>
         </div>`,
       idea: () => `
-        <div class="duo"><div><h2>What changed this week, and what it means for my work</h2>
-          <p class="lead">New AI tools, model updates and funding calls appear every week, spread across company blogs, trade press and Chinese tech media. Checking them by hand, I was always a step behind, and most of the news never said what a change meant for someone actually making a song.</p></div>
-          <div>${radarLensCard()}</div></div>
+        <div><h2>Why I built it</h2>
+          <!-- 12-05: context, reader-first and layer-by-layer come from the school statements (文书/初稿-2026-12-05/07, 08, 09) -->
+          <p class="lead">Running new media for a cultural organization in Beijing, interning at ByteDance and keeping my own dance and fitness account, I kept having to trace a piece of news back to where it was first published. New AI tools, model updates and funding calls appear every week, spread across company blogs, trade press and Chinese tech media. Checking them by hand, I was always a step behind, and most of the news never said what a change meant for someone actually making a song.</p></div>
+          </div>
         <div class="idea-grid">
-          <div><b>Go to the source</b><p>Tool makers' own blogs and release notes first, trade press second. 15 sources in English and Chinese, checked every 6 hours, or whenever I ask.</p></div>
-          <div><b>Put what matters on top</b><p>Every item is scored against rules I wrote, so the few that matter to my work come first and the morning list stays short.</p></div>
+          <div><b>Go to the source</b><p>Tool makers' own blogs and release notes first, trade press second. I clicked through each site layer by layer to find the page that actually publishes the updates. 15 sources in English and Chinese, checked every 6 hours, or whenever I ask.</p></div>
+          <div><b>Put what matters on top</b><p>I decided who reads it before writing any rules: the same headline matters differently to a creator and to a finance professional. Every item is scored against rules I wrote, so the few that matter to my work come first and the morning list stays short.</p></div>
           <div><b>Say what it means</b><p>A one-line note on every item, written for me. The AI comments; I decide.</p></div>
         </div>
         <div class="pair">
           <div><h3 class="idea-h">A day with it</h3>
           <p>Skim the morning email, read and save on the phone, dig in at the desk. Everything stays in my own archive with the full text, so I can search it, ask the site about it, or copy it into another model. For me it's a way to keep learning in a field that moves every week: what's worth my time, where things are heading, and what I should get better at next.</p>
-            <figure class="shot"><img src="media/live-email-1610.jpg" alt="The morning email: Worth your time today, then the first two items, each with a one-line note in red" loading="lazy"><figcaption><b>The morning email, Nov 14.</b> The day's items with their notes, 8:40 Beijing time.</figcaption></figure></div>
+            <figure class="shot"><img width="1000" height="625" src="media/live-email-1610.jpg" alt="The morning email: Worth your time today, then the first two items, each with a one-line note in red" loading="lazy"><figcaption><b>The morning email, Nov 14.</b> The day's items with their notes, 8:40 Beijing time.</figcaption></figure></div>
           <div><h3 class="idea-h">Why a second radar</h3>
           <p>It began as a bot I wrote for myself during my ByteDance internship, to follow official policy news without checking ministry sites by hand: my own project on my own time, reading only public government websites, with no company code or data. In September I pointed the same engine at AI-music tools, and that became Creator Radar. Policy Radar is still the version I expect to use at work, when I need to follow policy in one area.</p>
-            <figure class="shot"><img src="media/live-policy-1610.jpg" alt="Policy Radar's insights page, cropped to its title and the hot-topics chart" loading="lazy"><figcaption><b>Policy Radar, Nov 14.</b> The insights page, cropped to its title and hot topics.</figcaption></figure></div>
+            <figure class="shot"><img width="1000" height="625" src="media/live-policy-1610.jpg" alt="Policy Radar's insights page, cropped to its title and the hot-topics chart" loading="lazy"><figcaption><b>Policy Radar, Nov 14.</b> The insights page, cropped to its title and hot topics.</figcaption></figure></div>
         </div>
         <div class="chat-row">
           <div class="duo"><div><h3 class="idea-h">Why not just ask a chatbot?</h3>
@@ -1861,7 +1986,7 @@ function stemGainFor(curve, a) {
       process: () => `
         <h2>From a personal policy tool to a creator desk</h2>
         ${phaseStrip()}
-        <h3 class="idea-h">Three turns</h3>
+        <h3 class="idea-h">Four turns</h3>
         <div class="turns">
           <div><small>Sep 2</small><b>A policy monitor becomes a creator tool</b>
             <p><i>What happened</i>I make music with AI tools, and they change every week. I was checking tool blogs by hand, the way I used to check ministry sites.</p>
@@ -1872,6 +1997,9 @@ function stemGainFor(curve, a) {
           <div><small>Nov 3</small><b>A source broke without a sound</b>
             <p><i>What happened</i>Suno redesigned its blog, and the crawler quietly found nothing, without telling me.</p>
             <p><i>What I changed</i>Every source now has a health check: if one stops returning items, the run fails and I get an email.</p></div>
+          <div><small>Nov 30</small><b>"Success" that wasn't</b>
+            <p><i>What happened</i>Tracing single items back to their source, I found that 45 of 82 stored PetaPixel articles, since Oct 7, were the site's bot-blocking page. Every crawl had reported success.</p>
+            <p><i>What I changed</i>The fetcher now checks each page's response and title: a blocked page is stored as "no text captured", with the reason, instead of passing as an article. A run that finishes isn't proof the reader gets anything.</p></div>
         </div>
         <details class="more"><summary>Full timeline, Jun → Nov</summary>
         <ol class="ptl rtl">
@@ -1879,15 +2007,15 @@ function stemGainFor(curve, a) {
             <div class="media"></div></li>
           <li><div class="when">Aug 22</div><div class="what"><b>Online</b><p>First deployed to Vercel.</p><p class="why">From here on it is a website, not a script on my laptop.</p></div><div class="media"></div></li>
           <li><div class="when">Sep 2</div><div class="what"><b>Creator Radar</b><p>Turned toward AI-music tools, with an editorial interface: warm paper, one accent colour, type before boxes.</p><p class="why">Why: I make music with AI tools, and they change every week. The same engine could watch the tool makers instead of ministries.</p></div>
-            <div class="media"><img src="media/creator-home.jpg" alt="Creator Radar home page in September" loading="lazy"></div></li>
+            <div class="media"><img width="1600" height="1000" src="media/creator-home.jpg" alt="Creator Radar home page in September" loading="lazy"></div></li>
           <li><div class="when">Sep 18</div><div class="what"><b>Phone companion and the creator lens in two languages</b><p>A separate phone view for reading and saving; every item gets a short note for creators, written separately in Chinese and English.</p><p class="why">Why: I read on the way and dig in at the desk, so the phone does only reading and saving.</p></div>
-            <div class="media"><img src="media/phone-today.jpg" alt="The phone companion in September" loading="lazy"></div></li>
+            <div class="media"><img width="739" height="1600" src="media/phone-today.jpg" alt="The phone companion in September" loading="lazy"></div></li>
           <li><div class="when">Sep 25</div><div class="what"><b>Runs on its own</b><p>Public demo mode; crawling moved to a schedule on GitHub Actions, and the lens fills itself in after each run.</p><p class="why">Why: a crawl shouldn't depend on someone visiting the site, or on my laptop being on.</p></div><div class="media"></div></li>
           <li><div class="when">Oct</div><div class="what"><b>Rating by weight, not by fit</b><p>See "Three turns" above.</p></div><div class="media"></div></li>
           <li><div class="when">Nov 3</div><div class="what"><b>Knowing when a source breaks</b><p>See "Three turns" above.</p></div><div class="media"></div></li>
-          <li><div class="when">Nov 12</div><div class="what"><b>Policy Radar on the phone</b><p>The phone view, carried over to the second field.</p></div><div class="media"><img src="media/live-policy-phone.jpg" alt="Policy Radar's phone view" loading="lazy"></div></li>
-          <li><div class="when">Nov 13</div><div class="what"><b>A morning email, and a freeze</b><p>One email each morning with the day's new items and their notes. Both sites stopped changing after this, so the film could show one fixed version.</p></div><div class="media"><img src="media/live-email.jpg" alt="The morning email" loading="lazy"></div></li>
-          <li><div class="when">Nov 14</div><div class="what"><b>The film</b><p>Rendered in Blender from the frozen sites, with music I edited and mixed in Ableton Live.</p></div><div class="media"><img src="media/radar-film-poster.jpg" alt="A frame from the film" loading="lazy"></div></li>
+          <li><div class="when">Nov 12</div><div class="what"><b>Policy Radar on the phone</b><p>The phone view, carried over to the second field.</p></div><div class="media"><img width="520" height="1125" src="media/live-policy-phone.jpg" alt="Policy Radar's phone view" loading="lazy"></div></li>
+          <li><div class="when">Nov 13</div><div class="what"><b>A morning email, and a freeze</b><p>One email each morning with the day's new items and their notes. Both sites stopped changing after this, so the film could show one fixed version.</p></div><div class="media"><img width="1000" height="956" src="media/live-email.jpg" alt="The morning email" loading="lazy"></div></li>
+          <li><div class="when">Nov 14</div><div class="what"><b>The film</b><p>Rendered in Blender from the frozen sites, with music I edited and mixed in Ableton Live.</p></div><div class="media"><img width="1600" height="900" src="media/radar-film-poster.jpg" alt="A frame from the film" loading="lazy"></div></li>
         </ol>
         <p class="foot-note">Dates from the project's git history; the film from its working files.</p></details>`,
       reflection: () => `
@@ -1897,10 +2025,11 @@ function stemGainFor(curve, a) {
             <h3 class="refl-h">Chosen on purpose</h3>
             <ol class="lim">
               <li><b>A source I dropped.</b> CAPA, the performing-arts association, looked fine because its list loaded. The articles behind it were an empty single-page shell or scanned PDFs: 0 % readable. I removed it, and now test every source end to end: list, link and text.</li>
+              <li><b>No made-up numbers.</b> Policy Radar used to show a simulated AI summary and an invented similarity score; I took both out, and fixed five dashboard numbers that had been quietly wrong.</li>
               <li><b>Notes don't sync yet.</b> Saves and read marks are shared between phone and desktop; notes are not. Phone notes live on the server, desktop notes in the browser.</li>
             </ol>
             <details class="more"><summary>Five more limits</summary>
-            <ol class="lim" start="3">
+            <ol class="lim" start="4">
               <li><b>Kling and Jimeng aren't crawled.</b> Neither publishes a release feed, and their update pages only render in a full browser, which the crawler deliberately doesn't run: cheaper, and fewer things to break. Their big releases come in through Chinese AI media instead, a little later and less detailed.</li>
               <li><b>Every 6 hours.</b> The scheduler could run every few minutes, but these sources publish a few times a day, and hitting a site more often is how a crawler gets blocked.</li>
               <li><b>How an item's level is set.</b> Keyword scores spot big launches but can't read; the LLM reads but can miss a launch. The LLM's rating decides, and a launch the keywords flag gets one step up; unrelated AI news still drops.</li>
@@ -1932,39 +2061,80 @@ function stemGainFor(curve, a) {
     },
   },
   mu: {
-    ready: ['experience', 'anatomy', 'process'],   // idea and reflection join once written (12-02: Losing You + a guofeng piece; 月影入心 was only Suno's name for a draft)
-    world: 'w-mu', title: 'Original Music', kind: 'Songs · 2026–27',
+    paged: true,   // 12-05 (user): four separate works, so a tab shows one piece at a time instead of one long page
+    sections: [['listen', 'Listen'], ['ly', 'Losing You'], ['gf', 'Chinese-style'], ['cover', 'Studio cover'], ['visor', 'MP3 Visor'], ['mix', 'Mixing'], ['reflection', 'Reflection']],   // 12-05: one section per song (the other two projects keep SECTIONS)
+    ready: ['listen', 'ly', 'gf', 'visor'],   // cover and mix join once recorded/mixed; reflection once written
+    world: 'w-mu', title: 'Music Production', kind: 'Songwriting · studio recording · mixing · AI in the workflow',
     tools: ['Ableton Live', 'Logic Pro', 'Suno (arrangement drafts)', 'e945 · 4i4'],
     links: [],   // a Listen link goes here once a song is released
-    sub: { experience: 'two songs', idea: 'what they are about', anatomy: 'my part and the tools', process: 'piano sketch to Ableton', reflection: 'AI use' },
     body: {
       /* 12-01: figures come from music-lab/songs/电子-LosingYou/作品集证据/make_figures.py (it copies the SVGs into figs/);
          the audio players are .clip rows, wired by wireClips() */
-      experience: () => `
-        <h2>Losing You, and a guofeng piece</h2>
-        <p class="mu-meta">Songwriting and production</p>
-        <div class="mu-songs">
-          <div>
-            <h3>Losing You</h3>
-            <p class="mu-meta">Electronic, in English · Ableton Live</p>
-            <p>I found this melody at home in fall 2025, practicing piano; the piano was right there, so I recorded it on my phone. The melody, the piano part and the drum groove carried into Assignment 4 of my MUS 173A class, and Suno's cover kept all three. Since November I've been rebuilding the track in Ableton: I rewrote the bass and synth parts as MIDI under the AI lead and recorded the vocal myself.</p>
-            <p class="coming"><b>Coming</b>Rough mix, December 2026. The player here will always hold the newest version, labelled with its date.</p>
-          </div>
-          <div>
-            <h3>Guofeng piece <em class="draft">[title to come]</em></h3>
-            <p class="mu-meta">Guofeng instrumental · Logic Pro</p>
-            <p>Contemporary music in a traditional Chinese style, with the bamboo flute in the lead. The melody started as my own humming. I'm aiming for the sound of wuxia game and film scores like <i>Chinese Paladin</i> and <i>JX3</i>.</p>
-            <p><em class="draft">[What the moon in the title means to you, and the picture you want people to see. Title to come: 风月 / 月夜 …]</em></p>
+      /* 12-05: one section per song (user's choice), so each song reads as one story; mixing gets its own section with A/B for all three */
+      listen: () => { const coverOpen = secsOf('mu').some(([x]) => x === 'cover');   // 12-06: the cover's tile links only once its section is public
+        return `
+        <h2>Four pieces, four kinds of work</h2>
+        <p class="mu-meta">Songwriting · production · studio recording · music for picture</p>
+        <ol class="mu-wall">
+          <li><a class="mu-media" href="#mu-ly"><img src="figs/mu-wall-ly.svg" width="1600" height="900" alt="The five-note hook of Losing You in four versions, from the 2025 piano sketch to my rebuild" loading="lazy"></a>
+            <div class="clip" data-clip="audio/mu-ly-2025-173a.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Earliest track: my MUS 173A class project, 2025</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:26</span></div>
+            <h3><a href="#mu-ly">Losing You</a></h3><p class="mu-meta">Original song, electronic, in English · Ableton Live</p>
+            <p>Songwriting and arrangement: a melody found at the piano, carried through a class project and an AI draft into my own rebuild in Ableton.</p>
+            <p class="coming"><b>Coming</b>Rough mix of my rebuild, December 2026. It will replace this clip, labelled with its date.</p>
+            <a class="mu-open" href="#mu-ly">Open →</a></li>
+          <li><a class="mu-media" href="#mu-gf"><img src="figs/mu-wall-gf.svg" width="1600" height="900" alt="Melody lines of my humming and of two flute sections in the AI draft, on the same scale" loading="lazy"></a>
+            <div class="clip" data-clip="audio/mu-gf-2025-hum.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Where it began: my humming, 2025</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:19</span></div>
+            <h3><a href="#mu-gf">Chinese-style instrumental <em class="draft">[title to come]</em></a></h3><p class="mu-meta">Original instrumental, guofeng (国风) · Logic Pro</p>
+            <p>Production: AI-drafted parts rebuilt as my own in Logic Pro, around a melody that began as my humming.</p>
             <p class="coming"><b>Coming</b>Rough mix, December 2026.</p>
-          </div>
-        </div>`,
-      idea: () => `
-        <h2>What they're about</h2>
-        <p class="lead"><em class="draft">[Losing You: two or three sentences on what it's about, and why it leans toward the mood of Alan Walker's Faded.]</em></p>
-        <p class="lead"><em class="draft">[Guofeng piece: two or three sentences on the wuxia picture you're after.]</em></p>`,
-      anatomy: () => `
-        <h2>My part and the tools</h2>
-        <p class="lead">One example of my part: Suno's synth layer had a backing harmony buried in it. I heard it, took it out, and I'll sing that line myself. The table shows who did what at each stage.</p>
+            <a class="mu-open" href="#mu-gf">Open →</a></li>
+          <li>${coverOpen ? `<a class="mu-media" href="#mu-cover"><img src="figs/mu-wall-cover.svg" width="1600" height="900" alt="Four percussion parts moving from their place in the original to their place in our session, left to right" loading="lazy"></a>` : `<div class="mu-media"><img src="figs/mu-wall-cover.svg" width="1600" height="900" alt="Four percussion parts moving from their place in the original to their place in our session, left to right" loading="lazy"></div>`}
+            <h3>${coverOpen ? '<a href="#mu-cover">Just the Two of Us</a>' : 'Just the Two of Us'}</h3><p class="mu-meta">Studio cover, group project for MUS 174 · Ableton Live</p>
+            <p>Studio recording with a band: drums and percussion programmed by ear, re-amped in the room, and harmony vocals.</p>
+            <p class="coming"><b>Coming</b>Recorded December 2026.</p>
+            ${coverOpen ? '<a class="mu-open" href="#mu-cover">Open →</a>' : ''}</li>
+          <li><div class="mu-media"><video class="filmvid" controls playsinline preload="metadata" poster="media/mu-visor-poster.jpg" src="media/mu-visor.mp4" width="1280" height="720" aria-label="MP3 Visor animation, 31 seconds, with sound"></video></div>
+            <h3><a href="#mu-visor">MP3 Visor</a></h3><p class="mu-meta">Score and animation for a group project · Ableton Live, Blender</p>
+            <p>Music for picture: my score drives the light in the scene, stem by stem.</p>
+            <a class="mu-open" href="#mu-visor">Open →</a></li>
+        </ol>`; },
+      /* 12-05 pilot of the three reading layers: a takeaway line + the key figure and clips stay open,
+         each step is one sentence, and the longer text (unchanged) moves into folds. Before: index-before-ly-pilot-2026-12-05.html */
+      ly: () => `
+        <h2>Losing You</h2>
+        <p class="mu-meta">Original song · from piano sketch to Ableton arrangement</p>
+        <p class="take">One five-note hook, from a phone sketch to my own arrangement.</p>
+        <p class="lead">An electronic song in English: my melody, lyrics and lead vocal. The hook, B–D–E–A–F♯, runs through every version below. My rebuild isn't mixed yet; a rough mix goes up in December.</p>
+        <p><em class="draft">[What it's about: two or three sentences, and why it leans toward the mood of Alan Walker's Faded.]</em></p>
+        <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="629" src="figs/mu-hook-four-versions.svg" alt="Piano-roll strips for four versions of Losing You; in each, the five hook notes B, D, E, A and F sharp are drawn in red on the same pitch scale" loading="lazy"></div>
+          <figcaption><b>The same hook in four versions, October 2025 to November 2026.</b> Red: the hook; grey: everything else in the same eight beats.</figcaption></figure>
+        <ol class="ptl">
+          <li><div class="when">Oct 2025</div><div class="what"><b>Piano sketch</b><p>Found at the piano at home, recorded on my phone.</p></div>
+            <div class="media"><div class="clip" data-clip="audio/mu-ly-2025-10-piano-sketch.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">My phone recording, first 12 seconds</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:12</span></div></div></li>
+          <li><div class="when">Fall 2025</div><div class="what"><b>Class prototype</b><p>A first track in Ableton, for MUS 173A, Electronic Music Production and Composition.</p></div>
+            <div class="media"><div class="clip" data-clip="audio/mu-ly-2025-173a.mp3" data-sync="s173a"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">The class project, bars 1–9: the hook alone, then the drums come in at bar 5</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:26</span></div>
+</div>
+            <figure class="mu-fig mu-sync full" id="s173a" data-x0="0.3" data-x1="80.93" data-dur="25.6"><div class="nfig-scroll"><div class="mu-sync-box"><img width="1600" height="1355" src="media/mu-ly-2025-173a-session.jpg" alt="The MUS 173A project in Ableton, bars 1 to 9: the hook clip (without arp) plays alone for four bars, then the drum clip, the arpeggio and the new bass pattern start at bar 5" loading="lazy"><i class="mu-head" aria-hidden="true"></i></div></div>
+              <figcaption><b>The class project in Ableton, bars 1–9.</b> Bars 1–4: my melody over the pad and bass. At bar 5 the drums (yellow) and the arpeggio come in; press Play and the line follows the music.</figcaption></figure></li>
+          <li><div class="when">Jun 2026</div><div class="what"><b>AI cover</b><p>Suno covered my sketch and mashed it up with the prototype; I picked and cut the versions I liked.</p></div>
+            <div class="media"><div class="clip" data-clip="audio/mu-ly-2026-06-suno-cover.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Suno's cover, first 12 seconds</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:12</span></div>
+              <details class="more"><summary>Suno's settings</summary><figure class="shot mu-shot"><img width="410" height="670" src="media/mu-ly-suno-cover-settings.jpg" alt="Suno's page for the cover: Unnamed recording 216 (Cover) x Losing You (Mashup), style electronic music, Weirdness 21%, Style Influence 25%, Audio Influence 16%, cover of my upload" loading="lazy"><figcaption>Suno's settings for the cover: the upload is my piano sketch (Unnamed recording 216).</figcaption></figure></details></div></li>
+          <li><div class="when">Nov – Dec 2026</div><div class="what"><b>Take apart, rebuild</b><p>I split the AI arrangement into parts and rebuilt it in Ableton under the AI lead.</p></div>
+            <div class="media"></div></li>
+          <li><div class="when">Nov 2026</div><div class="what"><b>Vocal</b><p>I recorded the lead myself.</p><p><em class="draft">[Where you recorded it.]</em></p></div>
+            <div class="media"></div></li>
+          <li class="next"><div class="when">Next</div><div class="what"><b>Harmonies and mix</b><p>My own voice replaces the AI harmony hidden in the synth; then the mix.</p></div>
+            <div class="media"></div></li>
+        </ol>
+        <details class="more"><summary>The full story: what Suno kept, how I rebuilt it, where the mix starts</summary>
+          <p><b>What Suno kept.</b> My melody, my piano part and my kick pattern (on 1, the last sixteenth of beat 2, and the and of 3: in 34 of its 56 bars with a kick drum), turned electronic. I rebuilt it because, on close listening, the AI version had flaws and some parts weren't clean. Suno can regenerate a few seconds at a time, but fixing one instrument that way took many tries, so I moved the work into Ableton.</p>
+          <p><b>Take apart, rebuild.</b> Open-source models split the AI arrangement into parts. Scripts written with Claude Code turned the parts into MIDI and flagged where they disagreed with the audio, so I knew where to listen. I kept the AI drums after an hour of comparing, put my synths and bass under the AI lead, and found that the push in the groove comes from a dotted-eighth echo and repeated sixteenth notes.</p>
+          <p><b>Where the mix starts.</b> Next to the AI vocal, mine peaks about 5 dB higher above its average level, has 3–4 dB less air above 8 kHz, and sits dry while the synths carry their own reverb.</p>
+          <p><b>About the hook chart.</b> The first eight beats from where the hook starts; every row uses the same pitch scale. The notes are read from the files themselves: my phone recording (transcribed), the two Ableton projects, and Suno's MIDI export, whose synth plays the hook an octave lower.</p>
+        </details>
+        <h3 class="mu-h3">My part and the tools</h3>
+        <p class="take">Suno drafted, models and scripts took it apart; the decisions by ear were mine.</p>
+        <p>One example: I heard a backing harmony buried in Suno's synth layer, took it out, and I'll sing that line myself.</p>
         <!-- phones: the same table as a list (generated from CELLS in make_figures.py; regenerate when the table changes) -->
         <div class="mu-who" aria-label="Who does what in Losing You">
           <div class="mu-who-r"><b>Me</b><small>melody, ears, decisions</small><ul>
@@ -1996,46 +2166,29 @@ function stemGainFor(curve, a) {
           <li class="later"><span>Next</span>Loudness numbers</li>
           </ul></div>
           </div>
-        <figure class="mu-fig mu-grid"><div class="nfig-scroll"><img src="figs/mu-pipeline-grid.svg" alt="Table of who does what in Losing You: rows for me, Suno, open-source models, and scripts with Claude; columns for each stage from the 2025 sketch to what comes next" loading="lazy"></div>
+        <figure class="mu-fig mu-grid"><div class="nfig-scroll"><img width="1052" height="610" src="figs/mu-pipeline-grid.svg" alt="Table of who does what in Losing You: rows for me, Suno, open-source models, and scripts with Claude; columns for each stage from the 2025 sketch to what comes next" loading="lazy"></div>
           <figcaption><b>Who does what in Losing You.</b> Filled dots: decisions made by ear. Dashed: not done yet. Suno and the separation models each show up in one stage; every decision made by ear sits in my row.</figcaption></figure>
-        <details class="more"><summary>Step by step</summary>
-          <figure class="mu-fig"><div class="nfig-scroll"><img src="figs/mu-pipeline-swimlane.svg" alt="Step-by-step chart of how Losing You is made, moving between my lane, Suno, the separation models and the scripts" loading="lazy"></div>
+        <details class="more"><summary>Step by step: the whole workflow as one chart</summary>
+          <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="1420" src="figs/mu-pipeline-swimlane.svg" alt="Step-by-step chart of how Losing You is made, moving between my lane, Suno, the separation models and the scripts" loading="lazy"></div>
             <figcaption><b>How Losing You is made, step by step.</b> Filled dots: decisions made by ear. Dashed: not done yet. Models: DrumSep, Mel-Band RoFormer Karaoke and a UVR wind model, open source and run on my laptop. Scripts written with Claude Code: signal processing, not generation.</figcaption></figure>
         </details>
         <h3 class="mu-h3">Why I rebuild the AI stems</h3>
-        <p>On studio headphones, Suno's synth stem kept giving me sounds that don't belong to a synth: bass plucks, hi-hats, breath, the top of the vocals. It also holds more than my melody: a groove layer and a pad share the same track. So I measured it, bar by bar.</p>
-        <figure class="mu-fig"><div class="nfig-scroll"><img src="figs/mu-ly-synth-stem-per-bar.svg" alt="Stacked columns for each bar of Losing You showing how much of Suno's synth stem is my melody, a groove layer, a pad, and leftover noise and bleed" loading="lazy"></div>
-          <figcaption><b>What Suno's synth stem holds, bar by bar.</b> Split along the MIDI of the three synth parts; whatever none of them explains is "everything else". Where the synth is silent, about 39 dB of sound remains, and it rises and falls with the drums (correlation 0.61) and the percussion (0.51). For comparison, the guitar stem of a jazz track from the same tool is almost silent in its gaps, 68 dB down.</figcaption></figure>
-        <p class="coming"><b>Coming</b>Arrangement maps of both songs, drawn from the exported stems · the Ableton and Logic sessions · this chart for the guofeng piece</p>`,
-      process: () => `
-        <h2>Losing You</h2>
-        <p class="mu-meta">From piano sketch to Ableton arrangement</p>
-        <p>One hook, B–D–E–A–F♯, runs through every version: my phone sketch, a class project, Suno's cover and the rebuild. The clips below are the earlier versions; my rebuild isn't mixed yet, and a rough mix goes up at the top of this page in December.</p>
-        <figure class="mu-fig"><div class="nfig-scroll"><img src="figs/mu-hook-four-versions.svg" alt="Piano-roll strips for four versions of Losing You; in each, the five hook notes B, D, E, A and F sharp are drawn in red on the same pitch scale" loading="lazy"></div>
-          <figcaption><b>The same hook in four versions, October 2025 to November 2026.</b> The first eight beats from where the hook starts. Red: the hook; grey: everything else sounding in those beats. Every row uses the same pitch scale. The notes are read from the files themselves: my phone recording (transcribed), the two Ableton projects, and Suno's MIDI export, whose synth plays the hook an octave lower.</figcaption></figure>
-        <ol class="ptl">
-          <li><div class="when">Oct 2025</div><div class="what"><b>Piano sketch</b><p>Practicing at home during the fall quarter, I found the melody at the piano and recorded it on my phone.</p></div>
-            <div class="media"><div class="clip" data-clip="audio/mu-ly-2025-10-piano-sketch.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">My phone recording, first 12 seconds</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:12</span></div></div></li>
-          <li><div class="when">Fall 2025</div><div class="what"><b>Class prototype</b><p>For Assignment 4 in MUS 173A, Electronic Music Production and Composition, I built a first track around it in Ableton.</p></div>
-            <div class="media"><div class="clip" data-clip="audio/mu-ly-2025-173a.mp3" data-sync="s173a"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">The class project, bars 1–9: the hook alone, then the drums come in at bar 5</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:26</span></div>
-</div>
-            <figure class="mu-fig mu-sync full" id="s173a" data-x0="0.3" data-x1="80.93" data-dur="25.6"><div class="nfig-scroll"><div class="mu-sync-box"><img src="media/mu-ly-2025-173a-session.jpg" alt="The MUS 173A project in Ableton, bars 1 to 9: the hook clip (without arp) plays alone for four bars, then the drum clip, the arpeggio and the new bass pattern start at bar 5" loading="lazy"><i class="mu-head" aria-hidden="true"></i></div></div>
-              <figcaption><b>The class project in Ableton, bars 1–9.</b> Bars 1–4: my melody over the pad and bass. At bar 5 the drums (yellow) and the arpeggio come in; press Play and the line follows the music.</figcaption></figure></li>
-          <li><div class="when">Jun 2026</div><div class="what"><b>AI cover</b><p>I uploaded the sketch and the class prototype to Suno, had it cover the sketch and mash the cover up with the prototype, then picked and cut the versions I liked.</p><p>Suno kept my melody, my piano part and my kick pattern (on 1, the last sixteenth of beat 2, and the and of 3: in 34 of its 56 bars with a kick drum) and turned them electronic. I rebuilt it because, on close listening, the AI version had flaws and some parts weren't clean. Suno can regenerate a few seconds at a time, but fixing one instrument that way took many tries, so I moved the work into Ableton.</p></div>
-            <div class="media"><div class="clip" data-clip="audio/mu-ly-2026-06-suno-cover.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Suno's cover, first 12 seconds</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:12</span></div>
-              <details class="more"><summary>Suno's settings</summary><figure class="shot mu-shot"><img src="media/mu-ly-suno-cover-settings.jpg" alt="Suno's page for the cover: Unnamed recording 216 (Cover) x Losing You (Mashup), style electronic music, Weirdness 21%, Style Influence 25%, Audio Influence 16%, cover of my upload" loading="lazy"><figcaption>Suno's settings for the cover: the upload is my piano sketch (Unnamed recording 216).</figcaption></figure></details></div></li>
-          <li><div class="when">Nov – Dec 2026</div><div class="what"><b>Take apart, rebuild</b><p>Open-source models split the AI arrangement into parts. Scripts written with Claude Code turned the parts into MIDI and flagged where they disagreed with the audio, so I knew where to listen. I kept the AI drums after an hour of comparing, put my synths and bass under the AI lead, and found that the push in the groove comes from a dotted-eighth echo and repeated sixteenth notes.</p></div>
-            <div class="media"></div></li>
-          <li><div class="when">Nov 2026</div><div class="what"><b>Vocal</b><p>I recorded the lead myself.</p><p><em class="draft">[Where you recorded it.]</em></p></div>
-            <div class="media"></div></li>
-          <li class="next"><div class="when">Next</div><div class="what"><b>Harmonies and mix</b><p>The AI harmony hidden in the synth will be replaced with my own voice. Then the mix. Next to the AI vocal, mine peaks about 5 dB higher above its average level, has 3–4 dB less air above 8 kHz, and sits dry while the synths carry their own reverb. That's where the mix starts.</p></div>
-            <div class="media"></div></li>
-        </ol>
-        <h2 class="mu-h2b">Guofeng piece <em class="draft">[title to come]</em></h2>
-        <p class="mu-meta">In progress, in Logic Pro</p>
+        <p class="take">Suno's synth stem holds much more than a synth.</p>
+        <p>On studio headphones I kept hearing bass plucks, hi-hats, breath and the top of the vocals in it, plus a groove layer and a pad. So I measured it, bar by bar.</p>
+        <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="252" src="figs/mu-ly-synth-stem-per-bar.svg" alt="Stacked columns for each bar of Losing You showing how much of Suno's synth stem is my melody, a groove layer, a pad, and leftover noise and bleed" loading="lazy"></div>
+          <figcaption><b>What Suno's synth stem holds, bar by bar.</b> Where the synth is silent, about 39 dB of other sound remains.</figcaption></figure>
+        <details class="more"><summary>How I measured it</summary>
+          <p>The stem is split along the MIDI of the three synth parts; whatever none of them explains counts as "everything else". In the gaps, the leftover sound rises and falls with the drums (correlation 0.61) and the percussion (0.51). For comparison, the guitar stem of a jazz track from the same tool is almost silent in its gaps, 68 dB down.</p>
+        </details>
+        <p class="coming"><b>Coming</b>Arrangement maps of both originals, drawn from the exported stems · the Ableton and Logic sessions · this chart for the Chinese-style piece</p>`,
+      gf: () => `
+        <h2>Chinese-style instrumental <em class="draft">[title to come]</em></h2>
+        <p class="mu-meta">Original instrumental · in progress, in Logic Pro</p>
+        <p class="lead">A guofeng (国风) piece: contemporary music in a traditional Chinese style, with the bamboo flute in the lead. The melody started as my own humming. I'm aiming for the sound of wuxia game and film scores like <i>Chinese Paladin</i> and <i>JX3</i>.</p>
+        <p><em class="draft">[What the moon in the title means to you, and the picture you want people to see. Title to come: 风月 / 月夜 …]</em></p>
         <p>The clips below are my own recordings and Suno's drafts from along the way, not the finished piece. My version is being built in Logic; a rough mix goes up at the top of this page in December.</p>
-        <figure class="mu-fig"><div class="nfig-scroll"><img src="figs/mu-gf-source-chain.svg" alt="Where the guofeng piece came from: my humming, my voice and my piano, the Suno drafts made from them, and the Logic project that joins them" loading="lazy"></div>
-          <figcaption><b>Where the guofeng piece came from.</b> Red: my material. Open circles: Suno drafts made from my uploads; dates come from the files. Solid lines can be seen in the files or on Suno's pages; the dashed one is my account, still to be checked against the final mix.</figcaption></figure>
+        <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="360" src="figs/mu-gf-source-chain.svg" alt="Where the Chinese-style piece came from: my humming, my voice and my piano, the Suno drafts made from them, and the Logic project that joins them" loading="lazy"></div>
+          <figcaption><b>Where the Chinese-style piece came from.</b> Red: my material. Open circles: Suno drafts made from my uploads; dates come from the files. Solid lines can be seen in the files or on Suno's pages; the dashed one is my account, still to be checked against the final mix.</figcaption></figure>
         <ol class="ptl">
           <li><div class="when">Oct 2025</div><div class="what"><b>From my humming</b><p>The first Suno draft (Oct 8) came from a melody I hummed. On Oct 29 I sang the melody again straight into Suno's recorder.</p></div>
             <div class="media"><div class="clip" data-clip="audio/mu-gf-2025-hum.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">My humming, Voice Memos on my phone</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:19</span></div><div class="clip" data-clip="audio/mu-gf-2025-10-suno-draft.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Suno's first draft from it (Oct 8)</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:18</span></div></div></li>
@@ -2051,6 +2204,109 @@ function stemGainFor(curve, a) {
             <div class="media"></div></li>
         </ol>
         <p class="coming"><b>Coming</b>My vocal as a short clip · the AI flute before and after separation · the same eight bars, AI original against my rebuild</p>`,
+      /* 12-05 facts: music-lab/songs/翻唱-JustTheTwoOfUs/作品集-分工与工作流-2026-12-05.md and 改动记录-我听出来并纠正的-2026-12-05.md.
+         Not "I transcribed Steve Gadd's part": I listen, decide and describe; AI writes the MIDI; I check by ear and correct it. Original stems never go on the page. */
+      cover: () => `
+        <h2>Just the Two of Us, in the studio</h2>
+        <p class="mu-meta">Grover Washington Jr. featuring Bill Withers (1980), single edit, 3:57 · group project, MUS 174</p>
+        <p class="take">A MIDI drum part, programmed by ear, played back in the studio so it shares the room with the band.</p>
+        <p class="lead">A cover recorded with my MUS 174 group. My role: programming the drums and percussion, re-amping them in the studio, and arranging and singing the harmony vocals<em class="draft">[, plus part of the lead vocal]</em>.</p>
+        <p class="coming"><b>Coming</b>The recording, December 2026.</p>
+        <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="624" src="figs/mu-cover-stereo-plot.svg" alt="Stereo plot of Just the Two of Us, left to right: the original's position for each part as a dot, and where our session places the percussion as a red ring. Both congas and the bar-61 conga groove move further out; the cowbell stays at about 28 left" loading="lazy"></div>
+          <figcaption><b>Where each part sits, left to right.</b> Dots: the original, by ear on headphones or by left/right level on the separated drum stem. Red rings: our session, set by ear. Grey bars: a zone I hear without an exact position. Both congas sit wider than on the record, and the bar-61 groove moves from slightly left to the right, where I hear it.</figcaption></figure>
+        <h3 class="mu-h3">Pre-production: transcribing and programming</h3>
+        <p><b>Drums and percussion, programmed by ear.</b> The record layers Steve Gadd's kit with Ralph MacDonald's congas and hand percussion, and much of it sits low in the mix. I'm not a drummer, so every part is programmed in MIDI. I mapped the parts from the full mix (which instrument, which pattern, where it sits in the stereo field), then checked separated stems for anything I had missed. For each part I specified the pattern, its pitch contour and panning, and chose and tuned the samples in Ableton. I handed note entry to AI so my time went into listening: after each pass I compared it with the record and sent back corrections.</p>
+        <ul class="lim">
+          <li><b>Kit.</b> Kick and closed hi-hat on a 505; snare, toms, ghost notes and foot hi-hat on a muffled 1970s acoustic kit, closer to Gadd's 1980 sound.</li>
+          <li><b>Two congas.</b> A low drum on the left playing open, mute, slap, heel and tip strokes, and a high drum on the right with a small syncopated figure through the whole song.</li>
+          <li><b>From bar 61.</b> A new conga groove enters with the cowbell, on its own track on the right.</li>
+          <li><b>Small percussion.</b> Shaker, cowbell, and a tambourine I added for the cover.</li>
+        </ul>
+        <p><em class="draft">[A/B: the first cowbell pass against the final one.]</em></p>
+        <details class="more"><summary>Corrections by ear, selected</summary>
+          <ul class="lim">
+            <li><b>The low conga's groove.</b> Several written versions of the tip, heel and slap strokes sounded worse than the first transcription. I drew one bar myself in the session: a tip on the "and", a heel on the last sixteenth, a slap on the beat, then two open tones. It was copied up to bar 61, with the velocities varied per stroke.</li>
+            <li><b>Cowbell.</b> From bar 61, four strokes per beat, not the stock Mozambique pattern. Over a dozen passes I set the pitch order (low, low, high, high), straightened the timing, added a brighter top layer, panned it left, brought it down when the saxophone enters, and added a short reverb so the strokes connect as they do on the record.</li>
+            <li><b>Not a ride cymbal.</b> The stem separator filed 140 hits under ride. I identified them as hand percussion and moved them out of the kit.</li>
+            <li><b>A second conga.</b> A higher conga plays a syncopated figure on the right, almost from the first bar to the end. Onset detection found only fragments because separation had turned it down; the final part runs the whole song.</li>
+            <li><b>A misidentified part.</b> AI took a pitched, bell-like sound for steel pan and transcribed it. I rejected that version on first listen.</li>
+          </ul>
+        </details>
+        <p><b>Harmony vocals.</b> <em class="draft">[I arranged the harmony parts from a written score. A few bars of the score.]</em></p>
+        <h3 class="mu-h3">Recording</h3>
+        <p class="coming"><b>Coming</b>The studio session, December 2026: photos, the studio plot, and the same bars before and after re-amping.</p>
+        <p><b>Re-amping the programmed drums.</b> Programmed drums played straight into the mix would not share a room with the instruments we tracked live. I proposed re-amping them: in the studio the drum session plays back through a monitor and one microphone records the room. The parts go through in four passes grouped by where they sit in the stereo image (kit, left, right, centre percussion), so the two congas stay on their own sides and the parts within each group blend in the same room. The session keeps both the MIDI drum tracks and the re-amped tracks.</p>
+        <p><em class="draft">[Photos: monitor and microphone placement. A/B: the same bars before and after re-amping.]</em></p>
+        <p><b>Harmony vocals.</b> <em class="draft">[I sang the harmony parts, checking each take against the score by ear. Clip.]</em></p>
+        <h3 class="mu-h3">Mixing</h3>
+        <p class="coming"><b>Coming</b>The mix, with the same bars before and after.</p>
+        <h3 class="mu-h3">Documentation</h3>
+        <p><em class="draft">[Every track in the Ableton session is labelled with its instrument, sound source, microphone and placement, with notes in each track's info text. An arrangement document holds the stereo plot, the track sheet, the version log and each correction by ear; a recording-day log holds the studio plot, the take sheet and the photos. Screenshot + the documents.]</em></p>`,
+      /* 12-05 facts: 文书/我的决定-总记录.md §八, ~/Downloads/VIS103D-final/README.md (storyboard, 108 BPM, stems → lights).
+         Video: the final version (user 12-05: ~/Downloads/VIS162 Beyond Sound.mp4, exported from my file; a classmate changed little), at 1280×720.
+         Credits from the group's slides (~/Downloads/MP3 VISUALIZER (1).pdf): concept sketches and both base models by Mae McCallum. */
+      visor: () => `
+        <h2>MP3 Visor</h2>
+        <p class="mu-meta">Score and animation for a hands-on group project · Dec 2026 · Ableton Live, Blender</p>
+        <p class="take">My music drives the light: each part of the score lights a different part of the scene.</p>
+        <figure class="mu-fig"><video class="filmvid" controls playsinline preload="metadata" poster="media/mu-visor-poster.jpg" src="media/mu-visor.mp4" width="1280" height="720" aria-label="MP3 Visor animation, 31 seconds, with sound"></video>
+          <figcaption><b>MP3 Visor, 0:31, with sound.</b> Further down, the same film plays beside a chart of what the lights read.</figcaption></figure>
+        <p class="lead">Our group imagined a visor that changes the world you see with the music you hear. A person on a bench puts it on: the city starts cool and blue, then warms as the music builds, until a spotlight finds them and they stand up. The score is mine, an original jazz demo; so is the animation.</p>
+        <h3 class="mu-h3">From sketch to scene</h3>
+        <div class="vz-grid">
+          <figure><img width="937" height="550" src="media/mu-visor-sketch-cool.jpg" alt="Mae McCallum's concept sketch: the bench, railing and street lamp in cool blue light" loading="lazy"></figure>
+          <figure><img width="939" height="553" src="media/mu-visor-sketch-warm.jpg" alt="Mae McCallum's concept sketch: the same bench in warm light under a spotlight" loading="lazy"></figure>
+          <figure><img width="960" height="540" src="media/mu-visor-frame-cool.jpg" alt="The film at 0:01: the bench, railing and street lamp in cool blue light, a figure sitting" loading="lazy"></figure>
+          <figure><img width="960" height="540" src="media/mu-visor-frame-warm.jpg" alt="The film at 0:30: the figure standing on the bench in a warm spotlight, stage beams behind" loading="lazy"></figure>
+        </div>
+        <p class="vz-cap"><b>Top: Mae McCallum's concept sketches. Bottom: the same two moments in the film,</b> at 0:01 and 0:30.</p>
+        <h3 class="mu-h3">From Mae's models to my scene</h3>
+        <div class="vz-grid vz-three">
+          <figure><img width="1198" height="674" src="media/mu-visor-mae-bench.jpg" alt="Mae McCallum's bench scene: the bench, railing and street lamp, with her rig of a seated figure on the bench" loading="lazy"></figure>
+          <figure><img width="1280" height="720" src="media/mu-visor-mae-head.jpg" alt="Mae McCallum's MP3 Visor head model in Blender" loading="lazy"></figure>
+          <figure><img width="1280" height="720" src="media/mu-visor-my-scene.jpg" alt="My finished scene from above, at 0:25: Mae's bench and lamp in the middle, a ring of glowing spectrum columns around them, a city with red windows behind" loading="lazy"></figure>
+        </div>
+        <p class="vz-cap"><b>Left and middle: Mae's two models, as she handed them over. Right: my scene from above, at 0:25.</b> Her models are linked in unchanged; around them I added the lights, the city, the cameras and the ring of spectrum columns. All three rendered from the .blend files for this page.</p>
+        <figure class="mu-fig vz-proj"><img width="1600" height="1006" src="media/mu-visor-project.jpg" alt="The project in Blender at frame 600: the scene with the ring of columns; the outliner listing Mae's two linked files and my collections; the timeline with ten camera markers and keyframes" loading="lazy">
+          <figcaption><b>Inside the project file, at 0:25.</b> Right: Mae's two files linked in unchanged (bench.blend, mp3Visor), then my collections: Character Rig, Environment, Lights, Cameras, Visor POV Overlay. Bottom: the ten camera markers, 01 Push In to 10 Pull Out; the keyframes (the figure's poses) crowd in from 20 s, where it stands and moves with the beat.</figcaption></figure>
+        <h3 class="mu-h3">How the music moves the light</h3>
+        <figure class="mu-fig"><video class="filmvid" controls playsinline preload="metadata" poster="media/mu-visor-poster.jpg" src="media/mu-visor.mp4" width="1280" height="720" data-sync="visorSync" aria-label="MP3 Visor animation, 31 seconds, with sound"></video>
+          <figcaption><b>MP3 Visor, 0:31, with sound.</b> Play it and watch the chart below.</figcaption></figure>
+        <figure class="mu-fig mu-sync full" id="visorSync" data-x0="20.83" data-x1="98.33" data-dur="31.375"><div class="nfig-scroll"><div class="mu-sync-box"><img src="figs/mu-visor-stems.svg" width="1200" height="400" alt="Timeline of the 31-second film: the shots coloured from cool blue to warm red; below, the loudness of the sax, the bass and the full mix, the drum hits, and a 16-band spectrum, with what each one lights" loading="lazy"><i class="mu-head" aria-hidden="true"></i></div></div>
+          <figcaption><b>What the lights read, frame by frame.</b> Each row is the loudness the lights were keyed from, 24 times a second; the top row is the colour of each shot, taken from the film. Drag along it to scrub through the film, or click to jump. The cuts and the figure's movements land on the 108 BPM grid and on the moments the sax and the drums come in.</figcaption></figure>
+        <div class="vz-grid vz-two">
+          <figure><img width="960" height="540" src="media/mu-visor-frame-pov-cool.jpg" alt="Through the visor at 0:10: a city skyline and a row of pale blue light columns" loading="lazy"></figure>
+          <figure><img width="960" height="540" src="media/mu-visor-frame-pov-warm.jpg" alt="Through the visor at 0:24: the same columns, now tall and warm red and amber" loading="lazy"></figure>
+        </div>
+        <p class="vz-cap"><b>Through the visor, at 0:10 and 0:24.</b> The 16 columns are the bottom row of the chart: one column per band of the spectrum.</p>
+        <details class="more"><summary>From the view through the visor to the final cut: nine rounds</summary>
+          <div class="vz-strip"><figure><img width="480" height="270" src="media/mu-visor-v1.jpg" alt="Preview v1 at 0:10: The first pass: an oval body, no view through the visor" loading="lazy"><figcaption><b>v1</b> The first pass: an oval body, no view through the visor</figcaption></figure><figure><img width="480" height="270" src="media/mu-visor-v2.jpg" alt="Preview v2 at 0:10: The skeleton shows" loading="lazy"><figcaption><b>v2</b> The skeleton shows</figcaption></figure><figure><img width="480" height="270" src="media/mu-visor-v3.jpg" alt="Preview v3 at 0:10: Through the visor" loading="lazy"><figcaption><b>v3</b> Through the visor</figcaption></figure><figure><img width="480" height="270" src="media/mu-visor-v5.jpg" alt="Preview v5 at 0:10: A city to look at" loading="lazy"><figcaption><b>v5</b> A city to look at</figcaption></figure><figure><img width="480" height="270" src="media/mu-visor-v9.jpg" alt="Preview v9 at 0:10: Final" loading="lazy"><figcaption><b>v9</b> Final</figcaption></figure></div>
+          <p class="vz-cap">The same moment, 0:10, in five of the nine previews.</p>
+          <h4 class="vz-h">1 · Seeing through the visor</h4>
+          <p>The first two previews only showed someone on a bench wearing the visor. But the idea is a visor that changes what you see, so in v3 the camera goes inside it: a dark lens, then the city through the glass.</p>
+          <h4 class="vz-h">2 · Making the view answer my music</h4>
+          <p>Then the question was what, inside that view, should answer the music. I split my score into its parts and gave each one a job: the sax brings in the spotlight and one set of city lights, the bass a second set, the drums the strobes, the full mix the street lamp and the lens, and the spectrum the row of columns on the horizon. The chart above is that plan, read back from the finished file. In v5 a city skyline went in front of the bench, because through the visor there had been nothing to look at.</p>
+          <h4 class="vz-h">3 · Round by round to the final cut</h4>
+          <ol class="lim">
+            <li><b>v2.</b> The oval body looked stuck on, so the skeleton shows instead, with thicker bones; the lens takes the scene's colour, not white.</li>
+            <li><b>v4.</b> A darker opening; the last cuts land on the drum hits, and the frame flashes with them.</li>
+            <li><b>v5.</b> The dance looked awkward: cut, and the film freezes on the last hit.</li>
+            <li><b>v6.</b> An opening through the visor before it switches on; once the drums come in, moving beams and strobes. The light should be intense, the dancing small.</li>
+            <li><b>v7.</b> Rebuilt on my teammates' original files, linked in unchanged, so they can check their own models.</li>
+            <li><b>v8.</b> Open on the wide shot, push in to the dark lens, then cut; standing up made natural, feet planted, hips first.</li>
+            <li><b>v9.</b> The file labelled for the group, and the movement keyed at fewer poses, so it feels made by hand rather than machine-exact.</li>
+          </ol>
+        </details>
+        <details class="more"><summary>Who did what: the group, me, and AI</summary>
+          <p><b>The group</b> (Natalie Salguero, Seoyong Ha, Mae McCallum and me) wrote the concept together. Mae drew the concept sketches and built the two base models: the bench scene with its rig, and the MP3 Visor head.</p>
+          <p><b>Me:</b> the score, an original jazz demo, made the way I make my songs (my own playing, an AI cover, then my arrangement); the animation: joining Mae's models into one scene; the lighting, the city in the background, the cameras and shots, and the rhythm of the character standing up.</p>
+          <p><b>AI</b> (Claude Code) wrote the Blender script that reads the stems' loudness frame by frame and keys the lights; I decided which stem drives what and directed the shots, timing and colour over nine rounds of previews.</p>
+        </details>`,
+      mix: () => `
+        <h2>Mixing</h2>
+        <p class="mu-meta">One method, three songs</p>
+        <p><em class="draft">[How I mix: the steps I follow (MUS 174B handbook), in two or three sentences.]</em></p>
+        <p class="coming"><b>Coming</b>Before and after, the same bars from each song.</p>`,
       reflection: () => `
         <h2>What I'd do differently</h2>
         <p><em class="draft">[Your words.]</em></p>
@@ -2060,7 +2316,7 @@ function stemGainFor(curve, a) {
           <ul class="lim todo"><li>Losing You: the melody, the lyrics and the lead vocal</li><li>Which AI versions to keep, cut and mash up</li><li>The melody MIDI, corrected by ear</li><li>Keeping the AI drums after an hour of A/B, the AI lead on top with my synths and bass under it, and where the push in the groove comes from</li></ul>
           <p class="ai-k">AI did</p>
           <ul class="lim todo"><li>Suno drafted arrangements from my piano sketch and class prototype</li><li>Open-source models (DrumSep, Mel-Band RoFormer Karaoke, a UVR wind model) split them into parts, on my laptop</li><li>Python scripts written with Claude Code turned the parts into MIDI and flagged where to listen: signal processing, not generation</li><li>Claude changes settings in the Ableton project; I A/B each change and keep or undo it</li></ul>
-          <p class="ai-k">Guofeng piece</p>
+          <p class="ai-k">Chinese-style piece</p>
           <ul class="lim todo"><li><em class="draft">[Who wrote the melody and the lyrics, and what Suno made.]</em></li></ul>
         </div>
         <p class="draft-note">Draft from my notes. Check every sentence before it goes public.</p>`,
@@ -2157,11 +2413,16 @@ const hat3d = { mount: () => {} };  // real mount is installed once the model ha
   let clock = 0, next = 600, k = 0, launches = [], host = null, last = performance.now();
   function fit() {
     if (!host) return; const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+    // 12-05 scroll flicker: setting a canvas's size clears it, and the body resizes every time a lazy image loads while
+    // scrolling. So only resize when the box really changed, and draw at once so no blank frame shows.
+    if (w === fitW && h === fitH) return; fitW = w; fitH = h;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1.2 ? 40 : 30; camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
   }
+  let fitW = 0, fitH = 0;
   new ResizeObserver(fit).observe(document.body);
   hat3d.mount = el => {
-    host = el; if (!el) return; seen.observe(el);
+    host = el; fitW = fitH = 0; if (!el) return; seen.observe(el);
     el.querySelector('.loading')?.remove(); el.appendChild(renderer.domElement); renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y';
     fit();
   };
@@ -2193,10 +2454,16 @@ const hat3d = { mount: () => {} };  // real mount is installed once the model ha
    ===================================================================== */
 const app = document.getElementById('app');
 /* the sections a visitor can open: all of them while drafting, only the ready ones in the public version */
-const secsOf = id => PUBLIC ? SECTIONS.filter(([k]) => PROJECTS[id].ready.includes(k)) : SECTIONS;
+const allSecs = id => PROJECTS[id].sections || SECTIONS;   // the music page has its own (one per song)
+const secsOf = id => PUBLIC ? allSecs(id).filter(([k]) => PROJECTS[id].ready.includes(k)) : allSecs(id);
 const projLink = (id, label) => secsOf(id).length ? `<a href="#${id}-${secsOf(id)[0][0]}">${label}</a>` : label;
 const COVER = {
-  ss: { media: () => `
+  ss: { media: () => SS_COVER_FILM ? `
+      <div class="frame f-ssfilm"${SS_COVER_POSTER ? ` style="background-image:url(${SS_COVER_POSTER})"` : ''}>
+        <span class="tag">Call and Response · the finished piece</span>
+        <video class="film" src="${SS_COVER_FILM}"${SS_COVER_POSTER ? ` poster="${SS_COVER_POSTER}"` : ''} autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+        <span class="hint">Muted here · with sound on the project page</span>
+      </div>` : `
       <div class="frame f-ss">
         <div class="ss-cover">
           <div class="cell sc-sound">
@@ -2210,8 +2477,8 @@ const COVER = {
           <div class="sc-phys">
             <div class="cell sc-cell">
               <span class="tag">Answer (midterm)</span>
-              <img src="media/hat-worn.jpg" alt="Wearing the hat: a black robotic hand rests over the right ear" style="object-position:40% 40%" loading="lazy">
-              <span class="hint">Nov 18, 2026</span>
+              <div class="stage" id="homeMount"><div class="loading">Loading the hat…</div></div>   <!-- 12-06 user: no photo of my face here; the 3D hat until other material replaces it. Before: index-before-no-face-2026-12-06.html -->
+              <span class="hint">3D model · shown Nov 18, 2026</span>
             </div>
             <div class="cell sc-cell">
               <span class="tag">Record (final)</span>
@@ -2229,15 +2496,26 @@ const COVER = {
         <span class="hint">Muted here · with sound on the project page</span>
       </div>`,
     one: 'Two dashboards that track AI-music tools and creative-tech policy, with a short note on what each change means for creators.' },
-  mu: { media: () => `
+  mu: { split: true,   // 12-05 user: each card opens its own song; the cover itself is not one big link
+    media: () => {
+      /* 12-05 plan: a playable sound strip per card, drawn from the real clip (LY = 173A class project, GF = my humming,
+         visor = the score's first 15 s, cover = our recording once it exists). Placeholder until all the pieces are done. */
+      const strip = clip => `<span class="mu-strip draft">▶ sound strip · ${clip}</span>`;
+      const CLIP = { ly: 'MUS 173A class project', gf: 'my humming', cover: 'our recording, after Dec 10', visor: "the score's first 15 s" };
+      const card = (k, name, kind, text) => { const open = secsOf('mu').some(([x]) => x === k);
+        const inner = `${strip(CLIP[k])}<i></i><b>${name}</b><span>${text}</span><em class="mu-go">${open ? kind + ' →' : 'Recording December 2026'}</em>`;
+        return open ? `<a class="mu-song" href="#mu-${k}">${inner}</a>` : `<div class="mu-song soon">${inner}</div>`; };
+      return `
       <div class="frame f-mu">
         <div class="mu-type">
           <span class="k">In production · 2026–27</span>
-          <div class="mu-song"><i></i><b>Electronic song</b><span>Sung in English. My melody, lyrics and vocals; the arrangement built with AI, then cut and rebuilt by me.</span></div>
-          <div class="mu-song"><i></i><b>Guofeng instrumental</b><span>Contemporary music in a traditional Chinese style. My melody; the arrangement built with AI, then cut and rebuilt by me.</span></div>
+          ${card('ly', 'Electronic song', 'Songwriting', 'Original, sung in English. My melody, lyrics and vocals; the AI-drafted arrangement rebuilt in Ableton.')}
+          ${card('gf', 'Chinese-style instrumental', 'Production', 'Original, in a traditional Chinese style. My melody; AI-drafted parts rebuilt as my own in Logic Pro.')}
+          ${card('cover', 'Studio cover', 'Studio recording', 'Recorded with a band. Drums and percussion programmed by ear, re-amped in the studio; harmony vocals.')}
+          ${card('visor', 'Score for an animation', 'Music for picture', 'A group project: a short animation. My score drives the light in the scene, stem by stem.')}
         </div>
-      </div>`,
-    one: 'An electronic song that I write, produce and sing in English, and a guofeng instrumental, contemporary music in a traditional Chinese style. Each begins as a melody I hum; AI arranges under it, and I cut, combine and rebuild the arrangement. Vocals recorded this winter.' },
+      </div>`; },
+    one: 'Four pieces, four sides of production: an original electronic song, an original Chinese-style instrumental, a studio cover recorded with a band, and a score that lights an animation.' },
 };
 
 function home() {
@@ -2247,13 +2525,17 @@ function home() {
     <section class="intro">
       <p class="intro-l">${clauses("I write songs, and I build the systems around them: music that answers the listener's body, and tools that keep musicians up to date with the AI they work with.")}</p>
       <p class="intro-s">Interdisciplinary Computing and the Arts (Music), UC San Diego, 2027 · <a href="#about">About me</a></p>
-      <p class="intro-s wip">Work in progress · updated Nov 2026. The pieces are still being built; this site follows them.</p>
+      <p class="intro-s wip">Work in progress · updated Dec 2026. The pieces are still being built; this site follows them.</p>
     </section>
-    <div class="covers">${['ss', 'rd', 'mu'].filter(id => !PROJECTS[id].teaser).map(id => {
+    <div class="covers">${['ss', 'mu', 'rd'].filter(id => !PROJECTS[id].teaser).map(id => {
       const c = COVER[id], p = PROJECTS[id];
       const first = secsOf(id)[0];
       if (!first) return `<div class="cover soon" data-cue="${id}">
         <div class="under"><h2>${p.title}</h2><p>${clauses(c.one)}</p></div>
+        ${c.media()}
+      </div>`;
+      if (c.split) return `<div class="cover split" data-cue="${id}">
+        <div class="under"><h2><a href="#${id}-${first[0]}">${p.title}</a></h2><a class="go" href="#${id}-${first[0]}">View project →</a><p>${clauses(c.one)}</p></div>
         ${c.media()}
       </div>`;
       return `<a class="cover" href="#${id}-${first[0]}" data-cue="${id}" aria-label="${p.title}" draggable="false">
@@ -2261,7 +2543,7 @@ function home() {
         ${c.media()}
       </a>`;
     }).join('')}</div>
-    ${['ss', 'rd', 'mu'].filter(id => PROJECTS[id].teaser).map(id => { const p = PROJECTS[id], first = secsOf(id)[0];
+    ${['ss', 'mu', 'rd'].filter(id => PROJECTS[id].teaser).map(id => { const p = PROJECTS[id], first = secsOf(id)[0];
       const name = first ? `<a href="#${id}-${first[0]}">${p.title}</a>` : p.title;
       return `<p class="also"><span>In progress</span><b>${name}</b> ${COVER[id].one} 2026–27.</p>`; }).join('')}`;
   app.querySelectorAll('.cover').forEach(a => {
@@ -2292,21 +2574,55 @@ function project(id, sec) {
       <nav class="ptabs" aria-label="${p.title} sections">
         <a class="pt-back" href="#" data-back aria-label="Back to all works">← <span>${p.title}</span></a>
         <ul class="pt-list">${secsOf(id).map(([k, l]) => `<li><a href="#${id}-${k}" aria-current="${k === sec}">${l}</a></li>`).join('')}</ul>
+        <button class="pt-all" type="button" aria-pressed="false">Open all details</button>
         <div class="pt-links">${p.links.map(([l, u]) => `<a href="${u}" ${u.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${l}</a>`).join('')}</div>
       </nav>
       <h1 class="sr-only">${p.title}</h1>
       ${p.links.length ? `<p class="pt-links-m">${p.links.map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</p>` : ''}
-      ${secsOf(id).map(([k, l]) => `<section class="panel" id="sec-${k}" data-sec="${k}" aria-label="${l}">${p.body[k]()}</section>`).join('')}
+      ${secsOf(id).filter(([k]) => !p.paged || k === sec).map(([k, l]) => `<section class="panel" id="sec-${k}" data-sec="${k}" aria-label="${l}">${p.body[k]()}</section>`).join('')}
+      ${p.paged ? pieceNav(id, sec) : ''}
       ${nextLink(id)}
     </div>`;
   const m = document.getElementById('ssMount'); hat3d.mount(m);
   spyOn(id);
+  wireAllDetails(app); pairTimelines(app);
   liveFigs(app); liveEmbeds(app); labelTables(app); drawPortraits(app); wirePortraitAudio(app); wireDemo(app); fillDiagrams(app); animateStem(app); drawIBI(app); wireClips(app);
   if (document.getElementById('ssPlotMount')) plotter().then(p => p.mount(document.getElementById('ssPlotMount'))).catch(console.warn);
   { const pm = document.getElementById('ssPlotMount'); let down = null;
     pm?.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
     pm?.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) <= 6) window.open('https://xiz190.github.io/sound-states/call-and-response/plotter.html', '_blank', 'noopener'); down = null; }); }
   setNav('work');
+}
+/* 12-05: timelines, two steps to a row with media under the text. Steps with a picture, chart, clip or video pair with each other,
+   and text-only steps pair with each other, so a row is never half picture, half blank (user's ask). A step waits at most
+   three places for a partner, so the order stays close to the dates; one left alone, or with a wide figure (.full), takes the full row.
+   In the public version placeholders don't count as media. */
+function pairTimelines(root) {
+  const shows = el => !(PUBLIC && el.matches('.slot:not(.keep)'));
+  root.querySelectorAll('.ptl:not(.rtl)').forEach(ol => {
+    ol.classList.add('paired');
+    const items = [...ol.children], rows = [], wait = { m: null, t: null };
+    const kind = li => [...li.querySelectorAll(':scope > .media > *')].some(shows) ? 'm' : 't';
+    const single = i => rows.push({ at: i, li: [items[i]] });
+    items.forEach((li, i) => {
+      li.classList.remove('wide'); li.style.order = '';
+      for (const k of ['m', 't']) if (wait[k] !== null && i - wait[k] > 3) { single(wait[k]); wait[k] = null; }
+      if (li.querySelector(':scope > .full')) { single(i); return; }
+      const k = kind(li);
+      if (wait[k] === null) wait[k] = i; else { rows.push({ at: wait[k], li: [items[wait[k]], li] }); wait[k] = null; }
+    });
+    for (const k of ['m', 't']) if (wait[k] !== null) single(wait[k]);
+    rows.sort((a, b) => a.at - b.at);
+    let n = 0; rows.forEach(r => { if (r.li.length === 1) r.li[0].classList.add('wide'); r.li.forEach(li => li.style.order = n++); });
+  });
+}
+/* 12-05: one switch in the tab bar opens or closes every fold on the page, for readers who want everything */
+function wireAllDetails(root) {
+  const btn = root.querySelector('.pt-all'), all = [...root.querySelectorAll('details.more')];
+  if (!btn) return; if (!all.length) { btn.hidden = true; return; }
+  const sync = () => { const on = all.every(d => d.open); btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'Close all details' : 'Open all details'; };
+  btn.addEventListener('click', () => { const open = !all.every(d => d.open); all.forEach(d => d.open = open); sync(); });
+  all.forEach(d => d.addEventListener('toggle', sync));
 }
 /* 12-01 music clips: one plays at a time, and leaving the music page stops it */
 let clipNow = null;
@@ -2336,6 +2652,30 @@ function wireClips(root) {
       else a.pause();
     });
   });
+  root.querySelectorAll('video[data-sync]').forEach(v => {   // 12-05: a film drives its chart the same way, and a click on the chart seeks the film
+    const fig = root.querySelector('#' + v.dataset.sync); if (!fig) return;
+    const head = fig.querySelector('.mu-head'), x0 = +fig.dataset.x0, x1 = +fig.dataset.x1, dur = +fig.dataset.dur;
+    const draw = () => { head.style.left = `${x0 + Math.min(v.currentTime / dur, 1) * (x1 - x0)}%`; if (!v.paused) requestAnimationFrame(draw); };
+    v.addEventListener('play', () => { clipNow?.pause(); fig.classList.add('on'); draw(); });
+    v.addEventListener('seeked', () => { fig.classList.add('on'); if (want === null) draw(); });
+    // 12-05 (user): the chart works like a scrub bar: press and drag along it and the film follows; a plain click jumps and plays.
+    // A server without byte ranges (python's http.server, for local previews) can't seek a video: every jump falls back to 0:00.
+    // So before the first jump, if the film isn't seekable all the way, it is read whole (4 MB) and played from memory.
+    const box = fig.querySelector('.mu-sync-box'); let drag = null, want = null, seekable = null;
+    const loaded = () => v.readyState >= 1 ? Promise.resolve() : new Promise(r => { v.addEventListener('loadedmetadata', r, { once: true }); if (v.preload === 'none') v.load(); });
+    const canSeek = () => v.seekable.length > 0 && v.seekable.end(v.seekable.length - 1) >= (v.duration || dur) - .5;
+    const ensure = () => seekable ??= loaded().then(() => canSeek() ? null : fetch(v.currentSrc || v.src).then(r => r.blob()).then(b =>
+      new Promise(r => { v.addEventListener('loadedmetadata', r, { once: true }); v.src = URL.createObjectURL(b); })));
+    const seek = e => { const r = box.getBoundingClientRect(), pct = (e.clientX - r.left) / r.width * 100;
+      want = Math.max(0, Math.min(1, (pct - x0) / (x1 - x0)));
+      head.style.left = `${x0 + want * (x1 - x0)}%`; fig.classList.add('on');
+      ensure().then(() => { if (want !== null) v.currentTime = want * dur; }); };
+    box.addEventListener('pointerdown', e => { drag = { x: e.clientX, playing: !v.paused, moved: false }; v.pause(); box.setPointerCapture(e.pointerId); seek(e); });
+    box.addEventListener('pointermove', e => { if (!drag) return; if (Math.abs(e.clientX - drag.x) > 4) drag.moved = true; seek(e); });
+    const end = () => { if (!drag) return; const go = drag.playing || !drag.moved; drag = null;
+      ensure().then(() => { if (want !== null) v.currentTime = want * dur; want = null; if (go) v.play().catch(() => {}); }); };
+    box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+  });
   root.querySelectorAll('.mu-sync').forEach(fig => {   // click the session picture to jump there
     const clip = root.querySelector(`.clip[data-sync="${fig.id}"]`); if (!clip) return;
     fig.querySelector('.mu-sync-box').addEventListener('click', e => {
@@ -2348,8 +2688,14 @@ function wireClips(root) {
   });
 }
 addEventListener('hashchange', () => { if (!location.hash.startsWith('#mu')) clipNow?.pause(); });
+/* 12-05: on a paged project, the foot of each piece leads to the one before and after it */
+function pieceNav(id, sec) {
+  const open = secsOf(id), i = open.findIndex(([k]) => k === sec), prev = open[i - 1], next = open[i + 1];
+  const a = (x, dir) => x ? `<a class="pn-${dir}" href="#${id}-${x[0]}"><small>${dir === 'prev' ? 'Previous' : 'Next'}</small>${dir === 'prev' ? '← ' : ''}${x[1]}${dir === 'next' ? ' →' : ''}</a>` : '<span></span>';
+  return `<nav class="piecenav" aria-label="More pieces">${a(prev, 'prev')}${a(next, 'next')}</nav>`;
+}
 function nextLink(id) {
-  const order = ['ss', 'rd', 'mu'].filter(k => secsOf(k).length), np = order[(order.indexOf(id) + 1) % order.length];
+  const order = ['ss', 'mu', 'rd'].filter(k => secsOf(k).length), np = order[(order.indexOf(id) + 1) % order.length];
   if (np === id) return '';
   return `<div class="next"><a href="#${np}-${secsOf(np)[0][0]}"><small>Next project</small>${PROJECTS[np].title} →</a></div>`;
 }
@@ -2392,7 +2738,7 @@ function about() {
         <p>Today I write and produce music, play keys and guzheng, and record my own vocals. Courses in recording, computer music, and interactive electronics led me to ask how a listener might shape what they hear. In ${projLink('ss', 'Sound States')}, the listener picks a state, such as Relax or Sleep, and their heart rate changes how the music unfolds. Its physical chapter, Answer, is a hat: a robotic hand at one ear moves with the music, while a single finger at the other taps the wearer's heartbeat.</p>
         <h2 class="ab-h">Currently</h2>
         <ul class="now">
-          <li><span>Dec 3</span>Showing Record, a machine that draws the listener's heartbeat, at the VIS 147B final show.</li>
+          <li><span>Dec 9</span>A public pop-up of Record, a machine that draws the listener's heartbeat.</li>
           <li><span>Winter 2027</span>Starting my senior project in computing arts (MUS 160A).</li>
         </ul>
         <h2 class="ab-h" id="about-contact">Contact</h2>
@@ -2409,8 +2755,8 @@ function about() {
       ${item('University of California San Diego', 'Expected June 2027', 'B.A. in Interdisciplinary Computing and the Arts (Music) · GPA 3.82 · Major GPA 4.0', ['Relevant coursework: Electronic Music Production and Composition (MUS 173A), Musical Psychoacoustics (MUS 175), Electronic Technologies for Art I (VIS 147A).', 'In progress, Fall 2026: Audio and MIDI Studio Techniques I (MUS 174A), Electronic Technologies for Art II (VIS 147B), History of Speculative Design (VIS 103D).'])}
       <h2>Selected Projects</h2>
       ${item(projLink('ss', 'Sound States'), '', 'Music on the web that rearranges itself: the listener picks a state, and their heart rate shapes the arrangement in real time. The songs began as AI generations from my keywords; I iterated on them, joined the best sections, and mixed them, pulling back sudden jumps that would jolt a listener, then split the Relax songs into stems for the system to rearrange. Two physical pieces follow: Answer (Nov 2026), a hat whose robotic hand moves with the music, and Record (Dec 2026), a machine that draws the listener’s heartbeat.')}
+      ${item(projLink('mu', PROJECTS.mu.title), '', 'Four pieces in production. Two are originals, each starting from a melody I hum or play: an electronic song in English that I write, produce and sing, and a guofeng instrumental, contemporary music in a traditional Chinese style. AI drafts arrangements under my melodies, and I take them apart and rebuild them in Ableton Live and Logic Pro. The third is a studio cover recorded with my MUS 174 group, for which I programmed the drums and percussion by ear, re-amped them in the studio, and sang the harmonies. The fourth is my score for a group animation, where each part of the music lights a different part of the scene.')}
       ${item(projLink('rd', 'Creator Radar and Policy Radar'), '', 'Two personal dashboards that track updates in AI music tools and creative technology policy, with short bilingual notes on what those changes mean for creators. Crawlers run every six hours, and an LLM adds the notes. The idea came from my ByteDance internship: on my own time, I built a first version to follow public policy news.')}
-      ${item(projLink('mu', 'Original Music'), '', 'Two pieces in production: an electronic song in English that I write, produce, and sing, and a guofeng instrumental, contemporary music in a traditional Chinese style. Each starts from a melody I hum or sing into my phone; AI builds arrangements under it, and I cut, combine and rebuild them in Ableton Live and Logic Pro, recording every vocal myself.')}
       <h2>Experience</h2>
       ${item('Development and Reform Commission of Liangshan Prefecture', 'Jul – Aug 2026', 'Low-Altitude Economy Intern', ['Compiled meeting minutes, helped coordinate work meetings, and organized materials for aviation-related competitions.', 'Reviewed public-facing copy for drone and low-altitude events, and official notices for a national aircraft design competition, before release; kept non-public material out of AI tools.'])}
       ${item('ByteDance', 'Mar – Jul 2026', 'Public Affairs Intern, Beijing–Tianjin–Hebei Region', ['Rebuilt an AI-generated poster for a major cultural industries fair as a layered, editable Photoshop file and refined it over several rounds of feedback; it passed client and internal review and was used at the fair.', 'Made and retouched charts and images for internal reports and meeting minutes, including fixing AI-generated charts; coordinated meeting logistics and prepared minutes.'])}
@@ -2475,8 +2821,9 @@ function route() {
     const sec = open.some(s => s[0] === m[2]) ? m[2] : open[0][0];
     const sameProj = prev.split('-')[0] === m[1] && document.getElementById('sec-' + sec);
     cue(sameProj ? 'tab' : 'enter');
-    if (sameProj) goSection(m[1], sec, true);   // same project: scroll to that section, no re-render
-    else { project(m[1], sec); if (sec === open[0][0]) scrollTo({ top: 0 }); else requestAnimationFrame(() => goSection(m[1], sec, false)); }   // a deep link lands on its section
+    if (sameProj && PROJECTS[m[1]].paged) { project(m[1], sec); scrollTo({ top: 0 }); }   // a paged project: the tab swaps the piece
+    else if (sameProj) goSection(m[1], sec, true);   // same project: scroll to that section, no re-render
+    else { project(m[1], sec); if (sec === open[0][0] || PROJECTS[m[1]].paged) scrollTo({ top: 0 }); else requestAnimationFrame(() => goSection(m[1], sec, false)); }   // a deep link lands on its section
   } else if (h === 'about' || h === 'cv' || h === 'about-contact') {
     spy?.disconnect();
     if (!/^(about|cv)/.test(prev)) about();

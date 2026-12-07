@@ -132,8 +132,11 @@ export async function createPlotter({ glbUrl, speed = 3 }) {
   const restart = () => { prog = program(); idx = 0; pos = { u: U0, v: ROW_Y[0] }; penDown = false; lift = 1; clearCard(); };
   restart();
 
+  // 12-05 scroll flicker: resizing a canvas clears it, and the body resizes whenever a lazy image loads; only resize on a real change, then draw at once
+  let fitW = 0, fitH = 0;
   function fit() { if (!host) return; const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = (w / h < 1.1 ? 46 : w / h < 1.6 ? 36 : 30) * (h < 330 ? 1.3 : 1); camera.updateProjectionMatrix(); }   // a short frame (the home cover's small cell) needs a wider view so the base isn't cut
+    if (w === fitW && h === fitH) return; fitW = w; fitH = h;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = (w / h < 1.1 ? 46 : w / h < 1.6 ? 36 : 30) * (h < 330 ? 1.05 : 1); camera.updateProjectionMatrix();   /* 12-05: was 1.3, which left the home cover's machine small in a big empty cell */ renderer.render(scene, camera); }   // a short frame (the home cover's small cell) needs a wider view so the base isn't cut
   new ResizeObserver(fit).observe(document.body);
 
   // hover: the machine turns a little toward the mouse; drag still orbits freely
@@ -170,7 +173,7 @@ export async function createPlotter({ glbUrl, speed = 3 }) {
 
   return {
     mount(el) {
-      host = el; if (!el) return; window.__seen?.observe(el);
+      host = el; fitW = fitH = 0; if (!el) return; window.__seen?.observe(el);
       el.querySelector('.loading')?.remove(); el.appendChild(renderer.domElement);
       renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y';
       fit();
