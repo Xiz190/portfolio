@@ -245,7 +245,7 @@ figcaption b{color:var(--w-ink); font-weight:500}
 .chcap{font-size:13px; color:var(--w-muted); margin:8px 0 14px!important} .chcap b{font-weight:500; color:var(--w-ink)}
 .ch2 .live3d{aspect-ratio:4/3}
 .popup-wip{margin-top:36px} .pop-grid{display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:12px} .pop-grid .slot{aspect-ratio:auto; min-height:160px}
-.public .popup-wip{display:none}   /* until there is material from Dec 9 */
+.public .popup-wip{display:none}   /* until there is material from the Dec 7 pop-up */
 @media (max-width:760px){ .ch2{grid-template-columns:minmax(0,1fr); gap:40px} .ch2 .chap{display:block; grid-row:auto} .pop-grid{grid-template-columns:1fr 1fr} .pop-grid .slot:first-child{grid-column:1 / -1} }
 .chapters .live3d{aspect-ratio:4/3}
 .chapters{gap:28px}
@@ -1711,9 +1711,9 @@ const PROJECTS = {
         <p class="lead"><span class="tbc">Sound States is music on the web that rearranges itself: you choose the state, and your heart rate tunes how the song is arranged inside it.</span></p>
         ${demoPair()}
         <p class="demo-link"><a class="deep" href="https://xiz190.github.io/sound-states/" target="_blank" rel="noopener">Try the full site in your browser ↗</a></p>
-        <p class="wip-note"><b>Work in progress · Dec 2026.</b> I. Answer was shown at the midterm critique on Nov 18. II. Record is built and draws real cards; a film of it is coming, and a public pop-up on Dec 9. Next for the hat: a wearable heart sensor, so the piece runs hands-free, and a page that responds without tapping or watching a screen.</p>
+        <p class="wip-note"><b>Work in progress · Dec 2026.</b> I. Answer was shown at the midterm critique on Nov 18. II. Record is built and draws real cards; it ran as a public pop-up on Dec 7, and its film is coming. Next for the hat: a wearable heart sensor, so the piece runs hands-free, and a page that responds without tapping or watching a screen.</p>
         <!-- 12-05 user: each piece gets its own film at the top of its column (the worn photo goes; the films show the hat worn);
-             the two columns share rows so they line up; the Dec 9 pop-up gets its own row under both -->
+             the two columns share rows so they line up; the Dec 7 pop-up gets its own row under both -->
         <h3 class="sub-h">Call and Response, the physical chapter</h3>
         <div class="chapters ch2">
           <div class="chap">
@@ -1728,17 +1728,18 @@ const PROJECTS = {
           </div>
           <div class="chap">
             <h3 class="ch">II. Record</h3>
-            <div class="chmeta">Final · built Dec 2026 · pop-up Dec 9</div>
+            <div class="chmeta">Final · built Dec 2026 · pop-up Dec 7</div>
             <p class="chlead">Listen for two or three minutes. While you listen, a pen draws your heartbeat; when the music ends, it adds the four voices you heard, and you take the card home.</p>
+            <p class="chnote"><b>Solid or dashed.</b> A solid heart line is a heartbeat that was read. If the sensor loses it while the song goes on (a finger moves or lifts), the line turns to dashes on the listener's own starting rate. Nothing is guessed: a gap is drawn as a gap.</p>
             <div class="chvid">${slot('II. Record, the film', 'Coming: the real machine drawing a card.', 'keep')}</div>
             <p class="chcap"><em class="draft">[Caption: where and when it was filmed.]</em></p>
-            <div class="live3d" id="ssPlotMount" title="Watch it draw a card"><div class="loading">Loading the plotter…</div></div>
-            <a class="deep" href="https://xiz190.github.io/sound-states/call-and-response/plotter.html" target="_blank" rel="noopener">Watch it draw a card ↗</a>
-            <p class="chnote">3D model on simulated data. It still draws an earlier card design; next, I rebuild it from the real machine the same way as the hat.</p>
+            <a class="live3d" href="https://xiz190.github.io/sound-states/call-and-response/record.html" target="_blank" rel="noopener" title="Open the set-up in 3D"><img src="media/record-setup.jpg" alt="3D model of the pop-up set-up: the plotter drawing a card in front of the hand-drawn box, the hat on its stand above, the laptop and the heart base to the right" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></a>
+            <a class="deep" href="https://xiz190.github.io/sound-states/call-and-response/record.html" target="_blank" rel="noopener">Take the set-up apart in 3D ↗</a>
+            <p class="chnote">3D model of the pop-up, rebuilt from the real machine. The plotter draws a visitor's card while the laptop screen shows the same card growing; take it apart to see the wiring inside the box, or click a part to see what it does.</p>
           </div>
         </div>
         <div class="popup-wip">
-          <h3 class="sub-h">In public: the pop-up, Dec 9</h3>
+          <h3 class="sub-h">In public: the pop-up, Dec 7</h3>
           <p><em class="draft">[One or two sentences: where it ran, how many people sat down and listened, what the questionnaire and my notes showed.]</em></p>
           <div class="pop-grid">${slot('Pop-up', 'video: someone listening while the card is drawn')}${slot('Photo', 'the setup in place')}${slot('Photo', 'a listener with their card')}${slot('Photo', 'cards from the day')}</div>
         </div>
@@ -1832,8 +1833,8 @@ function stemGainFor(curve, a) {
             <div class="media"><img width="1400" height="1050" src="media/hat-build.jpg" alt="The brim of the hat: the servo driver and the ESP32, with servo cables running to the hand" loading="lazy"></div></li>
           <li><div class="when">Dec 2026</div><div class="what"><b>II. Record</b><p>The plotter, printed and assembled; the first cards.</p></div>
             <div class="media">${slot('The plotter', 'placeholder — print, assembly, first card')}</div></li>
-          <li><div class="when">Dec 9</div><div class="what"><b>Pop-up</b><p><em class="draft">[Where it ran, how many people sat down, what the questionnaire and my notes showed.]</em></p></div>
-            <div class="media">${slot('Pop-up', 'placeholder: footage and photos from the pop-up, Dec 9')}</div></li>
+          <li><div class="when">Dec 7</div><div class="what"><b>Pop-up</b><p><em class="draft">[Where it ran, how many people sat down, what the questionnaire and my notes showed.]</em></p></div>
+            <div class="media">${slot('Pop-up', 'placeholder: footage and photos from the pop-up, Dec 7')}</div></li>
         </ol>
         </details>`,
       reflection: () => `
@@ -2738,7 +2739,7 @@ function about() {
         <p>Today I write and produce music, play keys and guzheng, and record my own vocals. Courses in recording, computer music, and interactive electronics led me to ask how a listener might shape what they hear. In ${projLink('ss', 'Sound States')}, the listener picks a state, such as Relax or Sleep, and their heart rate changes how the music unfolds. Its physical chapter, Answer, is a hat: a robotic hand at one ear moves with the music, while a single finger at the other taps the wearer's heartbeat.</p>
         <h2 class="ab-h">Currently</h2>
         <ul class="now">
-          <li><span>Dec 9</span>A public pop-up of Record, a machine that draws the listener's heartbeat.</li>
+          <li><span>Dec 7</span>A public pop-up of Record, a machine that draws the listener's heartbeat.</li>
           <li><span>Winter 2027</span>Starting my senior project in computing arts (MUS 160A).</li>
         </ul>
         <h2 class="ab-h" id="about-contact">Contact</h2>
