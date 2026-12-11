@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 356" role="img" aria-label="Where the piano in the final comes from, bar by bar">
+<rect width="1200" height="356" fill="#fbfaf7"/>
+<line x1="230.0" x2="230.0" y1="52" y2="252" stroke="#e4e0d6" stroke-width="0.8"/>
+<text x="230.0" y="42.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="middle">1</text>
+<line x1="308.3" x2="308.3" y1="52" y2="252" stroke="#e4e0d6" stroke-width="0.8"/>
+<text x="308.3" y="42.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="middle">9</text>
+<line x1="386.7" x2="386.7" y1="52" y2="252" stroke="#e4e0d6" stroke-width="0.8"/>
+<text x="386.7" y="42.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="middle">17</text>
+<line x1="465.0" x2="465.0" y1="52" y2="252" stroke="#e4e0d6" stroke-width="0.8"/>
+<text x="465.0" y="42.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="middle">25</text>
+<line x1="543.3" x2="543.3" y1="52" y2="252" stroke="#e4e0d6" stroke-width="0.8"/>
+<text x="543.3" y="42.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="middle">33</text>
+<line x1="621.7" x2="621.7" y1="52" y2="252" stroke="#e4e0d6" stroke-width="0.8"/>
+<text x="621.7" y="42.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="middle">41</text>
+<line x1="700.0" x2="700.0" y1="52" y2="252" stroke="#e4e0d6" stroke-width="0.8"/>
+<text x="700.0" y="42.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="middle">49</text>
+<line x1="778.3" x2="778.3" y1="52" y2="252" stroke="#e4e0d6" stroke-width="0.8"/>
+<text x="778.3" y="42.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="middle">57</text>
+<line x1="856.7" x2="856.7" y1="52" y2="252" stroke="#e4e0d6" stroke-width="0.8"/>
+<text x="856.7" y="42.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="middle">65</text>
+<line x1="935.0" x2="935.0" y1="52" y2="252" stroke="#e4e0d6" stroke-width="0.8"/>
+<text x="935.0" y="42.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="middle">73</text>
+<line x1="1013.3" x2="1013.3" y1="52" y2="252" stroke="#e4e0d6" stroke-width="0.8"/>
+<text x="1013.3" y="42.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="middle">81</text>
+<line x1="1091.7" x2="1091.7" y1="52" y2="252" stroke="#e4e0d6" stroke-width="0.8"/>
+<text x="1091.7" y="42.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="middle">89</text>
+<line x1="1170.0" x2="1170.0" y1="52" y2="252" stroke="#e4e0d6" stroke-width="0.8"/>
+<text x="1170.0" y="42.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="middle">97</text>
+<text x="216.0" y="42.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="end">Bar</text>
+<text x="24.0" y="80.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1d1c19" text-anchor="start">Piano, as heard</text>
+<text x="24.0" y="132.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1d1c19" text-anchor="start">Bridge, re-recorded</text>
+<text x="24.0" y="184.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1d1c19" text-anchor="start">MIDI tries, muted</text>
+<text x="24.0" y="236.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#1d1c19" text-anchor="start">Simpler try, muted</text>
+<rect x="230.6" y="64" width="77.1" height="22" fill="#1d1c19"/>
+<text x="269.2" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#fbfaf7" text-anchor="middle">1–8</text>
+<rect x="308.9" y="64" width="72.2" height="22" fill="#8f8a7e"/>
+<text x="345.1" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1d1c19" text-anchor="middle">1–7½</text>
+<rect x="382.4" y="64" width="3.7" height="22" fill="#c9c3b6"/>
+<rect x="387.3" y="64" width="38.0" height="22" fill="#1d1c19"/>
+<text x="406.2" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#fbfaf7" text-anchor="middle">5–8</text>
+<rect x="426.4" y="64" width="38.0" height="22" fill="#8f8a7e"/>
+<text x="445.4" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1d1c19" text-anchor="middle">1–4</text>
+<rect x="465.6" y="64" width="33.1" height="22" fill="#8f8a7e"/>
+<text x="482.1" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1d1c19" text-anchor="middle">5–8</text>
+<rect x="499.9" y="64" width="3.7" height="22" fill="#c9c3b6"/>
+<rect x="504.8" y="64" width="38.0" height="22" fill="#1d1c19"/>
+<text x="523.8" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#fbfaf7" text-anchor="middle">1–4</text>
+<rect x="543.9" y="64" width="38.0" height="22" fill="#1d1c19"/>
+<text x="562.9" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#fbfaf7" text-anchor="middle">5–8</text>
+<rect x="583.1" y="64" width="22.2" height="22" fill="#8f8a7e"/>
+<rect x="708.3" y="64" width="30.2" height="22" fill="#8f8a7e"/>
+<rect x="739.8" y="64" width="3.7" height="22" fill="#c9c3b6"/>
+<rect x="744.7" y="64" width="38.0" height="22" fill="#1d1c19"/>
+<text x="763.6" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#fbfaf7" text-anchor="middle">1–4</text>
+<rect x="783.8" y="64" width="38.0" height="22" fill="#1d1c19"/>
+<text x="802.8" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#fbfaf7" text-anchor="middle">5–8</text>
+<rect x="823.0" y="64" width="38.0" height="22" fill="#8f8a7e"/>
+<text x="842.0" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1d1c19" text-anchor="middle">1–4</text>
+<rect x="862.2" y="64" width="33.1" height="22" fill="#8f8a7e"/>
+<text x="878.7" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1d1c19" text-anchor="middle">5–8</text>
+<rect x="896.4" y="64" width="3.7" height="22" fill="#c9c3b6"/>
+<rect x="901.3" y="64" width="38.0" height="22" fill="#1d1c19"/>
+<text x="920.3" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#fbfaf7" text-anchor="middle">1–4</text>
+<rect x="940.5" y="64" width="38.0" height="22" fill="#1d1c19"/>
+<text x="959.5" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#fbfaf7" text-anchor="middle">5–8</text>
+<rect x="979.7" y="64" width="38.0" height="22" fill="#8f8a7e"/>
+<text x="998.6" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1d1c19" text-anchor="middle">1–4</text>
+<rect x="1018.8" y="64" width="33.1" height="22" fill="#8f8a7e"/>
+<text x="1035.4" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1d1c19" text-anchor="middle">5–8</text>
+<rect x="1053.1" y="64" width="3.7" height="22" fill="#c9c3b6"/>
+<rect x="1058.0" y="64" width="38.0" height="22" fill="#1d1c19"/>
+<text x="1077.0" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#fbfaf7" text-anchor="middle">1–4</text>
+<rect x="1097.2" y="64" width="38.0" height="22" fill="#1d1c19"/>
+<text x="1116.1" y="79.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#fbfaf7" text-anchor="middle">5–8</text>
+<rect x="605.9" y="116" width="101.8" height="22" fill="#c0402c"/>
+<text x="717.7" y="132.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c0402c" text-anchor="start">Anthony, alone, bars 39–49</text>
+<rect x="485.2" y="168.5" width="84.5" height="21" fill="none" stroke="#6a675f" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="622.3" y="168.5" width="82.0" height="21" fill="none" stroke="#6a675f" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="705.5" y="168.5" width="116.3" height="21" fill="none" stroke="#6a675f" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="823.0" y="168.5" width="312.1" height="21" fill="none" stroke="#6a675f" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="622.3" y="220.5" width="82.0" height="21" fill="none" stroke="#6a675f" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="24" y="314" width="16" height="14" fill="#1d1c19"/>
+<text x="48.0" y="326.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6a675f" text-anchor="start">Take 0004</text>
+<rect x="142.8" y="314" width="16" height="14" fill="#8f8a7e"/>
+<text x="166.8" y="326.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6a675f" text-anchor="start">Take 0006</text>
+<rect x="261.6" y="314" width="16" height="14" fill="#c9c3b6"/>
+<text x="285.6" y="326.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6a675f" text-anchor="start">Take 0005, a half-bar pickup</text>
+<text x="517.2" y="326.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6a675f" text-anchor="start">Numbers in the bars: which bars of the take</text>
+</svg>

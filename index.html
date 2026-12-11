@@ -2064,7 +2064,7 @@ function stemGainFor(curve, a) {
   mu: {
     paged: true,   // 12-05 (user): four separate works, so a tab shows one piece at a time instead of one long page
     sections: [['listen', 'Listen'], ['ly', 'Losing You'], ['gf', 'Chinese-style'], ['cover', 'Studio cover'], ['visor', 'MP3 Visor'], ['mix', 'Mixing'], ['reflection', 'Reflection']],   // 12-05: one section per song (the other two projects keep SECTIONS)
-    ready: ['listen', 'ly', 'gf', 'visor'],   // cover and mix join once recorded/mixed; reflection once written
+    ready: ['listen', 'ly', 'gf', 'cover', 'visor'],   // 12-11: cover public (group agreed); mix joins once mixed; reflection once written
     world: 'w-mu', title: 'Music Production', kind: 'Songwriting · studio recording · mixing · AI in the workflow',
     tools: ['Ableton Live', 'Logic Pro', 'Suno (arrangement drafts)', 'e945 · 4i4'],
     links: [],   // a Listen link goes here once a song is released
@@ -2091,8 +2091,7 @@ function stemGainFor(curve, a) {
             <a class="mu-open" href="#mu-gf">Open →</a></li>
           <li>${coverOpen ? `<a class="mu-media" href="#mu-cover"><img src="figs/mu-wall-cover.svg" width="1600" height="900" alt="Four percussion parts moving from their place in the original to their place in our session, left to right" loading="lazy"></a>` : `<div class="mu-media"><img src="figs/mu-wall-cover.svg" width="1600" height="900" alt="Four percussion parts moving from their place in the original to their place in our session, left to right" loading="lazy"></div>`}
             <h3>${coverOpen ? '<a href="#mu-cover">Just the Two of Us</a>' : 'Just the Two of Us'}</h3><p class="mu-meta">Studio cover, group project for MUS 174 · Ableton Live</p>
-            <p>Studio recording with a band: drums and percussion programmed by ear, re-amped in the room, and harmony vocals.</p>
-            <p class="coming"><b>Coming</b>Recorded December 2026.</p>
+            <p>Studio recording with a band: drums and percussion programmed by ear, vocals, and a rough mix made only with edits.</p>
             ${coverOpen ? '<a class="mu-open" href="#mu-cover">Open →</a>' : ''}</li>
           <li><div class="mu-media"><video class="filmvid" controls playsinline preload="metadata" poster="media/mu-visor-poster.jpg" src="media/mu-visor.mp4" width="1280" height="720" aria-label="MP3 Visor animation, 31 seconds, with sound"></video></div>
             <h3><a href="#mu-visor">MP3 Visor</a></h3><p class="mu-meta">Score and animation for a group project · Ableton Live, Blender</p>
@@ -2206,24 +2205,29 @@ function stemGainFor(curve, a) {
         </ol>
         <p class="coming"><b>Coming</b>My vocal as a short clip · the AI flute before and after separation · the same eight bars, AI original against my rebuild</p>`,
       /* 12-05 facts: music-lab/songs/翻唱-JustTheTwoOfUs/作品集-分工与工作流-2026-12-05.md and 改动记录-我听出来并纠正的-2026-12-05.md.
+         12-10: rewritten from the final Recording Day Log (music-lab/Just the Two of Us - Recording Day Log.docx) and Final-recording.als.
+         Re-amp was tried and dropped; the user sang verse 3 and the final and made the rough mix. Steel pan is muted in the final, so it is not on this page.
+         Piano map: 作品集证据/make_piano_map.py reads nothing live; its clip list was read from the .als on 12-10.
          Not "I transcribed Steve Gadd's part": I listen, decide and describe; AI writes the MIDI; I check by ear and correct it. Original stems never go on the page. */
       cover: () => `
         <h2>Just the Two of Us, in the studio</h2>
-        <p class="mu-meta">Grover Washington Jr. featuring Bill Withers (1980), single edit, 3:57 · group project, MUS 174</p>
-        <p class="take">A MIDI drum part, programmed by ear, played back in the studio so it shares the room with the band.</p>
-        <p class="lead">A cover recorded with my MUS 174 group. My role: programming the drums and percussion, re-amping them in the studio, and arranging and singing the harmony vocals<em class="draft">[, plus part of the lead vocal]</em>.</p>
-        <p class="coming"><b>Coming</b>The recording, December 2026.</p>
+        <p class="mu-meta">Grover Washington Jr. featuring Bill Withers (1980), single edit · group project, MUS 174 · recorded Dec 7, rough mix Dec 9, 2026 · Ableton Live</p>
+        <p class="take">Drums I programmed by ear, a band recorded in one night, and a rough mix made with no plugins: only cuts, clip gain, faders and pan.</p>
+        <p class="lead">A cover recorded with my MUS 174 group: Anthony Jin (bass, piano), Jacob Butler (the sax part, on oboe), London Stech and me, all four of us singing. My part: the drums and percussion, programmed by ear; vocals in verse 3 and the final; and after the session, the editing and the rough mix.</p>
+        <div class="clip" data-clip="audio/mu-cover-roughmix-2026-12-09.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Rough mix, Dec 9, 2026</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">4:00</span></div>
+        <p class="draft-note">12-11: group agreed to put the recording online.</p>
         <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="624" src="figs/mu-cover-stereo-plot.svg" alt="Stereo plot of Just the Two of Us, left to right: the original's position for each part as a dot, and where our session places the percussion as a red ring. Both congas and the bar-61 conga groove move further out; the cowbell stays at about 28 left" loading="lazy"></div>
           <figcaption><b>Where each part sits, left to right.</b> Dots: the original, by ear on headphones or by left/right level on the separated drum stem. Red rings: our session, set by ear. Grey bars: a zone I hear without an exact position. Both congas sit wider than on the record, and the bar-61 groove moves from slightly left to the right, where I hear it.</figcaption></figure>
-        <h3 class="mu-h3">Pre-production: transcribing and programming</h3>
-        <p><b>Drums and percussion, programmed by ear.</b> The record layers Steve Gadd's kit with Ralph MacDonald's congas and hand percussion, and much of it sits low in the mix. I'm not a drummer, so every part is programmed in MIDI. I mapped the parts from the full mix (which instrument, which pattern, where it sits in the stereo field), then checked separated stems for anything I had missed. For each part I specified the pattern, its pitch contour and panning, and chose and tuned the samples in Ableton. I handed note entry to AI so my time went into listening: after each pass I compared it with the record and sent back corrections.</p>
+        <h3 class="mu-h3">Pre-production: the drums and percussion</h3>
+        <p><b>Programmed by ear.</b> The record layers Steve Gadd's kit with Ralph MacDonald's congas and hand percussion, and much of it sits low in the mix. I'm not a drummer, so every part is programmed in MIDI. I mapped the parts from the full mix (which instrument, which pattern, where it sits in the stereo field), then checked separated stems for anything I had missed. For each part I specified the pattern, its pitch contour and panning, and chose and tuned the samples in Ableton. I handed note entry to AI so my time went into listening: after each pass I compared it with the record and sent back corrections.</p>
         <ul class="lim">
           <li><b>Kit.</b> Kick and closed hi-hat on a 505; snare, toms, ghost notes and foot hi-hat on a muffled 1970s acoustic kit, closer to Gadd's 1980 sound.</li>
           <li><b>Two congas.</b> A low drum on the left playing open, mute, slap, heel and tip strokes, and a high drum on the right with a small syncopated figure through the whole song.</li>
           <li><b>From bar 61.</b> A new conga groove enters with the cowbell, on its own track on the right.</li>
           <li><b>Small percussion.</b> Shaker, cowbell, and a tambourine I added for the cover.</li>
         </ul>
-        <p><em class="draft">[A/B: the first cowbell pass against the final one.]</em></p>
+        <p><em class="draft">[Clip: the drums alone, bars 61–68, where the cowbell and the second conga groove come in.]</em></p>
+        <p><em class="draft">[A/B, bars 65–68, drums only: the first cowbell pass (dry) · the rhythm fixed · the final.]</em></p>
         <details class="more"><summary>Corrections by ear, selected</summary>
           <ul class="lim">
             <li><b>The low conga's groove.</b> Several written versions of the tip, heel and slap strokes sounded worse than the first transcription. I drew one bar myself in the session: a tip on the "and", a heel on the last sixteenth, a slap on the beat, then two open tones. It was copied up to bar 61, with the velocities varied per stroke.</li>
@@ -2233,16 +2237,44 @@ function stemGainFor(curve, a) {
             <li><b>A misidentified part.</b> AI took a pitched, bell-like sound for steel pan and transcribed it. I rejected that version on first listen.</li>
           </ul>
         </details>
-        <p><b>Harmony vocals.</b> <em class="draft">[I arranged the harmony parts from a written score. A few bars of the score.]</em></p>
-        <h3 class="mu-h3">Recording</h3>
-        <p class="coming"><b>Coming</b>The studio session, December 2026: photos, the studio plot, and the same bars before and after re-amping.</p>
-        <p><b>Re-amping the programmed drums.</b> Programmed drums played straight into the mix would not share a room with the instruments we tracked live. I proposed re-amping them: in the studio the drum session plays back through a monitor and one microphone records the room. The parts go through in four passes grouped by where they sit in the stereo image (kit, left, right, centre percussion), so the two congas stay on their own sides and the parts within each group blend in the same room. The session keeps both the MIDI drum tracks and the re-amped tracks.</p>
-        <p><em class="draft">[Photos: monitor and microphone placement. A/B: the same bars before and after re-amping.]</em></p>
-        <p><b>Harmony vocals.</b> <em class="draft">[I sang the harmony parts, checking each take against the score by ear. Clip.]</em></p>
-        <h3 class="mu-h3">Mixing</h3>
-        <p class="coming"><b>Coming</b>The mix, with the same bars before and after.</p>
+        <h3 class="mu-h3">Recording: one night, Dec 7 into Dec 8</h3>
+        <p><b>A re-amp that didn't work.</b> I had planned to re-amp the programmed drums: play them through a speaker and record them with a microphone, in four passes grouped by where each part sits in the stereo image, so they would share a room with the instruments we recorded live. We spent about two hours on it. The speaker in the recording room was broken, with no talkback, and in the control room three microphones in front of the monitors picked up signal only when tapped or held right against the speaker. We couldn't find the cause, so to keep the night moving I printed the drum group to one stereo track inside Ableton, each part keeping its pan. The MIDI tracks stay in the session beside the print.</p>
+        <p><b>Everyone engineered for everyone else.</b> While one person played or sang, another placed the microphones and ran the session; I did the placing when the others recorded. Bass: one microphone on each of the amp's two speakers. Oboe: a stereo pair, moved closer after the first listen because it sounded too far away. Vocals: two singers at a time, each on their own microphone in the same room, so each microphone also holds the other voice.</p>
+        <p><em class="draft">[Photos: the bass microphones, the oboe pair, the two vocal pairs.]</em></p>
+        <h3 class="mu-h3">Editing and the rough mix: Dec 9</h3>
+        <p>The assignment allowed no plugins, so the rough mix is made only of edits: cuts, clip moves, clip gain, faders, pan and one volume fade on the main output. No EQ, no compression, no added reverb. (The cowbell's EQ and short reverb belong to the drum sound and were printed with the drums before the mix.) That made every problem an editing problem.</p>
+        <p><b>Vocal comping.</b> Every line was sung several times. I compared the passes line by line for rhythm, tempo and pitch and kept each singer's best moment; sometimes only one note on the third pass was in tune, so I cut that note out and joined it in. The vocal tracks are now strings of short clips, each named after the pass it came from.</p>
+        <p><b>Timing against the drums.</b> The programmed drums sit within ±5 ms of the 96 BPM grid for most hits, so they became the reference. I measured each vocal clip's note onsets against them and moved the clips that sat consistently early or late. In verses 1–2, each clip moved together with its partner on the other microphone.</p>
+        <details class="more"><summary>Timing fixes, bar by bar</summary>
+          <ul class="lim">
+            <li><b>Bar 13.</b> One clip about 38 ms late: moved 38 ms earlier.</li>
+            <li><b>Bars 31–39.</b> Five clips 34–43 ms early: each moved later by its own amount.</li>
+            <li><b>Bar 38.</b> A join skipped 58 ms in the middle of a vowel and sounded like a hiccup. I moved the join so the skipped audio falls in the gap between two syllables.</li>
+            <li><b>Bars 37–38.</b> London heard the joins at about 1:32 as odd. I re-cut them by ear and reset the fades and clip gain there.</li>
+            <li><b>Left alone.</b> Bars 24–30, where the measurements disagreed and the two microphones are cut at different points.</li>
+          </ul>
+        </details>
+        <p><b>The piano.</b> Anthony played the piano on a Nord Piano 4. After the intro, the piano you hear is cut from about sixteen bars of his playing: two eight-bar takes and a half-bar pickup, cut into four-bar pieces and laid out in a sixteen-bar cycle.</p>
+        <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="356" src="figs/mu-cover-piano-map.svg" alt="Timeline of the piano in the rough mix, bars 1 to 97. Before and after the bridge, the piano alternates four-bar pieces of two takes, with a half-bar pickup from a third. The bridge, bars 39 to 49, is a separate re-take by Anthony. Dashed boxes mark muted MIDI tries across bars 27 to 93 and a muted Simpler try in the bridge" loading="lazy"></div>
+          <figcaption><b>Where the piano comes from, bar by bar.</b> Read from the session. Both piano tracks, left and right, carry the same edit. Red: the bridge, re-recorded. Dashed: tries that stay in the session, muted.</figcaption></figure>
+        <p><b>The bridge, four ways.</b> London had transcribed the song into MIDI. That bridge didn't sound right to me, so I rewrote it with AI against sheet music Jacob had found, keeping London's version as the base; about 60% of the notes ended up new. The sheet music covers only the first two minutes of our four-minute song, so I worked out the rest of the piano part myself, partly by ear and partly by repeating figures from the score. I also tried cutting two chords from Anthony's own take and re-pitching them in Simpler. On a software electric piano the notes were right, but next to the Nord it still sounded programmed. Anthony and I listened back together and agreed the real instrument was better, so he re-recorded the bridge on his own after the vocal session.</p>
+        <div class="clip" data-clip="audio/mu-cover-bridge-a-rebuilt.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">A · Rebuilt: right hand in MIDI on a software electric piano, chords cut from Anthony's take in Simpler</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:30</span></div>
+        <div class="clip" data-clip="audio/mu-cover-bridge-b-retake.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">B · Anthony's re-take on the Nord, in the final</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:30</span></div>
+        <p class="vz-cap"><b>The bridge, bars 41–52, full band.</b> Only the piano changes. Both clips are matched in loudness.</p>
+        <p><b>Backing vocals that stay wide.</b> From bar 69, a hook I sang repeats every four bars, hard left and hard right. The same clip copied to both sides folds into one voice in the centre, so the right side uses my other renditions of the phrase, sung at other bars of the same take and matched within ±1.5 dB. Anthony's handheld microphone also caught my voice from across the room, so stacking his track with mine gives an echo-like double with no processing at all.</p>
+        <p><em class="draft">[A/B, headphones: the same copy on both sides · different renditions on each side.]</em></p>
+        <p><b>The session, in the ending.</b> From bar 69 to the fade I placed short moments from the night: talk, humming, lines sung between takes, so the ending carries everyone's voices.</p>
+        <p><b>Levels.</b> A first loudness check had the vocals about 11 dB under the band and the bass 12 dB over the drums.</p>
+        <ul class="lim">
+          <li><b>Vocals</b> raised with clip gain, phrase by phrase; verse 1 and verse 3 matched by measurement, then balanced by ear on headphones and laptop speakers.</li>
+          <li><b>Bass</b> lowered; both takes kept, doubling the line.</li>
+          <li><b>Pan by pairs.</b> In each pair of singers one voice is centred and the other sits slightly right, so they read as two people without splitting a pair that shared a room.</li>
+          <li><b>Oboe solo</b> lowered about 9 dB and panned right: distant without reverb, and away from the cowbell on the left.</li>
+          <li><b>Headroom.</b> The instrumental first peaked at −0.34 dBFS, so the oboe there came down; every section now peaks at −1.5 dBFS or lower. The main output fades from bar 77 to silence at bar 97, as the record does.</li>
+        </ul>
         <h3 class="mu-h3">Documentation</h3>
-        <p><em class="draft">[Every track in the Ableton session is labelled with its instrument, sound source, microphone and placement, with notes in each track's info text. An arrangement document holds the stereo plot, the track sheet, the version log and each correction by ear; a recording-day log holds the studio plot, the take sheet and the photos. Screenshot + the documents.]</em></p>`,
+        <p>Two documents go with the session. An arrangement document holds the stereo plot, the track sheet, the version log and each correction by ear. A recording-day log holds the re-amp attempts, every microphone placement, the take sheet, the key to the comp clip names, each timing fix, the levels and peaks, and the decisions made on the day. One mistake it records: late at night the tracks for inputs 15 and 16 were named the wrong way round, so every vocal file carried the wrong microphone's name. We caught it by checking the session against our setup photos and renamed the clips after the real microphone.</p>
+        <p><em class="draft">[Screenshot of the session + links to the two documents.]</em></p>`,
       /* 12-05 facts: 文书/我的决定-总记录.md §八, ~/Downloads/VIS103D-final/README.md (storyboard, 108 BPM, stems → lights).
          Video: the final version (user 12-05: ~/Downloads/VIS162 Beyond Sound.mp4, exported from my file; a classmate changed little), at 1280×720.
          Credits from the group's slides (~/Downloads/MP3 VISUALIZER (1).pdf): concept sketches and both base models by Mae McCallum. */
@@ -2512,7 +2544,7 @@ const COVER = {
           <span class="k">In production · 2026–27</span>
           ${card('ly', 'Electronic song', 'Songwriting', 'Original, sung in English. My melody, lyrics and vocals; the AI-drafted arrangement rebuilt in Ableton.')}
           ${card('gf', 'Chinese-style instrumental', 'Production', 'Original, in a traditional Chinese style. My melody; AI-drafted parts rebuilt as my own in Logic Pro.')}
-          ${card('cover', 'Studio cover', 'Studio recording', 'Recorded with a band. Drums and percussion programmed by ear, re-amped in the studio; harmony vocals.')}
+          ${card('cover', 'Studio cover', 'Studio recording', 'Recorded with a band. Drums and percussion programmed by ear, vocals, and the rough mix.')}
           ${card('visor', 'Score for an animation', 'Music for picture', 'A group project: a short animation. My score drives the light in the scene, stem by stem.')}
         </div>
       </div>`; },
@@ -2756,7 +2788,7 @@ function about() {
       ${item('University of California San Diego', 'Expected June 2027', 'B.A. in Interdisciplinary Computing and the Arts (Music) · GPA 3.82 · Major GPA 4.0', ['Relevant coursework: Electronic Music Production and Composition (MUS 173A), Musical Psychoacoustics (MUS 175), Electronic Technologies for Art I (VIS 147A).', 'In progress, Fall 2026: Audio and MIDI Studio Techniques I (MUS 174A), Electronic Technologies for Art II (VIS 147B), History of Speculative Design (VIS 103D).'])}
       <h2>Selected Projects</h2>
       ${item(projLink('ss', 'Sound States'), '', 'Music on the web that rearranges itself: the listener picks a state, and their heart rate shapes the arrangement in real time. The songs began as AI generations from my keywords; I iterated on them, joined the best sections, and mixed them, pulling back sudden jumps that would jolt a listener, then split the Relax songs into stems for the system to rearrange. Two physical pieces follow: Answer (Nov 2026), a hat whose robotic hand moves with the music, and Record (Dec 2026), a machine that draws the listener’s heartbeat.')}
-      ${item(projLink('mu', PROJECTS.mu.title), '', 'Four pieces in production. Two are originals, each starting from a melody I hum or play: an electronic song in English that I write, produce and sing, and a guofeng instrumental, contemporary music in a traditional Chinese style. AI drafts arrangements under my melodies, and I take them apart and rebuild them in Ableton Live and Logic Pro. The third is a studio cover recorded with my MUS 174 group, for which I programmed the drums and percussion by ear, re-amped them in the studio, and sang the harmonies. The fourth is my score for a group animation, where each part of the music lights a different part of the scene.')}
+      ${item(projLink('mu', PROJECTS.mu.title), '', 'Four pieces in production. Two are originals, each starting from a melody I hum or play: an electronic song in English that I write, produce and sing, and a guofeng instrumental, contemporary music in a traditional Chinese style. AI drafts arrangements under my melodies, and I take them apart and rebuild them in Ableton Live and Logic Pro. The third is a studio cover recorded with my MUS 174 group, for which I programmed the drums and percussion by ear, sang, and made the rough mix. The fourth is my score for a group animation, where each part of the music lights a different part of the scene.')}
       ${item(projLink('rd', 'Creator Radar and Policy Radar'), '', 'Two personal dashboards that track updates in AI music tools and creative technology policy, with short bilingual notes on what those changes mean for creators. Crawlers run every six hours, and an LLM adds the notes. The idea came from my ByteDance internship: on my own time, I built a first version to follow public policy news.')}
       <h2>Experience</h2>
       ${item('Development and Reform Commission of Liangshan Prefecture', 'Jul – Aug 2026', 'Low-Altitude Economy Intern', ['Compiled meeting minutes, helped coordinate work meetings, and organized materials for aviation-related competitions.', 'Reviewed public-facing copy for drone and low-altitude events, and official notices for a national aircraft design competition, before release; kept non-public material out of AI tools.'])}
