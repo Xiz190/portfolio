@@ -858,23 +858,32 @@ body.w-mu .mu-fig img{border:0; border-radius:0; min-width:720px}
 .clip-bar{flex:1 1 100px; height:1px; background:var(--w-rule); position:relative}
 .clip-bar i{position:absolute; left:0; top:-1px; height:3px; width:0; background:var(--w-accent)}
 .clip-t{font:400 12px var(--mono); color:var(--w-muted); font-variant-numeric:tabular-nums}
+.mini-player{position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:60; width:min(820px, calc(100% - 32px)); display:flex; align-items:center; gap:14px; padding:7px 16px 7px 8px; background:rgba(251,250,247,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border:1px solid var(--rule); border-radius:999px; box-shadow:0 4px 18px rgba(29,28,25,.08); font-size:13px; color:var(--ink)}
+.mini-player[hidden]{display:none}
+.mini-title{font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:34%}
+.mini-where{color:var(--muted); white-space:nowrap}
+.mini-bar{flex:1 1 60px; height:1px; background:var(--rule); position:relative} .mini-bar i{position:absolute; left:0; top:-1px; height:3px; width:0; background:var(--mu-accent, var(--ink))}
+.mini-t{font:400 12px var(--mono); color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
+@media (max-width:560px){.mini-where{display:none} .mini-title{max-width:40%}}
 /* 12-21 JTTOU: A/B pair beside a stereo scope (goniometer) drawn from the audio as it plays */
 .ab-scope{display:flex; align-items:center; gap:28px; flex-wrap:wrap; margin:16px 0 4px}
 .ab-clips{flex:1 1 420px; min-width:0}
-.vscope{flex:0 0 200px; margin:0}
-.vscope canvas{display:block; width:200px; height:200px}
+.vscope{flex:0 0 250px; margin:0}
+.vscope canvas{display:block; width:250px; height:250px}
 .vscope figcaption{font-size:12px; line-height:1.45; color:var(--w-muted); margin-top:6px}
 /* 12-21 JTTOU: the ending, voice by voice, placed by pan under the song map */
 .mu-sync-box canvas.lanes{display:block; width:100%; height:auto}
 .outro-stage{display:grid; grid-template-columns:90px 1fr; gap:0 18px; margin:6px 0 4px; min-width:720px}
 .os-names{display:grid; grid-template-rows:repeat(4,34px); padding-top:22px; font-size:12.5px; color:var(--w-muted); align-items:center}
-.os-names span:first-child{color:var(--w-accent)}
-.os-field{position:relative; height:158px; margin:0 12px; border-top:1px solid var(--w-rule); border-bottom:1px solid var(--w-rule)}
-.os-field::before{content:""; position:absolute; left:50%; top:0; bottom:0; border-left:1px dashed var(--w-rule)}
+.os-names span{transition:color .2s, font-weight .2s} .os-names span.on{color:var(--w-ink); font-weight:600} .os-names span:first-child.on{color:var(--w-accent)}
+.os-field{position:relative; height:158px; margin:0 12px; border:1px solid var(--w-rule)}
+.os-field::before{content:""; position:absolute; left:50%; top:0; bottom:0; border-left:1px dashed #cfc9bc}
 .os-tick{position:absolute; top:3px; transform:translateX(-50%); font:400 11px var(--mono); color:var(--w-muted)}
 .os-hint{position:absolute; inset:46px 12% auto; margin:0!important; text-align:center; font-size:13px; color:var(--w-muted); transition:opacity .3s}
-.outro-stage.live .os-hint{opacity:0}
-.os-ev{position:absolute; white-space:nowrap; font-size:15px; line-height:1; color:var(--w-ink); opacity:0; transform:translate(var(--tx),7px) scale(.96); transition:opacity .1s, transform .1s; pointer-events:none}   /* leave fast, so the next line never sits on top of it */
+.outro-stage.live .os-hint, .outro-stage.started .os-hint{display:none}
+.map-hint{font-size:13.5px; color:var(--w-muted); margin:18px 0 -6px!important}
+.os-title{font-size:13px; font-weight:500; color:var(--w-ink); margin:20px 0 2px!important}
+.os-ev{position:absolute; white-space:nowrap; font-size:17px; line-height:1; color:var(--w-ink); opacity:0; transform:translate(var(--tx),7px) scale(.96); transition:opacity .1s, transform .1s; pointer-events:none}   /* leave fast, so the next line never sits on top of it */
 .os-ev.on{opacity:1; transform:translate(var(--tx),0) scale(1); transition:opacity .22s, transform .22s}
 .os-ev.mine{color:var(--w-accent); font-weight:500}
 .os-ev.spoken{font-style:italic} .os-ev.sound{font-style:italic; color:var(--w-muted)}
@@ -2231,6 +2240,7 @@ function stemGainFor(curve, a) {
          12-10: rewritten from the final Recording Day Log (music-lab/Just the Two of Us - Recording Day Log.docx) and Final-recording.als.
          Re-amp was tried and dropped; the user sang verse 3 and the final and made the rough mix. Steel pan is muted in the final, so it is not on this page.
          Piano map: 作品集证据/make_piano_map.py reads nothing live; its clip list was read from the .als on 12-10.
+         12-21 review pass: hint line over the map, stage title + lit names + 17px lines, hint gone once started, bigger scope (A's width explained), bridge bars explained, levels folded, documentation trimmed, mini player, clips turn the site sound on.
          12-21: the drum screenshot is replaced by live MIDI lanes for the drums-alone clip (make_drum_lanes.py → figs/mu-cover-drums-61-68.json; the left copy of the bar-61 groove is left out: not in the print).
          12-21: top figure = whole-song map + the ending's voices by pan (make_song_map.py → figs/mu-cover-song-map.svg + mu-cover-outro.json; words from the user); stereo plot moved to the drums section; maps scrub by drag.
          12-21: piano map follows the rough mix (data-sync); bridge + hook clips switch in place (data-ab); hook pair has a stereo scope (scopeFor).
@@ -2246,9 +2256,11 @@ function stemGainFor(curve, a) {
         <p class="mu-meta">Grover Washington Jr. featuring Bill Withers (1980), single edit · group project, MUS 174 · recorded Dec 7, rough mix Dec 9, 2026 · Ableton Live</p>
         <p class="take">Drums I programmed by ear, a band recorded in one night, and a rough mix made with no plugins: only cuts, clip gain, faders and pan.</p>
         <p class="lead">A cover recorded with my MUS 174 group: Anthony Jin (bass, piano), Jacob Butler (the sax part, on oboe), London Stech and me, all four of us singing. My part: the drums and percussion, programmed by ear; vocals in verse 3 and the final; and after the session, the editing and the rough mix.</p>
-        <div class="clip" data-clip="audio/mu-cover-roughmix-2026-12-09.mp3" data-sync="songSync pianoSync"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Rough mix, Dec 9, 2026</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">4:00</span></div>
+        <div class="clip" data-clip="audio/mu-cover-roughmix-2026-12-09.mp3" data-sync="songSync pianoSync" data-title="Just the Two of Us" data-barsec="2.5" data-sections="1:Intro,8.75:Verse 1,16.48:Chorus,24.75:Verse 2,32.5:Chorus,41:Instrumental,52.78:Verse 3,64:Final,85:Fade"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Rough mix, Dec 9, 2026</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">4:00</span></div>
         <p class="draft-note">12-11: group agreed to put the recording online.</p>
+        <p class="map-hint">Play or drag along the timeline to explore the arrangement and see where each voice sits in the stereo field.</p>
         <figure class="mu-fig mu-sync" id="songSync" data-x0="27.5" data-x1="97.5" data-dur="240"><div class="nfig-scroll"><div class="mu-sync-box"><img width="1200" height="408" src="figs/mu-cover-song-map.svg" alt="Map of the song, bars 1 to 97, one row per part: drums and percussion (mine) all the way through with the cowbell, tambourine and new conga from bar 61; bass and piano by Anthony, with his re-recorded bridge at bars 39 to 49; Jacob's oboe in the instrumental and the final; Jacob and London singing verses 1 and 2; Anthony and me singing verse 3 and the final; my backing hook from bar 69; and the voices of everyone in the ending" loading="lazy"><i class="mu-head" aria-hidden="true"></i></div></div>
+          <p class="os-title">Voices in the stereo field</p>
           <div class="nfig-scroll"><div class="outro-stage" data-src="figs/mu-cover-outro.json" aria-label="Each sung line appears where that voice sits between left and right"><div class="os-names"><span>Me</span><span>Anthony</span><span>Jacob</span><span>London</span></div><div class="os-field"><span class="os-tick" style="left:0">L</span><span class="os-tick" style="left:50%">C</span><span class="os-tick" style="left:100%">R</span><p class="os-hint">Press Play, or drag along the map: each sung line appears here, where that voice sits between left and right.</p></div></div></div>
           <figcaption><b>Who plays and sings where, bar by bar.</b> Read from the session. Red: my parts. Press Play, or drag along the map, and the line follows the song. Below, each sung line appears where you hear it between left and right: Jacob and London in verses 1–2, Anthony and me in verse 3 and the final, my harmony hard left and hard right, and in the ending the moments from the night that I placed between them. Line timing is read from our vocal track and may be off by about half a beat; words nobody could make out are shown as (chatting).</figcaption></figure>
         <h3 class="mu-h3">Pre-production: the drums and percussion</h3>
@@ -2316,25 +2328,26 @@ function stemGainFor(curve, a) {
         <p><b>The bridge, four ways.</b> London had transcribed the song into MIDI. That bridge didn't sound right to me, so I rewrote it with AI against sheet music Jacob had found, keeping London's version as the base; about 60% of the notes ended up new. The sheet music covers only the first two minutes of our four-minute song, so I worked out the rest of the piano part myself, partly by ear and partly by repeating figures from the score. I also tried cutting two chords from Anthony's own take and re-pitching them in Simpler. On a software electric piano the notes were right, but next to the Nord it still sounded programmed. Anthony and I listened back together and agreed the real instrument was better, so he re-recorded the bridge on his own after the vocal session.</p>
         <div class="clip" data-clip="audio/mu-cover-bridge-a-rebuilt.mp3" data-ab="bridge"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">A · Rebuilt: right hand in MIDI on a software electric piano, chords cut from Anthony's take in Simpler</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:30</span></div>
         <div class="clip" data-clip="audio/mu-cover-bridge-b-retake.mp3" data-ab="bridge"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">B · Anthony's re-take on the Nord, in the final</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:30</span></div>
-        <p class="vz-cap"><b>The bridge, bars 41–52, full band.</b> Only the piano changes. Both clips are matched in loudness; switch while one plays and the other picks up at the same point.</p>
+        <p class="vz-cap"><b>The bridge, full band.</b> The clips run from bar 41 to 52: most of the re-recorded bridge (bars 39–49 on the map above) and the bars after it. Only the piano changes. Both clips are matched in loudness; switch while one plays and the other picks up at the same point.</p>
         <p><b>Backing vocals that stay wide.</b> From bar 69, a hook I sang repeats every four bars, hard left and hard right. The same clip copied to both sides folds into one voice in the centre, so the right side uses my other renditions of the phrase, sung at other bars of the same take and matched within ±1.5 dB. Anthony's handheld microphone also caught my voice from across the room, so stacking his track with mine gives an echo-like double with no processing at all.</p>
         <div class="ab-scope">
           <div class="ab-clips"><div class="clip" data-clip="audio/mu-cover-hook-a-same.mp3" data-ab="hook"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">A · One rendition, the same on both sides</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:20</span></div>
         <div class="clip" data-clip="audio/mu-cover-hook-b-different.mp3" data-ab="hook"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">B · Different renditions left and right, in the final</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:20</span></div></div>
-          <figure class="vscope"><canvas width="440" height="440" role="img" aria-label="Stereo scope: a tall, narrow shape means much the same sound in both ears; a round, wide shape means the two sides differ"></canvas><figcaption>Left against right, live. Tall and narrow: much the same in both ears. Round and wide: the two sides differ.</figcaption></figure>
+          <figure class="vscope"><canvas width="440" height="440" role="img" aria-label="Stereo scope: a tall, narrow shape means much the same sound in both ears; a round, wide shape means the two sides differ"></canvas><figcaption>Left against right, live. Tall and narrow: much the same in both ears. Round and wide: the two sides differ. A is not a thin line because both clips also carry Anthony’s microphone, which caught my voice from across the room.</figcaption></figure>
         </div>
         <p class="vz-cap"><b>The backing hook, bars 69–76, backing vocals only.</b> Best on headphones: A sits in the middle, B opens out to both sides; the scope shows the same thing. Both clips are matched in loudness; switch while one plays and the other picks up at the same point.</p>
         <p><b>The session, in the ending.</b> From bar 69 to the fade I placed short moments from the night: talk, humming, lines sung between takes, so the ending carries everyone's voices.</p>
         <p><b>Levels.</b> A first loudness check had the vocals about 11 dB under the band and the bass 12 dB over the drums.</p>
+        <details class="more"><summary>Levels, part by part</summary>
         <ul class="lim">
           <li><b>Vocals</b> raised with clip gain, phrase by phrase; verse 1 and verse 3 matched by measurement, then balanced by ear on headphones and laptop speakers.</li>
           <li><b>Bass</b> lowered; both takes kept, doubling the line.</li>
           <li><b>Pan by pairs.</b> In each pair of singers one voice is centred and the other sits slightly right, so they read as two people without splitting a pair that shared a room.</li>
           <li><b>Oboe solo</b> lowered about 9 dB and panned right: distant without reverb, and away from the cowbell on the left.</li>
           <li><b>Headroom.</b> The instrumental first peaked at −0.34 dBFS, so the oboe there came down; every section now peaks at −1.5 dBFS or lower. The main output fades from bar 77 to silence at bar 97, as the record does.</li>
-        </ul>
+        </ul></details>
         <h3 class="mu-h3">Documentation</h3>
-        <p>Two documents go with the session. <a href="docs/jttou-drum-percussion-notes.pdf" target="_blank" rel="noopener">Drum &amp; percussion notes</a> (PDF, 7 pages) hold the stereo plot, the track sheet, how each part is built, the version log and each correction by ear. The <a href="docs/jttou-recording-day-log.pdf" target="_blank" rel="noopener">Recording Day Log</a> (PDF, 11 pages) holds the re-amp attempts, every microphone placement, the take sheet, the key to the comp clip names, each timing fix, the levels and peaks, and the decisions made on the day. One mistake it records: late at night the tracks for inputs 15 and 16 were named the wrong way round, so every vocal file carried the wrong microphone's name. We caught it by checking the session against our setup photos and renamed the clips after the real microphone.</p>
+        <p>Two documents go with the session. <a href="docs/jttou-drum-percussion-notes.pdf" target="_blank" rel="noopener">Drum &amp; percussion notes</a> (PDF, 7 pages) hold the stereo plot, the track sheet, how each part is built, the version log and each correction by ear. The <a href="docs/jttou-recording-day-log.pdf" target="_blank" rel="noopener">Recording Day Log</a> (PDF, 11 pages) holds the re-amp attempts, every microphone placement, the take sheet, the key to the comp clip names, each timing fix, the levels and peaks, and the decisions made on the day.</p>
         <figure class="mu-fig"><div class="nfig-scroll"><img width="2000" height="1567" src="media/mu-cover-session-overview.jpg" alt="The whole Ableton session, bars 1 to 97: the printed drum track at the top, then two bass takes, oboe, the piano tracks with their four-bar splices and the muted bridge tries, the comped vocal tracks, the backing hook repeating from bar 69, and the oboe solo at the end" loading="lazy"></div>
           <figcaption><b>The final session, bars 1–97.</b> From the top: the printed drums, bass, oboe, the spliced piano and the muted bridge tries, the comped vocals, the backing hook from bar 69, and the oboe solo.</figcaption></figure>`,
       /* 12-05 facts: 文书/我的决定-总记录.md §八, ~/Downloads/VIS103D-final/README.md (storyboard, 108 BPM, stems → lights).
@@ -2431,7 +2444,7 @@ function setSound(on) {
 sndBtn.addEventListener('click', () => {
   if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
   if (ac.state === 'suspended') ac.resume();
-  setSound(!soundOn); if (soundOn) cue('on'); else playing?.stop();   // off means off, music included
+  setSound(!soundOn); if (soundOn) cue('on'); else { playing?.stop(); clipNow?.pause(); }   // off means off, music included (12-21: the music clips too)
 });
 function tone(freq, t0, dur, type = 'sine', peak = .06, attack = .01) {
   const o = ac.createOscillator(), g = ac.createGain();
@@ -2721,6 +2734,41 @@ function wireAllDetails(root) {
 }
 /* 12-01 music clips: one plays at a time, and leaving the music page stops it */
 let clipNow = null;
+/* 12-21: a thin player at the foot of the screen while a clip plays and its own row is out of view (the music page is long) */
+let mini = null;
+function miniFor(c, a) {
+  if (!mini) {
+    const el = document.createElement('div'); el.className = 'mini-player'; el.hidden = true;
+    el.innerHTML = '<button type="button" class="mx-play mini-btn">Pause</button><span class="mini-title"></span><span class="mini-where"></span><span class="mini-bar" aria-hidden="true"><i></i></span><span class="mini-t"></span>';
+    document.body.appendChild(el);
+    mini = { el, a: null, c: null, vis: true,
+      io: new IntersectionObserver(es => es.forEach(e => { if (e.target === mini.c) { mini.vis = e.isIntersecting; mini.show(); } })) };
+    mini.show = () => { el.hidden = !(mini.a && !mini.vis && !mini.a.ended && (!mini.a.paused || mini.a.currentTime > 0) && location.hash.startsWith('#mu')); };
+    mini.draw = () => {
+      const m = mini, t = m.a.currentTime, d = m.a.duration || 0, fmt = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+      el.querySelector('.mini-btn').textContent = m.a.paused ? 'Play' : 'Pause';
+      el.querySelector('.mini-t').textContent = `${fmt(t)} / ${fmt(d)}`;
+      el.querySelector('.mini-bar i').style.width = `${d ? t / d * 100 : 0}%`;
+      let where = '';
+      if (m.c.dataset.sections) {
+        const bar = 1 + t / +m.c.dataset.barsec, secs = m.c.dataset.sections.split(',').map(x => x.split(':'));
+        const sec = secs.filter(([b]) => +b <= bar + .01).pop();
+        where = `${sec ? sec[1] + ' · ' : ''}Bar ${Math.floor(bar)}`;
+      }
+      el.querySelector('.mini-where').textContent = where;
+    };
+    el.querySelector('.mini-btn').addEventListener('click', () => { const x = mini.a; if (!x) return;
+      if (x.paused) { if (clipNow && clipNow !== x) clipNow.pause(); clipNow = x; x.play().catch(() => {}); } else x.pause(); });
+  }
+  if (mini.c !== c) {
+    if (mini.c) mini.io.unobserve(mini.c);
+    mini.c = c; mini.a = a; mini.vis = true; mini.io.observe(c);
+    mini.el.querySelector('.mini-title').textContent = c.dataset.title || c.querySelector('.clip-l').textContent;
+    if (!a._mini) { a._mini = true; ['timeupdate', 'pause', 'play', 'seeked'].forEach(k => a.addEventListener(k, () => { if (mini.a === a) { mini.draw(); mini.show(); } }));
+      a.addEventListener('ended', () => { if (mini.a === a) mini.show(); }); }
+  }
+  mini.draw(); mini.show();
+}
 const abPos = {};   // 12-21: A/B pairs (data-ab): the clip you switch to picks up where the other one was
 /* 12-21: stereo scope. x = right minus left, y = left plus right: one sound in both ears draws an upright line,
    two different sides spread into a cloud. Drawn only from the clip that is playing; it stops with the music. */
@@ -2740,7 +2788,7 @@ function scopeFor(cv) {
     const d = r * Math.SQRT1_2; g.moveTo(c - d, c - d); g.lineTo(c + d, c + d); g.moveTo(c + d, c - d); g.lineTo(c - d, c + d); g.stroke();
     g.fillStyle = muted; g.font = '22px Helvetica Neue, Helvetica, Arial, sans-serif'; g.textAlign = 'center';
     g.fillText('L', c - d - 16, c - d - 6); g.fillText('R', c + d + 16, c - d - 6);
-    if (label) { g.fillStyle = acc; g.font = '500 26px Helvetica Neue, Helvetica, Arial, sans-serif'; g.fillText(label, c, 30); }
+    if (label) { g.fillStyle = acc; g.font = '600 34px Helvetica Neue, Helvetica, Arial, sans-serif'; g.fillText(label, c, 34); }
   };
   axes('');
   const sc = cv._scope = { cur: null, label: '', nodes: new Map(), axes };
@@ -2759,7 +2807,7 @@ function scopeFor(cv) {
       if (sc.cur !== a || a.paused) return;
       axes(label, true);
       n.L.getFloatTimeDomainData(n.l); n.R.getFloatTimeDomainData(n.r);
-      g.fillStyle = ink; g.globalAlpha = .3; const k = r * 2;   // one fixed gain for both clips (loudness-matched): 95% of points land inside the ring (measured 12-21)
+      g.fillStyle = ink; g.globalAlpha = .5; const k = r * 2;   // one fixed gain for both clips (loudness-matched): 95% of points land inside the ring (measured 12-21)
       for (let i = 0; i < 2048; i += 2) g.fillRect(c + (n.r[i] - n.l[i]) * k - 1, c - (n.l[i] + n.r[i]) * k - 1, 2.2, 2.2);
       g.globalAlpha = 1; requestAnimationFrame(draw);
     };
@@ -2769,6 +2817,7 @@ function scopeFor(cv) {
 }
 function wireClips(root) {
   clipNow?.pause();
+  if (mini) { if (mini.c) mini.io.unobserve(mini.c); mini.a = mini.c = null; mini.show(); }
   const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
   root.querySelectorAll('.clip[data-clip]').forEach(c => {
     const btn = c.querySelector('button'), bar = c.querySelector('.clip-bar i'), out = c.querySelector('.clip-t'), total = out.textContent;
@@ -2778,7 +2827,7 @@ function wireClips(root) {
       if (!a) {
         a = new Audio(c.dataset.clip);
         a.addEventListener('timeupdate', () => { bar.style.width = `${a.currentTime / (a.duration || 1) * 100}%`; out.textContent = `${fmt(a.currentTime)} / ${total}`; });
-        a.addEventListener('play', () => { btn.textContent = 'Pause'; btn.setAttribute('aria-pressed', 'true'); });
+        a.addEventListener('play', () => { btn.textContent = 'Pause'; btn.setAttribute('aria-pressed', 'true'); if (!soundOn) setSound(true); miniFor(c, a); });
         a.addEventListener('pause', () => { btn.textContent = 'Play'; btn.setAttribute('aria-pressed', 'false'); });
         a.addEventListener('ended', () => { a.currentTime = 0; bar.style.width = '0'; out.textContent = total; if (c.dataset.ab) delete abPos[c.dataset.ab]; });
         if (c.dataset.ab) a.addEventListener('timeupdate', () => { if (!a.paused) abPos[c.dataset.ab] = { t: a.currentTime, a }; });
@@ -2896,9 +2945,13 @@ function wireClips(root) {
         el.style.setProperty('--tx', e.pan <= -0.9 ? '0' : e.pan >= 0.9 ? '-100%' : '-50%');
         field.appendChild(el); return [e, el];
       });
+      const names = [...st.querySelectorAll('.os-names span')];
       fig._onTime = t => {
+        if (t >= 0) st.classList.add('started');   // once you play or drag, the hint is gone for good
         st.classList.toggle('live', t >= d.start);
-        evs.forEach(([e, el]) => el.classList.toggle('on', t >= e.t0 && t < e.t1));
+        const on = new Set();
+        evs.forEach(([e, el]) => { const hit = t >= e.t0 && t < e.t1; el.classList.toggle('on', hit); if (hit) on.add(e.who); });
+        names.forEach((n, i) => n.classList.toggle('on', on.has(rows[i])));
       };
     });
   });
