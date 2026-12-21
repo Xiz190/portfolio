@@ -263,6 +263,7 @@ table.cmp thead th{border-top:0; font-weight:500; color:var(--w-ink); font-size:
 table.cmp tbody th{font-weight:400; color:var(--w-accent); width:90px; white-space:nowrap}
 table.cmp td{color:var(--w-muted); width:45%}
 table.cmp:not(.eng){max-width:980px}   /* two text columns: keep each line readable */
+table.cmp.jt-parts tbody th{white-space:normal; width:170px} table.cmp.jt-parts td{width:auto}
 /* Creator Radar page, Nov 14 restructure */
 @media (min-width:901px){
   .pair{grid-template-rows:auto auto auto}
@@ -2063,7 +2064,7 @@ function stemGainFor(curve, a) {
   },
   mu: {
     paged: true,   // 12-05 (user): four separate works, so a tab shows one piece at a time instead of one long page
-    sections: [['listen', 'Listen'], ['ly', 'Losing You'], ['gf', 'Chinese-style'], ['cover', 'Studio cover'], ['visor', 'MP3 Visor'], ['mix', 'Mixing'], ['reflection', 'Reflection']],   // 12-05: one section per song (the other two projects keep SECTIONS)
+    sections: [['listen', 'Listen'], ['ly', 'Losing You'], ['gf', 'Where the Night Lingers'], ['cover', 'Studio cover'], ['visor', 'MP3 Visor'], ['mix', 'Mixing'], ['reflection', 'Reflection']],   // 12-05: one section per song (the other two projects keep SECTIONS)
     ready: ['listen', 'ly', 'gf', 'cover', 'visor'],   // 12-11: cover public (group agreed); mix joins once mixed; reflection once written
     world: 'w-mu', title: 'Music Production', kind: 'Songwriting · studio recording · mixing · AI in the workflow',
     tools: ['Ableton Live', 'Logic Pro', 'Suno (arrangement drafts)', 'e945 · 4i4'],
@@ -2085,7 +2086,7 @@ function stemGainFor(curve, a) {
             <a class="mu-open" href="#mu-ly">Open →</a></li>
           <li><a class="mu-media" href="#mu-gf"><img src="figs/mu-wall-gf.svg" width="1600" height="900" alt="Melody lines of my humming and of two flute sections in the AI draft, on the same scale" loading="lazy"></a>
             <div class="clip" data-clip="audio/mu-gf-2025-hum.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Where it began: my humming, 2025</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:19</span></div>
-            <h3><a href="#mu-gf">Chinese-style instrumental <em class="draft">[title to come]</em></a></h3><p class="mu-meta">Original instrumental, guofeng (国风) · Logic Pro</p>
+            <h3><a href="#mu-gf">Where the Night Lingers <span lang="zh">长街未央</span></a></h3><p class="mu-meta">Original instrumental, guofeng (国风) · Logic Pro</p>
             <p>Production: AI-drafted parts rebuilt as my own in Logic Pro, around a melody that began as my humming.</p>
             <p class="coming"><b>Coming</b>Rough mix, December 2026.</p>
             <a class="mu-open" href="#mu-gf">Open →</a></li>
@@ -2182,10 +2183,10 @@ function stemGainFor(curve, a) {
         </details>
         <p class="coming"><b>Coming</b>Arrangement maps of both originals, drawn from the exported stems · the Ableton and Logic sessions · this chart for the Chinese-style piece</p>`,
       gf: () => `
-        <h2>Chinese-style instrumental <em class="draft">[title to come]</em></h2>
+        <h2>Where the Night Lingers <span lang="zh">长街未央</span></h2>
         <p class="mu-meta">Original instrumental · in progress, in Logic Pro</p>
         <p class="lead">A guofeng (国风) piece: contemporary music in a traditional Chinese style, with the bamboo flute in the lead. The melody started as my own humming. I'm aiming for the sound of wuxia game and film scores like <i>Chinese Paladin</i> and <i>JX3</i>.</p>
-        <p><em class="draft">[What the moon in the title means to you, and the picture you want people to see. Title to come: 风月 / 月夜 …]</em></p>
+        <p><span lang="zh">长街向晚，繁华未央。</span><br><i>Dusk settles over the long street, and still the city glows.</i></p>
         <p>The clips below are my own recordings and Suno's drafts from along the way, not the finished piece. My version is being built in Logic; a rough mix goes up at the top of this page in December.</p>
         <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="360" src="figs/mu-gf-source-chain.svg" alt="Where the Chinese-style piece came from: my humming, my voice and my piano, the Suno drafts made from them, and the Logic project that joins them" loading="lazy"></div>
           <figcaption><b>Where the Chinese-style piece came from.</b> Red: my material. Open circles: Suno drafts made from my uploads; dates come from the files. Solid lines can be seen in the files or on Suno's pages; the dashed one is my account, still to be checked against the final mix.</figcaption></figure>
@@ -2208,6 +2209,9 @@ function stemGainFor(curve, a) {
          12-10: rewritten from the final Recording Day Log (music-lab/Just the Two of Us - Recording Day Log.docx) and Final-recording.als.
          Re-amp was tried and dropped; the user sang verse 3 and the final and made the rough mix. Steel pan is muted in the final, so it is not on this page.
          Piano map: 作品集证据/make_piano_map.py reads nothing live; its clip list was read from the .als on 12-10.
+         12-21: docs/ PDFs built by 作品集证据/make_docs_pdf.py (Day Log = 12-10 docx as is; drum notes = excerpt of the arrangement doc with fixes listed in the script).
+         12-20: session photos from the Recording Day Log docx (image6/10/14/16, cropped 16:9); classmates' faces in oboe + first vocal pair: group agreed 12-21.
+         12-20: parts table from 改动记录 (counts = notes in our session, not onsets detected in the record; the PDF's 37/165/399 are detections); stereo plot splits the kit per the user's listening note.
          Not "I transcribed Steve Gadd's part": I listen, decide and describe; AI writes the MIDI; I check by ear and correct it. Original stems never go on the page. */
       cover: () => `
         <h2>Just the Two of Us, in the studio</h2>
@@ -2216,10 +2220,26 @@ function stemGainFor(curve, a) {
         <p class="lead">A cover recorded with my MUS 174 group: Anthony Jin (bass, piano), Jacob Butler (the sax part, on oboe), London Stech and me, all four of us singing. My part: the drums and percussion, programmed by ear; vocals in verse 3 and the final; and after the session, the editing and the rough mix.</p>
         <div class="clip" data-clip="audio/mu-cover-roughmix-2026-12-09.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Rough mix, Dec 9, 2026</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">4:00</span></div>
         <p class="draft-note">12-11: group agreed to put the recording online.</p>
-        <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="624" src="figs/mu-cover-stereo-plot.svg" alt="Stereo plot of Just the Two of Us, left to right: the original's position for each part as a dot, and where our session places the percussion as a red ring. Both congas and the bar-61 conga groove move further out; the cowbell stays at about 28 left" loading="lazy"></div>
-          <figcaption><b>Where each part sits, left to right.</b> Dots: the original, by ear on headphones or by left/right level on the separated drum stem. Red rings: our session, set by ear. Grey bars: a zone I hear without an exact position. Both congas sit wider than on the record, and the bar-61 groove moves from slightly left to the right, where I hear it.</figcaption></figure>
+        <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="712" src="figs/mu-cover-stereo-plot.svg" alt="Stereo plot of Just the Two of Us, left to right: the original's position for each part as a dot, and where our session places the percussion as a red ring. Both congas and the bar-61 conga groove move further out; the cowbell stays at about 28 left" loading="lazy"></div>
+          <figcaption><b>Where each part sits, left to right.</b> Dots: the original, by ear on headphones or by left/right level on the separated drum stem. Red rings: our session, set by ear. Grey bars: a zone I hear without an exact position. The kit spreads piece by piece, the way a drummer sets it up; the hand percussion stays on one side. Both congas sit wider than on the record, and the bar-61 groove moves from slightly left to the right, where I hear it.</figcaption></figure>
         <h3 class="mu-h3">Pre-production: the drums and percussion</h3>
-        <p><b>Programmed by ear.</b> The record layers Steve Gadd's kit with Ralph MacDonald's congas and hand percussion, and much of it sits low in the mix. I'm not a drummer, so every part is programmed in MIDI. I mapped the parts from the full mix (which instrument, which pattern, where it sits in the stereo field), then checked separated stems for anything I had missed. For each part I specified the pattern, its pitch contour and panning, and chose and tuned the samples in Ableton. I handed note entry to AI so my time went into listening: after each pass I compared it with the record and sent back corrections.</p>
+        <p><b>Programmed by ear.</b> The record layers Steve Gadd's kit with Ralph MacDonald's congas and hand percussion, and much of it sits low in the mix. I'm not a drummer, so every part is programmed in MIDI. Stem separation and onset detection give rough timing, but they often name the wrong drum or miss a quiet one. So I mapped the parts from the full mix first (which instrument, which pattern, which side), then checked the separated stems for anything I had missed. I split the song into sections (bars 1–16, 17–24, 25–32, 33–40, 41–48, 49–60, 61 to the end), and those became the markers every part was built against. For each part I specified the pattern, its pitch contour and panning, and chose and tuned the samples in Ableton. AI did the note entry; after each pass I compared it with the record, sent back corrections and decided which version stayed.</p>
+        <div class="cmp-wrap"><table class="cmp jt-parts">
+          <thead><tr><th>In the record</th><th>What the tools first gave</th><th>What I heard</th></tr></thead>
+          <tbody>
+            <tr><th>Kick, snare, closed hi-hat</th><td>Found, mostly right</td><td>Kick slightly left; the other pieces spread the way a drummer's kit is set up</td></tr>
+            <tr><th>Ghost notes, foot hi-hat</th><td>Left out of the cautious transcription</td><td>The kit still sounded thin. We went back instrument by instrument and restored 41 ghost notes and 128 foot hi-hats</td></tr>
+            <tr><th>Toms</th><td>Mixed into the conga stem as conga strokes</td><td>A low tom sound the record has and ours lacked: 32 low, pitched hits moved to the toms</td></tr>
+            <tr><th>Low conga, left</th><td>Labelled “toms”</td><td>A conga, played with five strokes: open, mute, slap, heel and tip</td></tr>
+            <tr><th>High conga, right</th><td>Detected only in fragments</td><td>A small syncopated figure from almost the first bar to the end; rebuilt as 368 notes</td></tr>
+            <tr><th>Conga under the cowbell, from bar 61</th><td>Half of it detected</td><td>Two sixteenths, then a pair of eighths a fourth to a fifth lower. I drew the pattern myself at bar 61</td></tr>
+            <tr><th>Cowbell, from bar 61, left</th><td>Guessed as tambourine jingles</td><td>Four strokes a beat, pitched low, low, high, high; quieter once the saxophone comes in</td></tr>
+            <tr><th>“Ride cymbal”</th><td>140 hits filed as ride</td><td>Hand percussion, not a cymbal; moved out of the kit</td></tr>
+            <tr><th>Shaker</th><td>Not transcribed</td><td>The Latin feel was missing; once I pointed it out, AI found the shaker layer</td></tr>
+          </tbody>
+        </table></div>
+        <p class="vz-cap"><b>What's in the record, part by part.</b> Only the basic kit came through cleanly; I found, placed or corrected every other part by ear. Numbers are notes in our session.</p>
+        <p>In our session, each part became its own track:</p>
         <ul class="lim">
           <li><b>Kit.</b> Kick and closed hi-hat on a 505; snare, toms, ghost notes and foot hi-hat on a muffled 1970s acoustic kit, closer to Gadd's 1980 sound.</li>
           <li><b>Two congas.</b> A low drum on the left playing open, mute, slap, heel and tip strokes, and a high drum on the right with a small syncopated figure through the whole song.</li>
@@ -2232,15 +2252,19 @@ function stemGainFor(curve, a) {
           <ul class="lim">
             <li><b>The low conga's groove.</b> Several written versions of the tip, heel and slap strokes sounded worse than the first transcription. I drew one bar myself in the session: a tip on the "and", a heel on the last sixteenth, a slap on the beat, then two open tones. It was copied up to bar 61, with the velocities varied per stroke.</li>
             <li><b>Cowbell.</b> From bar 61, four strokes per beat, not the stock Mozambique pattern. Over a dozen passes I set the pitch order (low, low, high, high), straightened the timing, added a brighter top layer, panned it left, brought it down when the saxophone enters, and added a short reverb so the strokes connect as they do on the record.</li>
-            <li><b>Not a ride cymbal.</b> The stem separator filed 140 hits under ride. I identified them as hand percussion and moved them out of the kit.</li>
-            <li><b>A second conga.</b> A higher conga plays a syncopated figure on the right, almost from the first bar to the end. Onset detection found only fragments because separation had turned it down; the final part runs the whole song.</li>
             <li><b>A misidentified part.</b> AI took a pitched, bell-like sound for steel pan and transcribed it. I rejected that version on first listen.</li>
           </ul>
         </details>
         <h3 class="mu-h3">Recording: one night, Dec 7 into Dec 8</h3>
         <p><b>A re-amp that didn't work.</b> I had planned to re-amp the programmed drums: play them through a speaker and record them with a microphone, in four passes grouped by where each part sits in the stereo image, so they would share a room with the instruments we recorded live. We spent about two hours on it. The speaker in the recording room was broken, with no talkback, and in the control room three microphones in front of the monitors picked up signal only when tapped or held right against the speaker. We couldn't find the cause, so to keep the night moving I printed the drum group to one stereo track inside Ableton, each part keeping its pan. The MIDI tracks stay in the session beside the print.</p>
         <p><b>Everyone engineered for everyone else.</b> While one person played or sang, another placed the microphones and ran the session; I did the placing when the others recorded. Bass: one microphone on each of the amp's two speakers. Oboe: a stereo pair, moved closer after the first listen because it sounded too far away. Vocals: two singers at a time, each on their own microphone in the same room, so each microphone also holds the other voice.</p>
-        <p><em class="draft">[Photos: the bass microphones, the oboe pair, the two vocal pairs.]</em></p>
+        <div class="vz-grid">
+          <figure><img width="1280" height="720" src="media/mu-cover-bass-mics.jpg" alt="Two microphones on short stands close to the bass amp's cabinet, the bassist's foot behind them" loading="lazy"></figure>
+          <figure><img width="1280" height="720" src="media/mu-cover-oboe-pair.jpg" alt="Jacob Butler seated, playing oboe toward a pair of microphones on stands in the recording room" loading="lazy"></figure>
+          <figure><img width="1280" height="720" src="media/mu-cover-vocals-jl.jpg" alt="Jacob Butler singing into a handheld microphone, London Stech beside him at a stand microphone" loading="lazy"></figure>
+          <figure><img width="1280" height="720" src="media/mu-cover-vocals-ax.jpg" alt="The empty setup for the second vocal pair: a music stand labelled Anthony and, facing it, a chair labelled Xingchen beside a stand microphone" loading="lazy"></figure>
+        </div>
+        <p class="vz-cap"><b>Setups from the session, Dec 7.</b> Bass: a Josephson and an SM57, one on each of the amp's two speakers. Oboe: an SM27 and a Josephson C42 as a stereo pair. Vocals, first pair: Jacob on a handheld e945, London on an SM27 on a stand. Second pair: Anthony stood at the music stand with the handheld; I sat facing him at the stand microphone.</p>
         <h3 class="mu-h3">Editing and the rough mix: Dec 9</h3>
         <p>The assignment allowed no plugins, so the rough mix is made only of edits: cuts, clip moves, clip gain, faders, pan and one volume fade on the main output. No EQ, no compression, no added reverb. (The cowbell's EQ and short reverb belong to the drum sound and were printed with the drums before the mix.) That made every problem an editing problem.</p>
         <p><b>Vocal comping.</b> Every line was sung several times. I compared the passes line by line for rhythm, tempo and pitch and kept each singer's best moment; sometimes only one note on the third pass was in tune, so I cut that note out and joined it in. The vocal tracks are now strings of short clips, each named after the pass it came from.</p>
@@ -2273,8 +2297,8 @@ function stemGainFor(curve, a) {
           <li><b>Headroom.</b> The instrumental first peaked at −0.34 dBFS, so the oboe there came down; every section now peaks at −1.5 dBFS or lower. The main output fades from bar 77 to silence at bar 97, as the record does.</li>
         </ul>
         <h3 class="mu-h3">Documentation</h3>
-        <p>Two documents go with the session. An arrangement document holds the stereo plot, the track sheet, the version log and each correction by ear. A recording-day log holds the re-amp attempts, every microphone placement, the take sheet, the key to the comp clip names, each timing fix, the levels and peaks, and the decisions made on the day. One mistake it records: late at night the tracks for inputs 15 and 16 were named the wrong way round, so every vocal file carried the wrong microphone's name. We caught it by checking the session against our setup photos and renamed the clips after the real microphone.</p>
-        <p><em class="draft">[Screenshot of the session + links to the two documents.]</em></p>`,
+        <p>Two documents go with the session. <a href="docs/jttou-drum-percussion-notes.pdf" target="_blank" rel="noopener">Drum &amp; percussion notes</a> (PDF, 7 pages) hold the stereo plot, the track sheet, how each part is built, the version log and each correction by ear. The <a href="docs/jttou-recording-day-log.pdf" target="_blank" rel="noopener">Recording Day Log</a> (PDF, 11 pages) holds the re-amp attempts, every microphone placement, the take sheet, the key to the comp clip names, each timing fix, the levels and peaks, and the decisions made on the day. One mistake it records: late at night the tracks for inputs 15 and 16 were named the wrong way round, so every vocal file carried the wrong microphone's name. We caught it by checking the session against our setup photos and renamed the clips after the real microphone.</p>
+        <p><em class="draft">[Screenshot of the session.]</em></p>`,
       /* 12-05 facts: 文书/我的决定-总记录.md §八, ~/Downloads/VIS103D-final/README.md (storyboard, 108 BPM, stems → lights).
          Video: the final version (user 12-05: ~/Downloads/VIS162 Beyond Sound.mp4, exported from my file; a classmate changed little), at 1280×720.
          Credits from the group's slides (~/Downloads/MP3 VISUALIZER (1).pdf): concept sketches and both base models by Mae McCallum. */
@@ -2543,7 +2567,7 @@ const COVER = {
         <div class="mu-type">
           <span class="k">In production · 2026–27</span>
           ${card('ly', 'Electronic song', 'Songwriting', 'Original, sung in English. My melody, lyrics and vocals; the AI-drafted arrangement rebuilt in Ableton.')}
-          ${card('gf', 'Chinese-style instrumental', 'Production', 'Original, in a traditional Chinese style. My melody; AI-drafted parts rebuilt as my own in Logic Pro.')}
+          ${card('gf', 'Where the Night Lingers', 'Production', 'Original, in a traditional Chinese style. My melody; AI-drafted parts rebuilt as my own in Logic Pro.')}
           ${card('cover', 'Studio cover', 'Studio recording', 'Recorded with a band. Drums and percussion programmed by ear, vocals, and the rough mix.')}
           ${card('visor', 'Score for an animation', 'Music for picture', 'A group project: a short animation. My score drives the light in the scene, stem by stem.')}
         </div>
