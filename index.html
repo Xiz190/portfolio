@@ -858,6 +858,28 @@ body.w-mu .mu-fig img{border:0; border-radius:0; min-width:720px}
 .clip-bar{flex:1 1 100px; height:1px; background:var(--w-rule); position:relative}
 .clip-bar i{position:absolute; left:0; top:-1px; height:3px; width:0; background:var(--w-accent)}
 .clip-t{font:400 12px var(--mono); color:var(--w-muted); font-variant-numeric:tabular-nums}
+/* 12-21 JTTOU: A/B pair beside a stereo scope (goniometer) drawn from the audio as it plays */
+.ab-scope{display:flex; align-items:center; gap:28px; flex-wrap:wrap; margin:16px 0 4px}
+.ab-clips{flex:1 1 420px; min-width:0}
+.vscope{flex:0 0 200px; margin:0}
+.vscope canvas{display:block; width:200px; height:200px}
+.vscope figcaption{font-size:12px; line-height:1.45; color:var(--w-muted); margin-top:6px}
+/* 12-21 JTTOU: the ending, voice by voice, placed by pan under the song map */
+.mu-sync-box canvas.lanes{display:block; width:100%; height:auto}
+.outro-stage{display:grid; grid-template-columns:90px 1fr; gap:0 18px; margin:6px 0 4px; min-width:720px}
+.os-names{display:grid; grid-template-rows:repeat(4,34px); padding-top:22px; font-size:12.5px; color:var(--w-muted); align-items:center}
+.os-names span:first-child{color:var(--w-accent)}
+.os-field{position:relative; height:158px; margin:0 12px; border-top:1px solid var(--w-rule); border-bottom:1px solid var(--w-rule)}
+.os-field::before{content:""; position:absolute; left:50%; top:0; bottom:0; border-left:1px dashed var(--w-rule)}
+.os-tick{position:absolute; top:3px; transform:translateX(-50%); font:400 11px var(--mono); color:var(--w-muted)}
+.os-hint{position:absolute; inset:46px 12% auto; margin:0!important; text-align:center; font-size:13px; color:var(--w-muted); transition:opacity .3s}
+.outro-stage.live .os-hint{opacity:0}
+.os-ev{position:absolute; white-space:nowrap; font-size:15px; line-height:1; color:var(--w-ink); opacity:0; transform:translate(var(--tx),7px) scale(.96); transition:opacity .1s, transform .1s; pointer-events:none}   /* leave fast, so the next line never sits on top of it */
+.os-ev.on{opacity:1; transform:translate(var(--tx),0) scale(1); transition:opacity .22s, transform .22s}
+.os-ev.mine{color:var(--w-accent); font-weight:500}
+.os-ev.spoken{font-style:italic} .os-ev.sound{font-style:italic; color:var(--w-muted)}
+@media (prefers-reduced-motion:reduce){.os-ev{transition:none}}
+@media (max-width:760px){.outro-stage{grid-template-columns:62px 1fr; gap:0 8px}}
 .mu-shot{margin:14px 0 0} .mu-shot img{max-width:260px}
 .ptl li > .full{grid-column:1 / -1; margin:6px 0 0}
 .ptl .sub-step{margin-top:16px; padding-top:14px; border-top:1px dashed var(--w-rule)} .ptl .sub-step .when{display:block; margin-bottom:2px; padding:0}   /* 12-05 user: two dated steps in one card */
@@ -2209,6 +2231,10 @@ function stemGainFor(curve, a) {
          12-10: rewritten from the final Recording Day Log (music-lab/Just the Two of Us - Recording Day Log.docx) and Final-recording.als.
          Re-amp was tried and dropped; the user sang verse 3 and the final and made the rough mix. Steel pan is muted in the final, so it is not on this page.
          Piano map: 作品集证据/make_piano_map.py reads nothing live; its clip list was read from the .als on 12-10.
+         12-21: the drum screenshot is replaced by live MIDI lanes for the drums-alone clip (make_drum_lanes.py → figs/mu-cover-drums-61-68.json; the left copy of the bar-61 groove is left out: not in the print).
+         12-21: top figure = whole-song map + the ending's voices by pan (make_song_map.py → figs/mu-cover-song-map.svg + mu-cover-outro.json; words from the user); stereo plot moved to the drums section; maps scrub by drag.
+         12-21: piano map follows the rough mix (data-sync); bridge + hook clips switch in place (data-ab); hook pair has a stereo scope (scopeFor).
+         12-21: conga take-lane figure made (作品集证据/make_conga_drawn.py) but left out (user: not strong enough). Final's on-beat stroke = Quinto A Tip from bar 5; user: swapped because the slap sounded slightly off.
          12-21: clips from JTTOU-导出/ (drums 61–68 = same audio as the print, corr 0.99; hook A/B width: L/R corr 0.68 vs −0.10), all at −17 LUFS.
          12-21: cowbell A/B dropped (user: difference too subtle) → drum-group screenshot instead; session overview = two screenshots stitched (JTTOU-导出/).
          12-21: docs/ PDFs built by 作品集证据/make_docs_pdf.py (Day Log = 12-10 docx as is; drum notes = excerpt of the arrangement doc with fixes listed in the script).
@@ -2220,10 +2246,11 @@ function stemGainFor(curve, a) {
         <p class="mu-meta">Grover Washington Jr. featuring Bill Withers (1980), single edit · group project, MUS 174 · recorded Dec 7, rough mix Dec 9, 2026 · Ableton Live</p>
         <p class="take">Drums I programmed by ear, a band recorded in one night, and a rough mix made with no plugins: only cuts, clip gain, faders and pan.</p>
         <p class="lead">A cover recorded with my MUS 174 group: Anthony Jin (bass, piano), Jacob Butler (the sax part, on oboe), London Stech and me, all four of us singing. My part: the drums and percussion, programmed by ear; vocals in verse 3 and the final; and after the session, the editing and the rough mix.</p>
-        <div class="clip" data-clip="audio/mu-cover-roughmix-2026-12-09.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Rough mix, Dec 9, 2026</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">4:00</span></div>
+        <div class="clip" data-clip="audio/mu-cover-roughmix-2026-12-09.mp3" data-sync="songSync pianoSync"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Rough mix, Dec 9, 2026</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">4:00</span></div>
         <p class="draft-note">12-11: group agreed to put the recording online.</p>
-        <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="712" src="figs/mu-cover-stereo-plot.svg" alt="Stereo plot of Just the Two of Us, left to right: the original's position for each part as a dot, and where our session places the percussion as a red ring. Both congas and the bar-61 conga groove move further out; the cowbell stays at about 28 left" loading="lazy"></div>
-          <figcaption><b>Where each part sits, left to right.</b> Dots: the original, by ear on headphones or by left/right level on the separated drum stem. Red rings: our session, set by ear. Grey bars: a zone I hear without an exact position. The kit spreads piece by piece, the way a drummer sets it up; the hand percussion stays on one side. Both congas sit wider than on the record, and the bar-61 groove moves from slightly left to the right, where I hear it.</figcaption></figure>
+        <figure class="mu-fig mu-sync" id="songSync" data-x0="27.5" data-x1="97.5" data-dur="240"><div class="nfig-scroll"><div class="mu-sync-box"><img width="1200" height="408" src="figs/mu-cover-song-map.svg" alt="Map of the song, bars 1 to 97, one row per part: drums and percussion (mine) all the way through with the cowbell, tambourine and new conga from bar 61; bass and piano by Anthony, with his re-recorded bridge at bars 39 to 49; Jacob's oboe in the instrumental and the final; Jacob and London singing verses 1 and 2; Anthony and me singing verse 3 and the final; my backing hook from bar 69; and the voices of everyone in the ending" loading="lazy"><i class="mu-head" aria-hidden="true"></i></div></div>
+          <div class="nfig-scroll"><div class="outro-stage" data-src="figs/mu-cover-outro.json" aria-label="Each sung line appears where that voice sits between left and right"><div class="os-names"><span>Me</span><span>Anthony</span><span>Jacob</span><span>London</span></div><div class="os-field"><span class="os-tick" style="left:0">L</span><span class="os-tick" style="left:50%">C</span><span class="os-tick" style="left:100%">R</span><p class="os-hint">Press Play, or drag along the map: each sung line appears here, where that voice sits between left and right.</p></div></div></div>
+          <figcaption><b>Who plays and sings where, bar by bar.</b> Read from the session. Red: my parts. Press Play, or drag along the map, and the line follows the song. Below, each sung line appears where you hear it between left and right: Jacob and London in verses 1–2, Anthony and me in verse 3 and the final, my harmony hard left and hard right, and in the ending the moments from the night that I placed between them. Line timing is read from our vocal track and may be off by about half a beat; words nobody could make out are shown as (chatting).</figcaption></figure>
         <h3 class="mu-h3">Pre-production: the drums and percussion</h3>
         <p><b>Programmed by ear.</b> The record layers Steve Gadd's kit with Ralph MacDonald's congas and hand percussion, and much of it sits low in the mix. I'm not a drummer, so every part is programmed in MIDI. Stem separation and onset detection give rough timing, but they often name the wrong drum or miss a quiet one. So I mapped the parts from the full mix first (which instrument, which pattern, which side), then checked the separated stems for anything I had missed. I split the song into sections (bars 1–16, 17–24, 25–32, 33–40, 41–48, 49–60, 61 to the end), and those became the markers every part was built against. For each part I specified the pattern, its pitch contour and panning, and chose and tuned the samples in Ableton. AI did the note entry; after each pass I compared it with the record, sent back corrections and decided which version stayed.</p>
         <div class="cmp-wrap"><table class="cmp jt-parts">
@@ -2241,6 +2268,8 @@ function stemGainFor(curve, a) {
           </tbody>
         </table></div>
         <p class="vz-cap"><b>What's in the record, part by part.</b> Only the basic kit came through cleanly; I found, placed or corrected every other part by ear. Numbers are notes in our session.</p>
+        <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="712" src="figs/mu-cover-stereo-plot.svg" alt="Stereo plot of Just the Two of Us, left to right: the original's position for each part as a dot, and where our session places the percussion as a red ring. Both congas and the bar-61 conga groove move further out; the cowbell stays at about 28 left" loading="lazy"></div>
+          <figcaption><b>Where each part sits, left to right.</b> Dots: the original, by ear on headphones or by left/right level on the separated drum stem. Red rings: our session, set by ear. Grey bars: a zone I hear without an exact position. The kit spreads piece by piece, the way a drummer sets it up; the hand percussion stays on one side. Both congas sit wider than on the record, and the bar-61 groove moves from slightly left to the right, where I hear it.</figcaption></figure>
         <p>In our session, each part became its own track:</p>
         <ul class="lim">
           <li><b>Kit.</b> Kick and closed hi-hat on a 505; snare, toms, ghost notes and foot hi-hat on a muffled 1970s acoustic kit, closer to Gadd's 1980 sound.</li>
@@ -2248,9 +2277,9 @@ function stemGainFor(curve, a) {
           <li><b>From bar 61.</b> A new conga groove enters with the cowbell, on its own track on the right.</li>
           <li><b>Small percussion.</b> Shaker, cowbell, and a tambourine I added for the cover.</li>
         </ul>
-        <div class="clip" data-clip="audio/mu-cover-drums-61-68.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">The drums alone, bars 61–68, as printed for the mix</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:20</span></div>
-        <figure class="mu-fig"><div class="nfig-scroll"><img width="1800" height="1108" src="media/mu-cover-session-drums.jpg" alt="Ableton session, the drum group from bar 57 to bar 70: tracks for the 505 kit, acoustic kit, shaker, three conga tracks, tambourine and cowbell. From bar 61 the shaker, tambourine and cowbell lanes fill with notes and the conga lanes change pattern" loading="lazy"></div>
-          <figcaption><b>The drum group in the session, bars 57–70.</b> At bar 61 the shaker, tambourine and cowbell come in and the congas change pattern; the cowbell plays four strokes on every beat. These MIDI tracks were printed to one stereo track for the mix.</figcaption></figure>
+        <div class="clip" data-clip="audio/mu-cover-drums-61-68.mp3" data-sync="drumLanes"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">The drums alone, bars 61–68, as printed for the mix</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:20</span></div>
+        <figure class="mu-fig mu-sync" id="drumLanes" data-x0="19.17" data-x1="97.5" data-dur="20"><div class="nfig-scroll"><div class="mu-sync-box"><canvas class="lanes" data-src="figs/mu-cover-drums-61-68.json" width="1200" height="384" role="img" aria-label="The drum MIDI for bars 61 to 68, one row per instrument: kick, snare, hi-hat, shaker, tambourine, the low conga on the left, the high conga and the bar-61 conga groove on the right, and the cowbell on the left with its four strokes a beat in two rows"></canvas><i class="mu-head" aria-hidden="true"></i></div></div>
+          <figcaption><b>The drums alone, bars 61–68, note by note.</b> From the session’s MIDI. Press Play above, or drag along it, and each note lights as it sounds; fainter means softer, so the ghost notes show. The cowbell’s four strokes a beat split into two rows: strokes 1–2 on one pad, 3–4 on the other.</figcaption></figure>
         <details class="more"><summary>Corrections by ear, selected</summary>
           <ul class="lim">
             <li><b>The low conga's groove.</b> Several written versions of the tip, heel and slap strokes sounded worse than the first transcription. I drew one bar myself in the session: a tip on the "and", a heel on the last sixteenth, a slap on the beat, then two open tones. It was copied up to bar 61, with the velocities varied per stroke.</li>
@@ -2282,16 +2311,19 @@ function stemGainFor(curve, a) {
           </ul>
         </details>
         <p><b>The piano.</b> Anthony played the piano on a Nord Piano 4. After the intro, the piano you hear is cut from about sixteen bars of his playing: two eight-bar takes and a half-bar pickup, cut into four-bar pieces and laid out in a sixteen-bar cycle.</p>
-        <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="356" src="figs/mu-cover-piano-map.svg" alt="Timeline of the piano in the rough mix, bars 1 to 97. Before and after the bridge, the piano alternates four-bar pieces of two takes, with a half-bar pickup from a third. The bridge, bars 39 to 49, is a separate re-take by Anthony. Dashed boxes mark muted MIDI tries across bars 27 to 93 and a muted Simpler try in the bridge" loading="lazy"></div>
-          <figcaption><b>Where the piano comes from, bar by bar.</b> Read from the session. Both piano tracks, left and right, carry the same edit. Red: the bridge, re-recorded. Dashed: tries that stay in the session, muted.</figcaption></figure>
+        <figure class="mu-fig mu-sync" id="pianoSync" data-x0="19.17" data-x1="97.5" data-dur="240"><div class="nfig-scroll"><div class="mu-sync-box"><img width="1200" height="356" src="figs/mu-cover-piano-map.svg" alt="Timeline of the piano in the rough mix, bars 1 to 97. Before and after the bridge, the piano alternates four-bar pieces of two takes, with a half-bar pickup from a third. The bridge, bars 39 to 49, is a separate re-take by Anthony. Dashed boxes mark muted MIDI tries across bars 27 to 93 and a muted Simpler try in the bridge" loading="lazy"><i class="mu-head" aria-hidden="true"></i></div></div>
+          <figcaption><b>Where the piano comes from, bar by bar.</b> Read from the session. Both piano tracks, left and right, carry the same edit. Red: the bridge, re-recorded. Dashed: tries that stay in the session, muted. Play the rough mix at the top, or drag along the map, and a line follows the song.</figcaption></figure>
         <p><b>The bridge, four ways.</b> London had transcribed the song into MIDI. That bridge didn't sound right to me, so I rewrote it with AI against sheet music Jacob had found, keeping London's version as the base; about 60% of the notes ended up new. The sheet music covers only the first two minutes of our four-minute song, so I worked out the rest of the piano part myself, partly by ear and partly by repeating figures from the score. I also tried cutting two chords from Anthony's own take and re-pitching them in Simpler. On a software electric piano the notes were right, but next to the Nord it still sounded programmed. Anthony and I listened back together and agreed the real instrument was better, so he re-recorded the bridge on his own after the vocal session.</p>
-        <div class="clip" data-clip="audio/mu-cover-bridge-a-rebuilt.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">A · Rebuilt: right hand in MIDI on a software electric piano, chords cut from Anthony's take in Simpler</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:30</span></div>
-        <div class="clip" data-clip="audio/mu-cover-bridge-b-retake.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">B · Anthony's re-take on the Nord, in the final</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:30</span></div>
-        <p class="vz-cap"><b>The bridge, bars 41–52, full band.</b> Only the piano changes. Both clips are matched in loudness.</p>
+        <div class="clip" data-clip="audio/mu-cover-bridge-a-rebuilt.mp3" data-ab="bridge"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">A · Rebuilt: right hand in MIDI on a software electric piano, chords cut from Anthony's take in Simpler</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:30</span></div>
+        <div class="clip" data-clip="audio/mu-cover-bridge-b-retake.mp3" data-ab="bridge"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">B · Anthony's re-take on the Nord, in the final</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:30</span></div>
+        <p class="vz-cap"><b>The bridge, bars 41–52, full band.</b> Only the piano changes. Both clips are matched in loudness; switch while one plays and the other picks up at the same point.</p>
         <p><b>Backing vocals that stay wide.</b> From bar 69, a hook I sang repeats every four bars, hard left and hard right. The same clip copied to both sides folds into one voice in the centre, so the right side uses my other renditions of the phrase, sung at other bars of the same take and matched within ±1.5 dB. Anthony's handheld microphone also caught my voice from across the room, so stacking his track with mine gives an echo-like double with no processing at all.</p>
-        <div class="clip" data-clip="audio/mu-cover-hook-a-same.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">A · One rendition, the same on both sides</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:20</span></div>
-        <div class="clip" data-clip="audio/mu-cover-hook-b-different.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">B · Different renditions left and right, in the final</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:20</span></div>
-        <p class="vz-cap"><b>The backing hook, bars 69–76, backing vocals only.</b> Best on headphones: A sits in the middle, B opens out to both sides. Both clips are matched in loudness.</p>
+        <div class="ab-scope">
+          <div class="ab-clips"><div class="clip" data-clip="audio/mu-cover-hook-a-same.mp3" data-ab="hook"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">A · One rendition, the same on both sides</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:20</span></div>
+        <div class="clip" data-clip="audio/mu-cover-hook-b-different.mp3" data-ab="hook"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">B · Different renditions left and right, in the final</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:20</span></div></div>
+          <figure class="vscope"><canvas width="440" height="440" role="img" aria-label="Stereo scope: a tall, narrow shape means much the same sound in both ears; a round, wide shape means the two sides differ"></canvas><figcaption>Left against right, live. Tall and narrow: much the same in both ears. Round and wide: the two sides differ.</figcaption></figure>
+        </div>
+        <p class="vz-cap"><b>The backing hook, bars 69–76, backing vocals only.</b> Best on headphones: A sits in the middle, B opens out to both sides; the scope shows the same thing. Both clips are matched in loudness; switch while one plays and the other picks up at the same point.</p>
         <p><b>The session, in the ending.</b> From bar 69 to the fade I placed short moments from the night: talk, humming, lines sung between takes, so the ending carries everyone's voices.</p>
         <p><b>Levels.</b> A first loudness check had the vocals about 11 dB under the band and the bass 12 dB over the drums.</p>
         <ul class="lim">
@@ -2689,29 +2721,87 @@ function wireAllDetails(root) {
 }
 /* 12-01 music clips: one plays at a time, and leaving the music page stops it */
 let clipNow = null;
+const abPos = {};   // 12-21: A/B pairs (data-ab): the clip you switch to picks up where the other one was
+/* 12-21: stereo scope. x = right minus left, y = left plus right: one sound in both ears draws an upright line,
+   two different sides spread into a cloud. Drawn only from the clip that is playing; it stops with the music. */
+let scopeAC = null;
+function scopeFor(cv) {
+  if (cv._scope) return cv._scope;
+  const g = cv.getContext('2d'), css = getComputedStyle(document.body);
+  const ink = css.getPropertyValue('--w-ink').trim() || '#1d1c19', rule = css.getPropertyValue('--w-rule').trim() || '#e4e0d6',
+        acc = css.getPropertyValue('--w-accent').trim() || '#c0402c', muted = css.getPropertyValue('--w-muted').trim() || '#6a675f';
+  const W = cv.width, c = W / 2, r = W * .44;
+  const bg = css.backgroundColor || '#fbfaf7';
+  const axes = (label, fade) => {
+    if (fade) { g.globalAlpha = .2; g.fillStyle = bg; g.fillRect(0, 0, W, W); g.globalAlpha = 1; }   // a short afterglow
+    else g.clearRect(0, 0, W, W);
+    g.strokeStyle = rule; g.lineWidth = 1.5;
+    g.beginPath(); g.arc(c, c, r, 0, Math.PI * 2); g.moveTo(c, c - r); g.lineTo(c, c + r);
+    const d = r * Math.SQRT1_2; g.moveTo(c - d, c - d); g.lineTo(c + d, c + d); g.moveTo(c + d, c - d); g.lineTo(c - d, c + d); g.stroke();
+    g.fillStyle = muted; g.font = '22px Helvetica Neue, Helvetica, Arial, sans-serif'; g.textAlign = 'center';
+    g.fillText('L', c - d - 16, c - d - 6); g.fillText('R', c + d + 16, c - d - 6);
+    if (label) { g.fillStyle = acc; g.font = '500 26px Helvetica Neue, Helvetica, Arial, sans-serif'; g.fillText(label, c, 30); }
+  };
+  axes('');
+  const sc = cv._scope = { cur: null, label: '', nodes: new Map(), axes };
+  sc.attach = (a, label) => {
+    scopeAC ??= new (window.AudioContext || window.webkitAudioContext)();
+    if (scopeAC.state === 'suspended') scopeAC.resume();
+    if (!sc.nodes.has(a)) {
+      const src = scopeAC.createMediaElementSource(a), split = scopeAC.createChannelSplitter(2);
+      const L = scopeAC.createAnalyser(), R = scopeAC.createAnalyser(); L.fftSize = R.fftSize = 2048;
+      src.connect(scopeAC.destination); src.connect(split); split.connect(L, 0); split.connect(R, 1);
+      sc.nodes.set(a, { L, R, l: new Float32Array(2048), r: new Float32Array(2048) });
+    }
+    sc.cur = a; sc.label = label;
+    const n = sc.nodes.get(a);
+    const draw = () => {
+      if (sc.cur !== a || a.paused) return;
+      axes(label, true);
+      n.L.getFloatTimeDomainData(n.l); n.R.getFloatTimeDomainData(n.r);
+      g.fillStyle = ink; g.globalAlpha = .3; const k = r * 2;   // one fixed gain for both clips (loudness-matched): 95% of points land inside the ring (measured 12-21)
+      for (let i = 0; i < 2048; i += 2) g.fillRect(c + (n.r[i] - n.l[i]) * k - 1, c - (n.l[i] + n.r[i]) * k - 1, 2.2, 2.2);
+      g.globalAlpha = 1; requestAnimationFrame(draw);
+    };
+    draw();
+  };
+  return sc;
+}
 function wireClips(root) {
   clipNow?.pause();
   const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
   root.querySelectorAll('.clip[data-clip]').forEach(c => {
     const btn = c.querySelector('button'), bar = c.querySelector('.clip-bar i'), out = c.querySelector('.clip-t'), total = out.textContent;
     let a = null;
+    const scopeCv = c.closest('.ab-scope')?.querySelector('.vscope canvas'); if (scopeCv) scopeFor(scopeCv);   // draw the empty axes now
     btn.addEventListener('click', () => {
       if (!a) {
         a = new Audio(c.dataset.clip);
         a.addEventListener('timeupdate', () => { bar.style.width = `${a.currentTime / (a.duration || 1) * 100}%`; out.textContent = `${fmt(a.currentTime)} / ${total}`; });
         a.addEventListener('play', () => { btn.textContent = 'Pause'; btn.setAttribute('aria-pressed', 'true'); });
         a.addEventListener('pause', () => { btn.textContent = 'Play'; btn.setAttribute('aria-pressed', 'false'); });
-        a.addEventListener('ended', () => { a.currentTime = 0; bar.style.width = '0'; out.textContent = total; });
-        const fig = c.dataset.sync && root.querySelector('#' + c.dataset.sync);
-        if (fig) {   // a picture of the session: a line moves across it with the music
+        a.addEventListener('ended', () => { a.currentTime = 0; bar.style.width = '0'; out.textContent = total; if (c.dataset.ab) delete abPos[c.dataset.ab]; });
+        if (c.dataset.ab) a.addEventListener('timeupdate', () => { if (!a.paused) abPos[c.dataset.ab] = { t: a.currentTime, a }; });
+        const cv = c.closest('.ab-scope')?.querySelector('.vscope canvas');
+        if (cv) { const label = c.querySelector('.clip-l').textContent.trim().charAt(0); a.addEventListener('play', () => scopeFor(cv).attach(a, label)); }
+        c._a = a;
+        (c.dataset.sync || '').split(/\s+/).filter(Boolean).map(id => root.querySelector('#' + id)).filter(Boolean).forEach(fig => {
+          // a picture of the session: a line moves across it with the music (12-21: one clip can drive several pictures)
           const head = fig.querySelector('.mu-head'), x0 = +fig.dataset.x0, x1 = +fig.dataset.x1, dur = +fig.dataset.dur;
-          const draw = () => { head.style.left = `${x0 + Math.min(a.currentTime / dur, 1) * (x1 - x0)}%`; if (!a.paused) requestAnimationFrame(draw); };
+          const draw = () => { head.style.left = `${x0 + Math.min(a.currentTime / dur, 1) * (x1 - x0)}%`; fig._onTime?.(a.currentTime); if (!a.paused) requestAnimationFrame(draw); };
           a.addEventListener('play', () => { fig.classList.add('on'); draw(); });
           a.addEventListener('seeked', draw);
-          a.addEventListener('ended', () => fig.classList.remove('on'));
-        }
+          a.addEventListener('ended', () => { fig.classList.remove('on'); fig._onTime?.(-1); });
+        });
       }
-      if (a.paused) { if (clipNow && clipNow !== a) clipNow.pause(); clipNow = a; a.play().catch(() => {}); }
+      if (a.paused) {
+        if (clipNow && clipNow !== a) clipNow.pause(); clipNow = a;
+        const from = c.dataset.ab && abPos[c.dataset.ab];
+        if (from && from.a !== a) {   // switching inside an A/B pair: start at the other clip's point
+          const go = () => { a.currentTime = Math.min(from.t, (a.duration || from.t + 1) - .05); a.play().catch(() => {}); };
+          if (a.readyState >= 1) go(); else a.addEventListener('loadedmetadata', go, { once: true });
+        } else a.play().catch(() => {});
+      }
       else a.pause();
     });
   });
@@ -2739,14 +2829,77 @@ function wireClips(root) {
       ensure().then(() => { if (want !== null) v.currentTime = want * dur; want = null; if (go) v.play().catch(() => {}); }); };
     box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
   });
-  root.querySelectorAll('.mu-sync').forEach(fig => {   // click the session picture to jump there
-    const clip = root.querySelector(`.clip[data-sync="${fig.id}"]`); if (!clip) return;
-    fig.querySelector('.mu-sync-box').addEventListener('click', e => {
-      const r = e.currentTarget.getBoundingClientRect(), pct = (e.clientX - r.left) / r.width * 100;
-      const f = Math.max(0, Math.min(1, (pct - fig.dataset.x0) / (fig.dataset.x1 - fig.dataset.x0)));
-      const btn = clip.querySelector('button');
-      if (btn.getAttribute('aria-pressed') !== 'true') btn.click();
-      clipNow.currentTime = f * fig.dataset.dur;
+  root.querySelectorAll('.mu-sync').forEach(fig => {   // click the session picture to jump there; 12-21: press and drag to scrub
+    const clip = root.querySelector(`.clip[data-sync~="${fig.id}"]`); if (!clip) return;
+    const box = fig.querySelector('.mu-sync-box'), btn = clip.querySelector('button'), head = fig.querySelector('.mu-head');
+    const x0 = +fig.dataset.x0, x1 = +fig.dataset.x1, dur = +fig.dataset.dur;
+    const frac = e => { const r = box.getBoundingClientRect(); return Math.max(0, Math.min(1, ((e.clientX - r.left) / r.width * 100 - x0) / (x1 - x0))); };
+    const seek = (a, f) => { a.currentTime = f * dur; head.style.left = `${x0 + f * (x1 - x0)}%`; fig.classList.add('on'); fig._onTime?.(f * dur); };
+    const play = a => { if (clipNow && clipNow !== a) clipNow.pause(); clipNow = a; a.play().catch(() => {}); };
+    let drag = null;
+    box.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch') return;   // on a phone the picture scrolls sideways; a tap still jumps (click below)
+      if (!clip._a) btn.click();
+      const a = clip._a; drag = { playing: !a.paused, moved: false, x: e.clientX };
+      a.pause(); box.setPointerCapture(e.pointerId); seek(a, frac(e)); e.preventDefault();
+    });
+    box.addEventListener('pointermove', e => { if (!drag) return; if (Math.abs(e.clientX - drag.x) > 4) drag.moved = true; seek(clip._a, frac(e)); });
+    const end = () => { if (!drag) return; const go = drag.playing || !drag.moved; drag = null; if (go) play(clip._a); };
+    box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+    box.addEventListener('click', e => { if (e.pointerType && e.pointerType !== 'touch') return; if (!clip._a) btn.click(); seek(clip._a, frac(e)); play(clip._a); });
+  });
+  root.querySelectorAll('canvas.lanes[data-src]').forEach(cv => {   // 12-21: drum MIDI, one row per instrument; notes light as they sound
+    const fig = cv.closest('figure'), g = cv.getContext('2d'), css = getComputedStyle(document.body);
+    const col = n => css.getPropertyValue(n).trim();
+    const INK = col('--w-ink') || '#1d1c19', MUT = col('--w-muted') || '#6a675f', RULE = col('--w-rule') || '#e4e0d6', ACC = col('--w-accent') || '#c0402c';
+    const W = 1200, LEFT = 230, RIGHT = 1170, TOP = 34, LH = 38;
+    fetch(cv.dataset.src).then(r => r.json()).then(d => {
+      const H = TOP + LH * d.lanes.length + 8, dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = W * dpr; cv.height = H * dpr; cv.setAttribute('height', H * dpr);
+      const X = t => LEFT + t / d.dur * (RIGHT - LEFT), bar = d.dur / (d.bars[1] - d.bars[0]);
+      const draw = now => {
+        g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+        g.font = '12px Helvetica Neue, Helvetica, Arial, sans-serif';
+        for (let k = 0; k * bar / 4 <= d.dur + 1e-6; k++) {   // beats, and bars with their numbers
+          const xx = X(k * bar / 4), isBar = k % 4 === 0;
+          g.fillStyle = isBar ? RULE : 'rgba(0,0,0,.035)'; g.fillRect(xx - .5, TOP - (isBar ? 10 : 0), 1, LH * d.lanes.length + (isBar ? 10 : 0));
+          if (isBar) { g.fillStyle = MUT; g.textAlign = 'center'; g.fillText('Bar ' + (d.bars[0] + k / 4), xx, TOP - 16); }
+        }
+        d.lanes.forEach((ln, i) => {
+          const y0 = TOP + i * LH;
+          g.fillStyle = RULE; g.fillRect(LEFT, y0 + LH - .5, RIGHT - LEFT, 1);
+          g.fillStyle = INK; g.textAlign = 'left';
+          g.font = '13.5px Helvetica Neue, Helvetica, Arial, sans-serif'; g.fillText(ln.label, 24, y0 + LH / 2 + 5);
+          const rows = ln.rows || 1, rh = (LH - 12) / rows;
+          ln.notes.forEach(([t, v, r]) => {
+            const hit = now >= t && now < t + .16, past = now >= t, a = .3 + .7 * Math.min(v, 127) / 127;
+            g.globalAlpha = hit ? 1 : now < 0 || past ? a : a * .35;
+            g.fillStyle = hit ? ACC : now < 0 || past ? INK : MUT;
+            const yy = y0 + 6 + (rows - 1 - r) * rh, grow = hit ? 2 : 0;
+            g.fillRect(X(t) - 2 - grow / 2, yy - grow, 5 + grow, rh - 2 + grow * 2);
+          });
+          g.globalAlpha = 1;
+        });
+      };
+      draw(-1); fig._onTime = draw;
+    });
+  });
+  root.querySelectorAll('.outro-stage[data-src]').forEach(st => {   // 12-21: the ending, voice by voice, placed by pan
+    const fig = st.closest('figure'), field = st.querySelector('.os-field'), rows = ['Xingchen', 'Anthony', 'Jacob', 'London'];
+    fetch(st.dataset.src).then(r => r.json()).then(d => {
+      const evs = d.events.map(e => {
+        const el = document.createElement('span');
+        el.className = 'os-ev' + (e.mine ? ' mine' : '') + (e.kind !== 'sung' ? ' ' + e.kind : '');
+        el.textContent = e.kind === 'spoken' ? `“${e.text}”` : e.text;
+        el.style.left = `${(e.pan + 1) / 2 * 100}%`;
+        el.style.top = `${22 + rows.indexOf(e.who) * 34 + 9}px`;
+        el.style.setProperty('--tx', e.pan <= -0.9 ? '0' : e.pan >= 0.9 ? '-100%' : '-50%');
+        field.appendChild(el); return [e, el];
+      });
+      fig._onTime = t => {
+        st.classList.toggle('live', t >= d.start);
+        evs.forEach(([e, el]) => el.classList.toggle('on', t >= e.t0 && t < e.t1));
+      };
     });
   });
 }

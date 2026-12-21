@@ -1,0 +1,1121 @@
+{
+"start": 20.0,
+"events": [
+{
+"t0": 20.375,
+"t1": 22.999,
+"who": "Jacob",
+"pan": 0,
+"text": "I see the crystal raindrops fall",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 20.375,
+"t1": 22.999,
+"who": "London",
+"pan": 0.2,
+"text": "I see the crystal raindrops fall",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 22.999,
+"t1": 24.966,
+"who": "Jacob",
+"pan": 0,
+"text": "And the beauty of it all",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 22.999,
+"t1": 24.966,
+"who": "London",
+"pan": 0.2,
+"text": "And the beauty of it all",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 24.966,
+"t1": 28.0,
+"who": "Jacob",
+"pan": 0,
+"text": "Is when the sun comes shining through",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 24.966,
+"t1": 28.0,
+"who": "London",
+"pan": 0.2,
+"text": "Is when the sun comes shining through",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 30.35,
+"t1": 32.919,
+"who": "Jacob",
+"pan": 0,
+"text": "To make those rainbows in my mind",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 30.35,
+"t1": 32.919,
+"who": "London",
+"pan": 0.2,
+"text": "To make those rainbows in my mind",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 32.919,
+"t1": 35.098,
+"who": "Jacob",
+"pan": 0,
+"text": "When I think of you sometime",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 32.919,
+"t1": 35.098,
+"who": "London",
+"pan": 0.2,
+"text": "When I think of you sometime",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 35.098,
+"t1": 37.9,
+"who": "Jacob",
+"pan": 0,
+"text": "And I wanna spend some time with you",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 35.098,
+"t1": 37.9,
+"who": "London",
+"pan": 0.2,
+"text": "And I wanna spend some time with you",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 39.1,
+"t1": 40.8,
+"who": "Jacob",
+"pan": 0,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 39.1,
+"t1": 40.8,
+"who": "London",
+"pan": 0.2,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 41.95,
+"t1": 44.136,
+"who": "Jacob",
+"pan": 0,
+"text": "We can make it if we try",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 41.95,
+"t1": 44.136,
+"who": "London",
+"pan": 0.2,
+"text": "We can make it if we try",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 44.136,
+"t1": 45.775,
+"who": "Jacob",
+"pan": 0,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 44.136,
+"t1": 45.775,
+"who": "London",
+"pan": 0.2,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 46.367,
+"t1": 48.711,
+"who": "Xingchen",
+"pan": 1,
+"text": "(Just the two of us)",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 46.406,
+"t1": 48.75,
+"who": "Xingchen",
+"pan": -1,
+"text": "(Just the two of us)",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 49.1,
+"t1": 51.325,
+"who": "Jacob",
+"pan": 0,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 49.1,
+"t1": 51.325,
+"who": "London",
+"pan": 0.2,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 51.95,
+"t1": 54.215,
+"who": "London",
+"pan": 0.2,
+"text": "Building castles in the sky",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 51.95,
+"t1": 54.5,
+"who": "Anthony",
+"pan": 0,
+"text": "Building castles in the sky",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 54.215,
+"t1": 55.725,
+"who": "Jacob",
+"pan": 0,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 54.215,
+"t1": 55.725,
+"who": "London",
+"pan": 0.2,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 56.95,
+"t1": 58.2,
+"who": "Jacob",
+"pan": 0,
+"text": "You and I",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 56.95,
+"t1": 58.2,
+"who": "London",
+"pan": 0.2,
+"text": "You and I",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 60.35,
+"t1": 62.825,
+"who": "Jacob",
+"pan": 0,
+"text": "We look for love, no time for tears",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 60.35,
+"t1": 62.825,
+"who": "London",
+"pan": 0.2,
+"text": "We look for love, no time for tears",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 63.2,
+"t1": 65.315,
+"who": "Jacob",
+"pan": 0,
+"text": "Wasted water's all that is",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 63.2,
+"t1": 65.315,
+"who": "London",
+"pan": 0.2,
+"text": "Wasted water's all that is",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 65.315,
+"t1": 68.0,
+"who": "Jacob",
+"pan": 0,
+"text": "And it don't make no flowers grow",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 65.315,
+"t1": 68.0,
+"who": "London",
+"pan": 0.2,
+"text": "And it don't make no flowers grow",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 70.375,
+"t1": 72.65,
+"who": "Jacob",
+"pan": 0,
+"text": "Good things might come to those who wait",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 70.375,
+"t1": 72.65,
+"who": "London",
+"pan": 0.2,
+"text": "Good things might come to those who wait",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 73.025,
+"t1": 75.275,
+"who": "Jacob",
+"pan": 0,
+"text": "Not for those who wait too late",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 73.025,
+"t1": 75.275,
+"who": "London",
+"pan": 0.2,
+"text": "Not for those who wait too late",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 75.6,
+"t1": 77.975,
+"who": "Jacob",
+"pan": 0,
+"text": "We gotta go for all we know",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 75.6,
+"t1": 77.975,
+"who": "London",
+"pan": 0.2,
+"text": "We gotta go for all we know",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 79.1,
+"t1": 80.8,
+"who": "Jacob",
+"pan": 0,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 79.1,
+"t1": 80.8,
+"who": "London",
+"pan": 0.2,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 81.95,
+"t1": 84.136,
+"who": "Jacob",
+"pan": 0,
+"text": "We can make it if we try",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 81.95,
+"t1": 84.136,
+"who": "London",
+"pan": 0.2,
+"text": "We can make it if we try",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 84.136,
+"t1": 85.775,
+"who": "Jacob",
+"pan": 0,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 84.136,
+"t1": 85.775,
+"who": "London",
+"pan": 0.2,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 86.367,
+"t1": 88.711,
+"who": "Xingchen",
+"pan": 1,
+"text": "(Just the two of us)",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 86.406,
+"t1": 88.75,
+"who": "Xingchen",
+"pan": -1,
+"text": "(Just the two of us)",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 89.1,
+"t1": 91.325,
+"who": "Jacob",
+"pan": 0,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 89.1,
+"t1": 91.325,
+"who": "London",
+"pan": 0.2,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 91.95,
+"t1": 94.366,
+"who": "Jacob",
+"pan": 0,
+"text": "Building them castles in the sky",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 91.95,
+"t1": 94.366,
+"who": "London",
+"pan": 0.2,
+"text": "Building them castles in the sky",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 94.366,
+"t1": 95.725,
+"who": "Jacob",
+"pan": 0,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 94.366,
+"t1": 95.725,
+"who": "London",
+"pan": 0.2,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 96.95,
+"t1": 98.2,
+"who": "Jacob",
+"pan": 0,
+"text": "You and I",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 96.95,
+"t1": 98.2,
+"who": "London",
+"pan": 0.2,
+"text": "You and I",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 131.625,
+"t1": 134.329,
+"who": "Xingchen",
+"pan": 0,
+"text": "I hear the crystal raindrops fall",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 131.625,
+"t1": 134.329,
+"who": "Anthony",
+"pan": 0.2,
+"text": "I hear the crystal raindrops fall",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 134.329,
+"t1": 136.542,
+"who": "Xingchen",
+"pan": 0,
+"text": "On the window down the hall",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 134.329,
+"t1": 136.542,
+"who": "Anthony",
+"pan": 0.2,
+"text": "On the window down the hall",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 136.542,
+"t1": 139.0,
+"who": "Xingchen",
+"pan": 0,
+"text": "And it becomes the morning dew",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 136.542,
+"t1": 139.0,
+"who": "Anthony",
+"pan": 0.2,
+"text": "And it becomes the morning dew",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 141.65,
+"t1": 144.1,
+"who": "Xingchen",
+"pan": 0,
+"text": "And darling when the morning comes",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 141.65,
+"t1": 144.1,
+"who": "Anthony",
+"pan": 0.2,
+"text": "And darling when the morning comes",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 144.425,
+"t1": 146.721,
+"who": "Xingchen",
+"pan": 0,
+"text": "And I see the morning sun",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 144.425,
+"t1": 146.721,
+"who": "Anthony",
+"pan": 0.2,
+"text": "And I see the morning sun",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 146.721,
+"t1": 149.2,
+"who": "Xingchen",
+"pan": 0,
+"text": "I wanna be the one with you",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 146.721,
+"t1": 149.2,
+"who": "Anthony",
+"pan": 0.2,
+"text": "I wanna be the one with you",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 150.35,
+"t1": 152.05,
+"who": "Xingchen",
+"pan": 0,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 150.35,
+"t1": 152.05,
+"who": "Anthony",
+"pan": 0.2,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 153.2,
+"t1": 155.386,
+"who": "Xingchen",
+"pan": 0,
+"text": "We can make it if we try",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 153.2,
+"t1": 155.386,
+"who": "Anthony",
+"pan": 0.2,
+"text": "We can make it if we try",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 155.386,
+"t1": 157.025,
+"who": "Xingchen",
+"pan": 0,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 155.386,
+"t1": 157.025,
+"who": "Anthony",
+"pan": 0.2,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 157.617,
+"t1": 159.805,
+"who": "Xingchen",
+"pan": -1,
+"text": "(Just the two of us)",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 157.659,
+"t1": 159.846,
+"who": "Xingchen",
+"pan": 1,
+"text": "(Just the two of us)",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 160.35,
+"t1": 162.575,
+"who": "Xingchen",
+"pan": 0,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 160.35,
+"t1": 162.575,
+"who": "Anthony",
+"pan": 0.2,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 163.2,
+"t1": 165.616,
+"who": "Xingchen",
+"pan": 0,
+"text": "Building big castles way on high",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 163.2,
+"t1": 165.616,
+"who": "Anthony",
+"pan": 0.2,
+"text": "Building big castles way on high",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 165.616,
+"t1": 166.975,
+"who": "Xingchen",
+"pan": 0,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 165.616,
+"t1": 166.975,
+"who": "Anthony",
+"pan": 0.2,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 170.443,
+"t1": 172.328,
+"who": "Xingchen",
+"pan": 1,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 170.453,
+"t1": 172.338,
+"who": "Xingchen",
+"pan": -1,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 172.812,
+"t1": 174.062,
+"who": "Anthony",
+"pan": 0.2,
+"text": "It’s pretty good",
+"mine": false,
+"kind": "spoken"
+},
+{
+"t0": 174.335,
+"t1": 177.387,
+"who": "Xingchen",
+"pan": 1,
+"text": "We can make it, just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 174.356,
+"t1": 177.266,
+"who": "Xingchen",
+"pan": -1,
+"text": "We can make it, just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 176.377,
+"t1": 179.814,
+"who": "Jacob",
+"pan": 0,
+"text": "Let’s get it together, baby",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 180.453,
+"t1": 182.338,
+"who": "Xingchen",
+"pan": 1,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 180.465,
+"t1": 182.35,
+"who": "Xingchen",
+"pan": -1,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 182.383,
+"t1": 184.648,
+"who": "Anthony",
+"pan": 0.2,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 184.424,
+"t1": 187.5,
+"who": "Xingchen",
+"pan": 1,
+"text": "We can make it, just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 184.433,
+"t1": 187.564,
+"who": "Xingchen",
+"pan": -1,
+"text": "We can make it, just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 187.227,
+"t1": 190.352,
+"who": "Jacob",
+"pan": 0,
+"text": "(scat, echoing his own oboe line)",
+"mine": false,
+"kind": "sound"
+},
+{
+"t0": 190.428,
+"t1": 192.313,
+"who": "Xingchen",
+"pan": 1,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 190.446,
+"t1": 192.331,
+"who": "Xingchen",
+"pan": -1,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 192.188,
+"t1": 194.277,
+"who": "Anthony",
+"pan": 0.2,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 194.331,
+"t1": 197.619,
+"who": "Xingchen",
+"pan": 1,
+"text": "We can make it, just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 194.355,
+"t1": 197.643,
+"who": "Xingchen",
+"pan": -1,
+"text": "We can make it, just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 197.402,
+"t1": 199.902,
+"who": "Jacob",
+"pan": 0,
+"text": "Yeah!",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 197.402,
+"t1": 200.527,
+"who": "London",
+"pan": 0.2,
+"text": "(laughs)",
+"mine": false,
+"kind": "sound"
+},
+{
+"t0": 200.434,
+"t1": 202.319,
+"who": "Xingchen",
+"pan": 1,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 200.446,
+"t1": 202.331,
+"who": "Xingchen",
+"pan": -1,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 204.326,
+"t1": 207.614,
+"who": "Xingchen",
+"pan": 1,
+"text": "We can make it, just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 204.355,
+"t1": 207.643,
+"who": "Xingchen",
+"pan": -1,
+"text": "We can make it, just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 207.266,
+"t1": 210.078,
+"who": "Anthony",
+"pan": 0.2,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 210.431,
+"t1": 212.316,
+"who": "Xingchen",
+"pan": 1,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 210.446,
+"t1": 212.331,
+"who": "Xingchen",
+"pan": -1,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 212.422,
+"t1": 213.965,
+"who": "London",
+"pan": 0.2,
+"text": "Building castles in the sky",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 214.331,
+"t1": 217.619,
+"who": "Xingchen",
+"pan": 1,
+"text": "We can make it, just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 214.355,
+"t1": 217.643,
+"who": "Xingchen",
+"pan": -1,
+"text": "We can make it, just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 217.402,
+"t1": 219.688,
+"who": "Anthony",
+"pan": 0.2,
+"text": "Just the two of us",
+"mine": false,
+"kind": "sung"
+},
+{
+"t0": 220.431,
+"t1": 222.316,
+"who": "Xingchen",
+"pan": 1,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 220.446,
+"t1": 222.331,
+"who": "Xingchen",
+"pan": -1,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 222.168,
+"t1": 225.605,
+"who": "Jacob",
+"pan": 0,
+"text": "That was beautiful",
+"mine": false,
+"kind": "spoken"
+},
+{
+"t0": 222.168,
+"t1": 225.605,
+"who": "London",
+"pan": 0.2,
+"text": "(laughs)",
+"mine": false,
+"kind": "sound"
+},
+{
+"t0": 224.331,
+"t1": 227.619,
+"who": "Xingchen",
+"pan": 1,
+"text": "We can make it, just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 224.355,
+"t1": 227.643,
+"who": "Xingchen",
+"pan": -1,
+"text": "We can make it, just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 226.68,
+"t1": 230.957,
+"who": "London",
+"pan": 0.2,
+"text": "(chatting)",
+"mine": false,
+"kind": "sound"
+},
+{
+"t0": 227.09,
+"t1": 231.152,
+"who": "Jacob",
+"pan": 0,
+"text": "(chatting)",
+"mine": false,
+"kind": "sound"
+},
+{
+"t0": 230.443,
+"t1": 232.327,
+"who": "Xingchen",
+"pan": 1,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 230.446,
+"t1": 232.33,
+"who": "Xingchen",
+"pan": -1,
+"text": "Just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 234.126,
+"t1": 237.414,
+"who": "Xingchen",
+"pan": -1,
+"text": "We can make it, just the two of us",
+"mine": true,
+"kind": "sung"
+},
+{
+"t0": 234.126,
+"t1": 237.413,
+"who": "Xingchen",
+"pan": 1,
+"text": "We can make it, just the two of us",
+"mine": true,
+"kind": "sung"
+}
+]
+}

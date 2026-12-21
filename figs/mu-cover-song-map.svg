@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 408" role="img" aria-label="Who plays where in the song, bar by bar">
+<rect width="1200" height="408" fill="#fbfaf7"/>
+<line x1="330.0" x2="330.0" y1="32" y2="354" stroke="#e4e0d6" stroke-width="1"/>
+<text x="335.0" y="46.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="start">Intro</text>
+<line x1="397.8" x2="397.8" y1="32" y2="354" stroke="#e4e0d6" stroke-width="1"/>
+<text x="402.8" y="46.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="start">Verse 1</text>
+<line x1="465.5" x2="465.5" y1="32" y2="354" stroke="#e4e0d6" stroke-width="1"/>
+<text x="470.5" y="46.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="start">Chorus</text>
+<line x1="537.8" x2="537.8" y1="32" y2="354" stroke="#e4e0d6" stroke-width="1"/>
+<text x="542.8" y="46.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="start">Verse 2</text>
+<line x1="605.6" x2="605.6" y1="32" y2="354" stroke="#e4e0d6" stroke-width="1"/>
+<text x="610.6" y="46.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="start">Chorus</text>
+<line x1="679.9" x2="679.9" y1="32" y2="354" stroke="#e4e0d6" stroke-width="1"/>
+<text x="684.9" y="46.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="start">Instrumental</text>
+<line x1="783.1" x2="783.1" y1="32" y2="354" stroke="#e4e0d6" stroke-width="1"/>
+<text x="788.1" y="46.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="start">Verse 3</text>
+<line x1="881.3" x2="881.3" y1="32" y2="354" stroke="#e4e0d6" stroke-width="1"/>
+<text x="886.3" y="46.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="start">Final</text>
+<line x1="1065.0" x2="1065.0" y1="32" y2="354" stroke="#e4e0d6" stroke-width="1"/>
+<text x="1070.0" y="46.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="start">Fade</text>
+<line x1="1170.0" x2="1170.0" y1="32" y2="354" stroke="#e4e0d6" stroke-width="1"/>
+<text x="330.0" y="372.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#6a675f" text-anchor="middle">1</text>
+<text x="470.0" y="372.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#6a675f" text-anchor="middle">17</text>
+<text x="610.0" y="372.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#6a675f" text-anchor="middle">33</text>
+<text x="750.0" y="372.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#6a675f" text-anchor="middle">49</text>
+<text x="855.0" y="372.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#6a675f" text-anchor="middle">61</text>
+<text x="925.0" y="372.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#6a675f" text-anchor="middle">69</text>
+<text x="1030.0" y="372.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#6a675f" text-anchor="middle">81</text>
+<text x="1170.0" y="372.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#6a675f" text-anchor="middle">97</text>
+<text x="318.0" y="372.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#6a675f" text-anchor="end">Bar</text>
+<text x="24.0" y="74.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d1c19" text-anchor="start">Drums and percussion</text>
+<text x="318.0" y="74.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c0402c" text-anchor="end">me · MIDI, printed</text>
+<rect x="330.0" y="62" width="827.9" height="13" fill="#c0402c" fill-opacity="1"/>
+<text x="38.0" y="104.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="start">from bar 61: cowbell, tambourine, new conga</text>
+<rect x="859.4" y="97" width="277.3" height="8" fill="#c0402c" fill-opacity="0.55"/>
+<text x="24.0" y="134.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d1c19" text-anchor="start">Bass</text>
+<text x="318.0" y="134.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6a675f" text-anchor="end">Anthony · two takes</text>
+<rect x="365.0" y="122" width="793.7" height="13" fill="#1d1c19" fill-opacity="1"/>
+<text x="24.0" y="164.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d1c19" text-anchor="start">Piano</text>
+<text x="318.0" y="164.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6a675f" text-anchor="end">Anthony · spliced takes</text>
+<rect x="330.0" y="152" width="350.0" height="13" fill="#1d1c19" fill-opacity="1"/>
+<rect x="754.4" y="152" width="385.0" height="13" fill="#1d1c19" fill-opacity="1"/>
+<text x="38.0" y="194.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="start">bridge, re-recorded later</text>
+<text x="318.0" y="194.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6a675f" text-anchor="end">Anthony</text>
+<rect x="665.9" y="187" width="91.0" height="8" fill="#1d1c19" fill-opacity="0.55"/>
+<text x="24.0" y="224.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d1c19" text-anchor="start">Oboe, the sax part</text>
+<text x="318.0" y="224.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6a675f" text-anchor="end">Jacob</text>
+<rect x="679.9" y="212" width="78.0" height="13" fill="#1d1c19" fill-opacity="1"/>
+<rect x="981.9" y="212" width="179.4" height="13" fill="#1d1c19" fill-opacity="1"/>
+<text x="24.0" y="254.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d1c19" text-anchor="start">Vocals, verses 1–2</text>
+<text x="318.0" y="254.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6a675f" text-anchor="end">Jacob, London</text>
+<rect x="400.0" y="242" width="275.6" height="13" fill="#1d1c19" fill-opacity="1"/>
+<text x="24.0" y="284.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d1c19" text-anchor="start">Vocals, verse 3 and final</text>
+<text x="318.0" y="284.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c0402c" text-anchor="end">Anthony (top), me</text>
+<rect x="782.9" y="272" width="142.0" height="6.0" fill="#1d1c19"/>
+<rect x="788.3" y="279.0" width="136.6" height="6.0" fill="#c0402c"/>
+<text x="24.0" y="314.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d1c19" text-anchor="start">Backing hook, left and right</text>
+<text x="318.0" y="314.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c0402c" text-anchor="end">me</text>
+<rect x="492.4" y="302" width="8.2" height="13" fill="#c0402c" fill-opacity="1"/>
+<rect x="632.4" y="302" width="8.2" height="13" fill="#c0402c" fill-opacity="1"/>
+<rect x="881.7" y="302" width="7.7" height="13" fill="#c0402c" fill-opacity="1"/>
+<rect x="926.6" y="302" width="234.4" height="13" fill="#c0402c" fill-opacity="1"/>
+<text x="24.0" y="344.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d1c19" text-anchor="start">Voices in the ending</text>
+<text x="318.0" y="344.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6a675f" text-anchor="end">Anthony, Jacob, London</text>
+<rect x="934.8" y="332" width="97.0" height="13" fill="#1d1c19" fill-opacity="1"/>
+<rect x="1055.4" y="332" width="83.6" height="13" fill="#1d1c19" fill-opacity="1"/>
+<rect x="918.0" y="332" width="7.0" height="13" fill="#1d1c19" fill-opacity="1"/>
+<rect x="24" y="387" width="20" height="9" fill="#c0402c"/>
+<text x="52.0" y="396.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="start">My parts</text>
+<rect x="140" y="387" width="20" height="9" fill="#1d1c19"/>
+<text x="168.0" y="396.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6a675f" text-anchor="start">The others</text>
+</svg>
