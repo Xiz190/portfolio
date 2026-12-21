@@ -2209,6 +2209,8 @@ function stemGainFor(curve, a) {
          12-10: rewritten from the final Recording Day Log (music-lab/Just the Two of Us - Recording Day Log.docx) and Final-recording.als.
          Re-amp was tried and dropped; the user sang verse 3 and the final and made the rough mix. Steel pan is muted in the final, so it is not on this page.
          Piano map: 作品集证据/make_piano_map.py reads nothing live; its clip list was read from the .als on 12-10.
+         12-21: clips from JTTOU-导出/ (drums 61–68 = same audio as the print, corr 0.99; hook A/B width: L/R corr 0.68 vs −0.10), all at −17 LUFS.
+         12-21: cowbell A/B dropped (user: difference too subtle) → drum-group screenshot instead; session overview = two screenshots stitched (JTTOU-导出/).
          12-21: docs/ PDFs built by 作品集证据/make_docs_pdf.py (Day Log = 12-10 docx as is; drum notes = excerpt of the arrangement doc with fixes listed in the script).
          12-20: session photos from the Recording Day Log docx (image6/10/14/16, cropped 16:9); classmates' faces in oboe + first vocal pair: group agreed 12-21.
          12-20: parts table from 改动记录 (counts = notes in our session, not onsets detected in the record; the PDF's 37/165/399 are detections); stereo plot splits the kit per the user's listening note.
@@ -2246,8 +2248,9 @@ function stemGainFor(curve, a) {
           <li><b>From bar 61.</b> A new conga groove enters with the cowbell, on its own track on the right.</li>
           <li><b>Small percussion.</b> Shaker, cowbell, and a tambourine I added for the cover.</li>
         </ul>
-        <p><em class="draft">[Clip: the drums alone, bars 61–68, where the cowbell and the second conga groove come in.]</em></p>
-        <p><em class="draft">[A/B, bars 65–68, drums only: the first cowbell pass (dry) · the rhythm fixed · the final.]</em></p>
+        <div class="clip" data-clip="audio/mu-cover-drums-61-68.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">The drums alone, bars 61–68, as printed for the mix</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:20</span></div>
+        <figure class="mu-fig"><div class="nfig-scroll"><img width="1800" height="1108" src="media/mu-cover-session-drums.jpg" alt="Ableton session, the drum group from bar 57 to bar 70: tracks for the 505 kit, acoustic kit, shaker, three conga tracks, tambourine and cowbell. From bar 61 the shaker, tambourine and cowbell lanes fill with notes and the conga lanes change pattern" loading="lazy"></div>
+          <figcaption><b>The drum group in the session, bars 57–70.</b> At bar 61 the shaker, tambourine and cowbell come in and the congas change pattern; the cowbell plays four strokes on every beat. These MIDI tracks were printed to one stereo track for the mix.</figcaption></figure>
         <details class="more"><summary>Corrections by ear, selected</summary>
           <ul class="lim">
             <li><b>The low conga's groove.</b> Several written versions of the tip, heel and slap strokes sounded worse than the first transcription. I drew one bar myself in the session: a tip on the "and", a heel on the last sixteenth, a slap on the beat, then two open tones. It was copied up to bar 61, with the velocities varied per stroke.</li>
@@ -2286,7 +2289,9 @@ function stemGainFor(curve, a) {
         <div class="clip" data-clip="audio/mu-cover-bridge-b-retake.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">B · Anthony's re-take on the Nord, in the final</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:30</span></div>
         <p class="vz-cap"><b>The bridge, bars 41–52, full band.</b> Only the piano changes. Both clips are matched in loudness.</p>
         <p><b>Backing vocals that stay wide.</b> From bar 69, a hook I sang repeats every four bars, hard left and hard right. The same clip copied to both sides folds into one voice in the centre, so the right side uses my other renditions of the phrase, sung at other bars of the same take and matched within ±1.5 dB. Anthony's handheld microphone also caught my voice from across the room, so stacking his track with mine gives an echo-like double with no processing at all.</p>
-        <p><em class="draft">[A/B, headphones: the same copy on both sides · different renditions on each side.]</em></p>
+        <div class="clip" data-clip="audio/mu-cover-hook-a-same.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">A · One rendition, the same on both sides</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:20</span></div>
+        <div class="clip" data-clip="audio/mu-cover-hook-b-different.mp3"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">B · Different renditions left and right, in the final</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">0:20</span></div>
+        <p class="vz-cap"><b>The backing hook, bars 69–76, backing vocals only.</b> Best on headphones: A sits in the middle, B opens out to both sides. Both clips are matched in loudness.</p>
         <p><b>The session, in the ending.</b> From bar 69 to the fade I placed short moments from the night: talk, humming, lines sung between takes, so the ending carries everyone's voices.</p>
         <p><b>Levels.</b> A first loudness check had the vocals about 11 dB under the band and the bass 12 dB over the drums.</p>
         <ul class="lim">
@@ -2298,7 +2303,8 @@ function stemGainFor(curve, a) {
         </ul>
         <h3 class="mu-h3">Documentation</h3>
         <p>Two documents go with the session. <a href="docs/jttou-drum-percussion-notes.pdf" target="_blank" rel="noopener">Drum &amp; percussion notes</a> (PDF, 7 pages) hold the stereo plot, the track sheet, how each part is built, the version log and each correction by ear. The <a href="docs/jttou-recording-day-log.pdf" target="_blank" rel="noopener">Recording Day Log</a> (PDF, 11 pages) holds the re-amp attempts, every microphone placement, the take sheet, the key to the comp clip names, each timing fix, the levels and peaks, and the decisions made on the day. One mistake it records: late at night the tracks for inputs 15 and 16 were named the wrong way round, so every vocal file carried the wrong microphone's name. We caught it by checking the session against our setup photos and renamed the clips after the real microphone.</p>
-        <p><em class="draft">[Screenshot of the session.]</em></p>`,
+        <figure class="mu-fig"><div class="nfig-scroll"><img width="2000" height="1567" src="media/mu-cover-session-overview.jpg" alt="The whole Ableton session, bars 1 to 97: the printed drum track at the top, then two bass takes, oboe, the piano tracks with their four-bar splices and the muted bridge tries, the comped vocal tracks, the backing hook repeating from bar 69, and the oboe solo at the end" loading="lazy"></div>
+          <figcaption><b>The final session, bars 1–97.</b> From the top: the printed drums, bass, oboe, the spliced piano and the muted bridge tries, the comped vocals, the backing hook from bar 69, and the oboe solo.</figcaption></figure>`,
       /* 12-05 facts: 文书/我的决定-总记录.md §八, ~/Downloads/VIS103D-final/README.md (storyboard, 108 BPM, stems → lights).
          Video: the final version (user 12-05: ~/Downloads/VIS162 Beyond Sound.mp4, exported from my file; a classmate changed little), at 1280×720.
          Credits from the group's slides (~/Downloads/MP3 VISUALIZER (1).pdf): concept sketches and both base models by Mae McCallum. */
