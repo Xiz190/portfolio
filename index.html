@@ -157,14 +157,19 @@ figure.worn img{aspect-ratio:4/5; object-fit:cover; object-position:50% 35%}
 .mu-song span{display:block; margin-top:12px; font-size:14px; color:var(--muted); max-width:34ch}
 .mu-song i{display:block; width:42px; height:3px; background:var(--mu-accent); margin-bottom:16px; border-radius:2px}
 /* 12-05: the three cards share rows (line, title, text, link), so a title that wraps to two lines doesn't push its card down */
-a.mu-song{text-decoration:none; margin:-14px; padding:14px; border-radius:4px; transition:background .2s}
+.mu-song.open{margin:-14px; padding:14px; border-radius:4px; transition:background .2s; cursor:pointer}
+.mu-song b a, .mu-song a.mu-go{color:inherit; text-decoration:none} .mu-song a.mu-go{color:var(--mu-accent)}
 .mu-song{display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0; align-content:start}
 .mu-song b{align-self:start} .mu-song .mu-go{align-self:end}
 .mu-song .mu-go{display:block; margin-top:16px; font-style:normal; font-size:13px; color:var(--mu-accent)}
 .mu-song.soon .mu-go{color:var(--muted)}
-.mu-strip{display:block; font:400 12px var(--mono); color:var(--muted); border:1px dashed rgba(0,0,0,.18); border-radius:3px; padding:10px 12px; margin-bottom:16px; font-style:normal}
-@media (hover:hover){ a.mu-song:hover{background:rgba(0,0,0,.035)} a.mu-song:hover b{text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px} }
-a.mu-song:focus-visible{outline:2px solid var(--mu-accent); outline-offset:2px}
+.mu-strip{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; width:min(300px,100%); margin-bottom:16px; cursor:default}
+.ms-btn{flex:0 0 auto; width:30px; height:30px; padding:0; border-radius:50%; border:1px solid var(--rule); background:none; font-size:10px; color:var(--ink); cursor:pointer; transition:border-color .2s, color .2s}
+.ms-btn:hover{border-color:var(--muted)} .mu-strip.on .ms-btn{border-color:var(--mu-accent); color:var(--mu-accent)}
+.ms-wave{flex:1 1 200px; min-width:0; height:28px; cursor:pointer}
+.ms-l{flex-basis:100%; font-size:12px; color:var(--muted)}
+@media (hover:hover){ .mu-song.open:hover{background:rgba(0,0,0,.035)} .mu-song.open:hover b{text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px} }
+.mu-song a:focus-visible, .ms-btn:focus-visible{outline:2px solid var(--mu-accent); outline-offset:2px}
 .cover.split .frame{cursor:default} .cover.split .under h2 a{color:inherit; text-decoration:none} .cover.split .under a.go{text-decoration:none}
 @media (hover:hover){ .cover.split:hover h2{text-decoration:none} .cover.split:hover .under .go{color:var(--muted)} .cover.split .under h2 a:hover{text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px} .cover.split .under .go:hover{color:var(--ink)} }
 @media (max-width:560px){
@@ -1761,8 +1766,10 @@ const PROJECTS = {
           <div class="chap">
             <h3 class="ch">II. Record</h3>
             <div class="chmeta">Final · built Dec 2026 · pop-up Dec 7</div>
-            <p class="chlead">Listen for two or three minutes. While you listen, a pen draws your heartbeat; when the music ends, it adds the four voices you heard, and you take the card home.</p>
-            <p class="chnote"><b>Solid or dashed.</b> A solid heart line is a heartbeat that was read. If the sensor loses it while the song goes on (a finger moves or lifts), the line turns to dashes on the listener's own starting rate. Nothing is guessed: a gap is drawn as a gap.</p>
+            <div class="chlead-wrap">
+              <p class="chlead">Listen for two or three minutes. While you listen, a pen draws your heartbeat; when the music ends, it adds the four voices you heard, and you take the card home.</p>
+              <p class="chnote"><b>Solid or dashed.</b> A solid heart line is a heartbeat that was read. If the sensor loses it while the song goes on (a finger moves or lifts), the line turns to dashes on the listener's own starting rate. Nothing is guessed: a gap is drawn as a gap.</p>
+            </div>   <!-- 12-21: lead + note share one row, so both columns keep eight rows and line up -->
             <div class="chvid">${slot('II. Record, the film', 'Coming: the real machine drawing a card.', 'keep')}</div>
             <p class="chcap"><em class="draft">[Caption: where and when it was filmed.]</em></p>
             <div class="live3d" title="Open the set-up in 3D"><iframe src="https://xiz190.github.io/sound-states/call-and-response/record.html?embed=1&amp;bg=fbfaf7" title="3D model of the pop-up set-up: the plotter drawing a card in front of the hand-drawn box, the hat on its stand above, the laptop and the heart base to the right" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
@@ -2606,18 +2613,21 @@ const COVER = {
     one: 'Two dashboards that track AI-music tools and creative-tech policy, with a short note on what each change means for creators.' },
   mu: { split: true,   // 12-05 user: each card opens its own song; the cover itself is not one big link
     media: () => {
-      /* 12-05 plan: a playable sound strip per card, drawn from the real clip (LY = 173A class project, GF = my humming,
-         visor = the score's first 15 s, cover = our recording once it exists). Placeholder until all the pieces are done. */
-      const strip = clip => `<span class="mu-strip draft">▶ sound strip · ${clip}</span>`;
-      const CLIP = { ly: 'MUS 173A class project', gf: 'my humming', cover: 'our recording, after Dec 10', visor: "the score's first 15 s" };
+      /* 12-05 plan, made 12-21: a playable sound strip per card, from the real audio (LY = 173A class project, GF = my humming,
+         cover = the rough mix's opening 20 s (user 12-21), visor = the score's first 15 s). Excerpts loudness-matched to −16.5 LUFS;
+         the waveform (96 RMS bars) is computed from each excerpt and fills with colour as it plays. */
+      const PEAKS = {ly: '0.49,0.77,0.74,0.55,0.25,0.61,0.36,0.26,0.26,0.24,0.31,0.59,0.78,0.63,0.48,0.4,0.61,0.66,0.65,0.49,0.47,0.55,0.27,0.47,0.6,0.29,0.61,0.63,0.39,0.29,0.61,0.56,0.55,0.41,0.52,0.54,0.57,0.59,0.63,0.49,0.35,0.61,0.47,0.5,0.57,0.52,0.44,0.51,0.48,0.39,0.57,0.59,0.34,0.21,0.3,0.58,0.69,0.64,0.52,0.38,0.25,0.61,1.0,0.45,0.58,0.63,0.34,0.43,0.3,0.22,0.72,0.86,0.55,0.31,0.41,0.61,0.98,0.41,0.57,0.63,0.31,0.41,0.24,0.51,0.83,0.64,0.69,0.4,0.44,0.68,0.89,0.27,0.38,0.48,0.17,0.08', gf: '0.01,0.1,0.2,0.34,0.59,0.96,0.53,0.62,0.67,0.68,0.26,0.47,0.7,0.94,0.39,0.2,0.07,0.38,0.35,0.15,0.45,0.58,0.39,0.7,0.19,0.33,0.99,0.73,0.23,0.1,0.04,1.0,0.95,0.52,0.59,0.6,0.48,0.4,0.23,0.6,0.52,0.59,0.58,0.45,0.07,0.07,0.29,0.3,0.46,0.48,0.41,0.25,0.14,0.83,0.46,0.23,0.06,0.04,0.6,0.51,0.93,1.0,0.67,0.59,0.56,0.21,0.56,0.92,0.93,0.35,0.38,0.32,0.35,0.35,0.46,0.56,0.7,0.51,0.41,0.43,0.56,0.68,0.37,0.22,0.2,0.15,0.14,0.07,0.08,0.06,0.32,0.22,0.08,0.09,0.04,0.0', cover: '0.1,0.11,0.13,0.11,0.09,0.24,0.26,0.08,0.05,0.06,0.05,0.06,0.25,0.11,0.12,0.1,0.08,0.2,0.24,0.09,0.06,0.12,0.11,0.09,0.25,0.12,0.16,0.14,0.12,0.22,0.25,0.09,0.08,0.09,0.09,0.08,0.26,0.11,0.09,0.05,0.05,0.2,0.23,0.08,0.04,0.03,0.05,0.04,0.47,0.48,0.25,0.21,0.19,0.24,0.46,0.22,0.16,0.42,0.39,0.35,0.84,1.0,0.61,0.53,0.45,0.4,0.64,0.53,0.44,0.96,0.94,0.86,0.45,0.43,0.21,0.17,0.16,0.26,0.42,0.31,0.24,0.39,0.38,0.32,0.46,0.33,0.26,0.21,0.19,0.27,0.29,0.18,0.15,0.11,0.03,0.02', visor: '0.21,0.35,0.26,0.3,0.28,0.23,0.2,0.14,0.1,0.1,0.09,0.08,0.18,0.23,0.16,0.32,0.26,0.28,0.37,0.36,0.33,0.31,0.33,0.28,0.22,0.21,0.16,0.09,0.06,0.12,0.11,0.1,0.06,0.07,0.04,0.01,0.1,0.24,0.28,0.19,0.25,0.19,0.16,0.22,0.21,0.16,0.25,0.25,0.14,0.2,0.18,0.12,0.15,0.23,0.21,0.12,0.11,0.07,0.11,0.08,0.1,0.1,0.12,0.09,0.11,0.09,0.1,0.12,0.12,0.14,0.53,0.72,0.64,0.12,0.68,0.55,0.54,0.39,0.6,0.41,0.45,0.41,0.54,0.76,0.96,0.61,0.44,0.87,0.83,0.63,0.71,1.0,0.45,0.08,0.22,0.11'};
+      const CLIP = { ly: ['audio/home-ly.mp3', 'The class prototype, first 20 s'], gf: ['audio/home-gf.mp3', 'My humming, the first sketch'],
+                     cover: ['audio/home-cover.mp3', 'Rough mix, the opening'], visor: ['audio/home-visor.mp3', 'The score, first 15 s'] };
+      const strip = k => `<div class="mu-strip" data-src="${CLIP[k][0]}" data-peaks="${PEAKS[k]}"><button type="button" class="ms-btn" aria-pressed="false" aria-label="Play: ${CLIP[k][1]}">▶</button><canvas class="ms-wave" width="600" height="56" aria-hidden="true"></canvas><span class="ms-l">${CLIP[k][1]}</span></div>`;
       const card = (k, name, kind, text) => { const open = secsOf('mu').some(([x]) => x === k);
-        const inner = `${strip(CLIP[k])}<i></i><b>${name}</b><span>${text}</span><em class="mu-go">${open ? kind + ' →' : 'Recording December 2026'}</em>`;
-        return open ? `<a class="mu-song" href="#mu-${k}">${inner}</a>` : `<div class="mu-song soon">${inner}</div>`; };
+        return open ? `<div class="mu-song open" data-href="#mu-${k}">${strip(k)}<i></i><b><a href="#mu-${k}">${name}</a></b><span>${text}</span><a class="mu-go" href="#mu-${k}">${kind} →</a></div>`
+                    : `<div class="mu-song soon">${strip(k)}<i></i><b>${name}</b><span>${text}</span><em class="mu-go">Recording December 2026</em></div>`; };
       return `
       <div class="frame f-mu">
         <div class="mu-type">
           <span class="k">In production · 2026–27</span>
-          ${card('ly', 'Electronic song', 'Songwriting', 'Original, sung in English. My melody, lyrics and vocals; the AI-drafted arrangement rebuilt in Ableton.')}
+          ${card('ly', 'Losing You', 'Songwriting', 'Original, sung in English. My melody, lyrics and vocals; the AI-drafted arrangement rebuilt in Ableton.')}
           ${card('gf', 'Where the Night Lingers', 'Production', 'Original, in a traditional Chinese style. My melody; AI-drafted parts rebuilt as my own in Logic Pro.')}
           ${card('cover', 'Studio cover', 'Studio recording', 'Recorded with a band. Drums and percussion programmed by ear, vocals, and the rough mix.')}
           ${card('visor', 'Score for an animation', 'Music for picture', 'A group project: a short animation. My score drives the light in the scene, stem by stem.')}
@@ -2654,6 +2664,7 @@ function home() {
     ${['ss', 'mu', 'rd'].filter(id => PROJECTS[id].teaser).map(id => { const p = PROJECTS[id], first = secsOf(id)[0];
       const name = first ? `<a href="#${id}-${first[0]}">${p.title}</a>` : p.title;
       return `<p class="also"><span>In progress</span><b>${name}</b> ${COVER[id].one} 2026–27.</p>`; }).join('')}`;
+  wireStrips(app);
   app.querySelectorAll('.cover').forEach(a => {
     a.addEventListener('pointerenter', () => hoverCue(a.dataset.cue));
     a.addEventListener('dragstart', e => e.preventDefault());
@@ -2715,8 +2726,12 @@ function pairTimelines(root) {
     items.forEach((li, i) => {
       li.classList.remove('wide'); li.style.order = '';
       for (const k of ['m', 't']) if (wait[k] !== null && i - wait[k] > 3) { single(wait[k]); wait[k] = null; }
-      if (li.querySelector(':scope > .full')) { single(i); return; }
+      if (li.querySelector(':scope > .full')) {   // 12-21: a wide step is a wall — nothing waiting before it may pair across it, or the dates run backwards
+        for (const k of ['m', 't']) if (wait[k] !== null) { single(wait[k]); wait[k] = null; }
+        single(i); return;
+      }
       const k = kind(li);
+      for (const o of ['m', 't']) if (o !== k && wait[o] !== null) { single(wait[o]); wait[o] = null; }   // 12-21: no pair may jump a step of the other kind, so dates never run backwards
       if (wait[k] === null) wait[k] = i; else { rows.push({ at: wait[k], li: [items[wait[k]], li] }); wait[k] = null; }
     });
     for (const k of ['m', 't']) if (wait[k] !== null) single(wait[k]);
@@ -2731,6 +2746,35 @@ function wireAllDetails(root) {
   const sync = () => { const on = all.every(d => d.open); btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'Close all details' : 'Open all details'; };
   btn.addEventListener('click', () => { const open = !all.every(d => d.open); all.forEach(d => d.open = open); sync(); });
   all.forEach(d => d.addEventListener('toggle', sync));
+}
+/* 12-21: home music cards. Each card has a short excerpt; its waveform fills with colour as it plays, a click on it jumps there.
+   A click anywhere else on the card opens the piece. Shares clipNow with the music pages, so one sound plays at a time. */
+function wireStrips(root) {
+  root.querySelectorAll('.mu-song.open').forEach(c => c.addEventListener('click', e => { if (!e.target.closest('.mu-strip, a')) location.hash = c.dataset.href; }));
+  const css = getComputedStyle(document.body), ACC = css.getPropertyValue('--mu-accent').trim() || '#c0402c', REST = '#cfc9bc';
+  root.querySelectorAll('.mu-strip[data-src]').forEach(st => {
+    const cv = st.querySelector('canvas'), g = cv.getContext('2d'), pk = st.dataset.peaks.split(',').map(Number), btn = st.querySelector('.ms-btn');
+    const W = cv.width, H = cv.height, n = pk.length, bw = W / n;
+    const draw = f => { g.clearRect(0, 0, W, H); pk.forEach((v, i) => { const h = Math.max(3, v * (H - 4)); g.fillStyle = (i + .5) / n <= f ? ACC : REST; g.fillRect(i * bw + 1.5, (H - h) / 2, bw - 3, h); }); };
+    draw(0);
+    let a = null;
+    const ensure = () => {
+      if (a) return a;
+      a = new Audio(st.dataset.src);
+      const loop = () => { draw(a.currentTime / (a.duration || 1)); if (!a.paused) requestAnimationFrame(loop); };
+      a.addEventListener('play', () => { btn.textContent = '❚❚'; btn.setAttribute('aria-pressed', 'true'); st.classList.add('on'); if (!soundOn) setSound(true); loop(); });
+      a.addEventListener('pause', () => { btn.textContent = '▶'; btn.setAttribute('aria-pressed', 'false'); st.classList.remove('on'); });
+      a.addEventListener('ended', () => { a.currentTime = 0; draw(0); });
+      return a;
+    };
+    const play = () => { const x = ensure(); if (clipNow && clipNow !== x) clipNow.pause(); clipNow = x; x.play().catch(() => {}); };
+    btn.addEventListener('click', () => { const x = ensure(); if (x.paused) play(); else x.pause(); });
+    cv.addEventListener('click', e => {
+      const x = ensure(), r = cv.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      const go = () => { x.currentTime = f * (x.duration || 0); draw(f); play(); };
+      if (x.readyState >= 1) go(); else x.addEventListener('loadedmetadata', go, { once: true });
+    });
+  });
 }
 /* 12-01 music clips: one plays at a time, and leaving the music page stops it */
 let clipNow = null;
