@@ -270,6 +270,24 @@ body.w-ss .lim{max-width:none} body.w-ss .flow{display:flex; align-items:stretch
 .ss-saw{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start; margin-top:6px} .ss-saw .lim{margin-top:0} .ss-saw .lim li:first-child{margin-top:0}
 @media (max-width:760px){ .ss-pairv, .ss-saw{grid-template-columns:minmax(0,1fr); gap:20px} }
 .ss-film{position:relative} .ss-film .filmvid{margin-bottom:6px}
+.ss-real{margin:18px 0 0} .ss-real img{width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; display:block; border-radius:4px; border:1px solid var(--w-rule)} .ss-real figcaption{font-size:13px; margin-top:6px} .ss-real b{font-weight:500; color:var(--w-ink)}
+body.w-ss .ptl .media > img, body.w-ss .ptl .media > video{display:block; width:100%!important; max-width:none!important; height:320px!important; aspect-ratio:auto!important; object-fit:contain; background:#efede8; border:1px solid var(--w-rule); border-radius:4px; margin:0!important}
+body.w-ss .ptl .media > .ibi{height:320px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center}
+body.w-ss .ptl li{align-content:start}
+.ss-hero{display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr); gap:clamp(28px,3.5vw,52px); align-items:center; margin:6px 0 0}
+.ss-hero .ss-film .filmvid{margin:0}
+.ss-hero h2{font:500 clamp(40px,4.3vw,62px)/1 var(--display); letter-spacing:-.035em; margin:0 0 22px}
+.ss-tag{font:400 clamp(19px,1.7vw,23px)/1.35 var(--display); color:var(--w-ink); margin:0 0 16px!important; max-width:none!important}
+.ss-hero-p{font-size:15px; line-height:1.55; color:var(--w-muted); margin:0 0 26px!important}
+.ss-filmbtn{display:inline-flex; align-items:center; gap:16px; background:var(--w-ink); color:#fbfaf7; border:0; border-radius:6px; padding:15px 22px; font:500 16px/1 var(--sans); cursor:pointer}
+.ss-filmbtn .d{padding-left:16px; border-left:1px solid rgba(251,250,247,.35); font-weight:400; font-variant-numeric:tabular-nums}
+.ss-filmbtn:hover{background:#000}
+.ss-hero-m{font-size:12.5px; color:var(--w-muted); margin:12px 0 0!important}
+.ss-chapters{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin:26px 0 8px; padding-top:14px; border-top:1px solid var(--w-rule)}
+.ss-chapters button{background:none; border:0; padding:4px 0; text-align:left; font:400 15px/1.3 var(--sans); color:var(--w-ink); cursor:pointer}
+.ss-chapters .t{color:var(--mu-accent); margin-right:8px; font-variant-numeric:tabular-nums}
+.ss-chapters button.on, .ss-chapters button:hover{text-decoration:underline; text-decoration-color:var(--mu-accent); text-underline-offset:6px; text-decoration-thickness:1.5px}
+@media (max-width:860px){ .ss-hero{grid-template-columns:minmax(0,1fr)} .ss-hero .ss-film{order:-1} .ss-chapters{grid-template-columns:repeat(3,minmax(0,1fr))} }
 .ss-play{position:absolute; left:4.5%; bottom:13%; border:1px solid var(--w-ink); background:rgba(251,250,247,.92); color:var(--w-ink); font:500 15px/1 var(--sans); padding:11px 16px; border-radius:999px; cursor:pointer} .ss-play span{font-weight:400; color:var(--w-muted); margin-left:8px; font-size:13px} .ss-play:hover{background:#fff}
 .ss-film.playing .ss-play{display:none}
 .ss-routeline{margin:26px 0 0; padding:12px 0; border-top:1px solid var(--w-rule); border-bottom:1px solid var(--w-rule); font-size:15px} .ss-routeline b{font-weight:500; margin-right:10px} .ss-routeline a{color:var(--w-ink); text-underline-offset:3px} .ss-routeline small{color:var(--w-muted); font-size:12px}
@@ -720,7 +738,7 @@ body.w-ss .foot .mailtxt, body.w-rd .foot .mailtxt, body.w-mu .foot .mailtxt{col
 /* the player is a 16:9 film plus a 55px control bar at every width, so the box is sized as exactly that (a fixed ratio clipped the buttons on narrow screens) */
 .filmbox{position:relative; width:100%; height:0; padding-bottom:calc(56.25% + 56px); border:1px solid var(--w-rule); border-radius:6px; overflow:hidden; margin:14px 0 6px; background:#ecebe7}
 .filmbox iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
-.filmvid{display:block; width:100%; aspect-ratio:16/9; border:1px solid var(--w-rule); border-radius:6px; margin:14px 0 6px; background:#ecebe7}
+.filmvid{display:block; width:100%; height:auto; aspect-ratio:16/9; border:1px solid var(--w-rule); border-radius:6px; margin:14px 0 6px; background:#ecebe7}   /* 12-23: height:auto, or the height attribute (720) wins and the box letterboxes */
 
 .two-radars{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px; margin-top:26px}
 .rr{border-top:2px solid; padding-top:14px} .rr.cr{border-color:#b4441f} .rr.pr{border-color:#1f5e7e}
@@ -1327,13 +1345,13 @@ function portraits() {
       <div><div class="pt-k">Seven tracks · original mix, drawn once</div>
         <div class="pt-seven">${SEVEN.map(([n, b]) => `<div class="pt"><div class="ptc" data-play="${n}" role="button" tabindex="0" aria-pressed="false" aria-label="Play 12 seconds of ${n}"><canvas width="440" height="440" data-track="${n}" data-col="${PORTRAIT_BOARD[b][1]}"></canvas>${HAND}${PLAY}</div><b>${n}</b><small>${PORTRAIT_BOARD[b][0]}</small></div>`).join('')}</div></div>
     </div>
-    <details class="more"><summary>Method</summary><p class="nfig-foot"><b>Seven tracks</b> each track's original mix decoded in the browser (Web Audio), 64 time slices × 24 log-spaced bands (40 Hz–12 kHz), 4096-point Hann FFT, per-track normalisation; a 12-second excerpt plays on click.<br><b>One song, two states</b> (the pair under Experience) Bossa Afternoon's four real stems rendered offline twice with the website's own layer curves and stem low-pass, then analysed with one shared normalisation so brightness is comparable. Openness 100 is the matched start for a racing heart, 45 the calm landing; both are set, not measured from a person. The layers leaving do most of the work; the low-pass only helps. Audio: the four stems, 35–50 s (six bars at 95 BPM) on loop, mixed live with the table's gains.</p></details>
+    <details class="more"><summary>Method</summary><p class="nfig-foot"><b>Seven tracks</b> each track's original mix decoded in the browser (Web Audio), 64 time slices × 24 log-spaced bands (40 Hz–12 kHz), 4096-point Hann FFT, per-track normalisation; a 12-second excerpt plays on click.<br><b>One song, two mixes</b> (the pair under Experience) Bossa Afternoon's four real stems rendered offline twice with the website's own layer curves and stem low-pass, then analysed with one shared normalisation so brightness is comparable. Openness 100 is the matched start for a racing heart, 45 the calm landing; both are set, not measured from a person. The layers leaving do most of the work; the low-pass only helps. Audio: the four stems, 35–50 s (six bars at 95 BPM) on loop, mixed live with the table's gains.</p></details>
   </section>`;
 }
 /* Experience, first screen: one song heard in two states, plus a 20-second run from one to the other */
 function demoPair() {
-  return `<section class="nfig dk demo" aria-label="One song, two states">
-    <div class="demo-head"><h3>One song, two states</h3><div class="demo-start"><p class="demo-what">Listen for the <b>drums stepping back</b> while the <b>Rhodes stays</b>.</p><button type="button" class="mx-play demo-go" aria-pressed="false">▶ Hear it settle · 20 s</button></div></div>
+  return `<section class="nfig dk demo" aria-label="One song, two mixes">
+    <div class="demo-head"><h3>One song, two mixes</h3><div class="demo-start"><p class="demo-what">Listen for the <b>drums stepping back</b> while the <b>Rhodes stays</b>.</p><button type="button" class="mx-play demo-go" aria-pressed="false">▶ Hear it settle · 20 s</button></div></div>
     <div class="pt-grid demo-grid">
       ${[['aroused', 'Matched start'], ['calm', 'Calm landing']].map(([k, l]) => `<div class="pt big"><div class="ptc" data-state="${k}" role="button" tabindex="0" aria-pressed="false" aria-label="Hear Bossa Afternoon: ${l.toLowerCase()}"><canvas width="600" height="600" data-state="${k}" data-col="${PORTRAIT_BOARD.relax[1]}"></canvas>${HAND}${PLAY}</div><b>${l}</b></div>`).join('')}
       <div class="demo-side">
@@ -1418,6 +1436,7 @@ const loadBuf = url => bufCache[url] ??= fetch(url).then(r => { if (!r.ok) throw
 async function stemSet(files, { loop = null, offset = 0, length = 0, gains = null } = {}) {
   const bufs = await Promise.all(files.map(loadBuf));
   if (playing) playing.stop();
+  quietVideos();   // 12-23: an excerpt stops any film that is sounding
   const t = ac.currentTime + .05, out = ac.createGain(), lp = ac.createBiquadFilter(), g = [];
   lp.type = 'lowpass'; lp.frequency.value = 18000; lp.connect(out); out.connect(ac.destination);
   out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(1, t + .3);
@@ -1855,17 +1874,25 @@ const PROJECTS = {
     body: {
       /* 12-22 (user): split by what a reader wants to do. Before: index-before-ss-paged-2026-12-22.html */
       overview: () => `
-        <h2>Pick a state. Hear the music rearrange itself.</h2>
-        <p class="lead"><span class="tbc">Sound States is music on the web that rearranges itself: you choose the state, and your heart rate tunes how the song is arranged inside it. Call and Response takes it off the screen: a hand at your ear answers the music, and a pen draws your visit as a card.</span></p>
-        <!-- 12-22: the film (Downloads/Sound-States-Claude-1080p.mp4, 720p copy). Sources and cuts: 素材/sound-states-数据 + Downloads/Sound-States-分镜-2026-12-22.md -->
-        <div class="ss-film"><video class="filmvid" controls playsinline preload="metadata" poster="media/ss-film-poster.jpg" src="media/ss-film.mp4" width="1280" height="720" aria-label="Sound States, Call and Response: a 44-second film, with sound"></video>
-          <button type="button" class="ss-play" data-ssplay>▷ Play film <span>0:44 · sound on</span></button></div>
-        <figcaption><b>Call and Response, in 44 seconds.</b> Two listeners at the pop-up, then the three steps: the heart is read, the hand answers (first at my own ear, at the midterm), the pen records. Then how to read a card, one average heart rate drawn in two states, the six cards, and two on paper. Every screen in it is the web app itself, filmed at the pop-up (Dec 7) or beside the machine the next day.</figcaption>
-        <ol class="ss-3">
-          <li><b>Listen.</b> A fingertip on a sensor; the web app turns the song's four voices up or down with your heart.</li>
-          <li><b>Answer.</b> A hand on a hat, at your ear: four fingers follow the song's four voices.</li>
-          <li><b>Record.</b> A pen draws your heartbeat as you listen, then one ring for each voice. You keep the card.</li>
-        </ol>
+        <!-- 12-23 (user's mock): a two-column first screen. The film is Downloads/Sound-States-Final-1080p.mp4 (44 s, the user's edit), 720p copy.
+             Chapter times from its cuts: Listen 7.1 s, Answer 10.5, the mix 16.0, Record 22.0, paper cards 39.8 -->
+        <div class="ss-hero">
+          <div class="ss-hero-t">
+            <h2>Sound States</h2>
+            <p class="ss-tag">You choose a state.<br>Your pulse shapes the mix.</p>
+            <p class="ss-hero-p">In <i>Call and Response</i>, mechanical fingers move with the music, and a pen draws your heartbeat on a card you can take home.</p>
+            <button type="button" class="ss-filmbtn" data-ssplay aria-pressed="false"><span class="l">Play film</span><span class="d">0:44</span></button>
+            <p class="ss-hero-m">Sound on · a wearable prototype (Nov) to a live installation (Dec 2026)</p>
+          </div>
+          <div class="ss-film"><video class="filmvid" controls playsinline preload="metadata" poster="media/ss-film-poster.jpg" src="media/ss-film.mp4" width="1280" height="720" aria-label="Sound States, Call and Response: a 44-second film, with sound"></video></div>
+        </div>
+        <div class="ss-chapters" role="group" aria-label="Jump to a moment in the film">
+          <button type="button" data-t="7.1"><span class="t">0:07</span>Listen</button>
+          <button type="button" data-t="10.5"><span class="t">0:10</span>Answer</button>
+          <button type="button" data-t="16.0"><span class="t">0:16</span>The mix</button>
+          <button type="button" data-t="22.0"><span class="t">0:22</span>Record</button>
+          <button type="button" data-t="39.8"><span class="t">0:40</span>Paper cards</button>
+        </div>
         <!-- 12-22 review: the music design is the strongest proof; hear it right under the film -->
         ${demoPair()}
         <p class="ss-routeline"><b>Suggested route</b> <a href="#ss-watch">Watch</a> <small>2 min</small> → <a href="#ss-try">Try it</a> <small>2 min</small> → <a href="#ss-popup">At the pop-up</a> <small>2 min</small> → <a href="#ss-how">How it works</a> <small>3 min</small></p>
@@ -1885,24 +1912,24 @@ const PROJECTS = {
             <figcaption><b>One shot, cut in two.</b> The hat on its stand, Dec 8: the hand on the left, and on the right the web app's finger bars on the laptop in the same frame. With the room's sound.</figcaption></div>
           <div class="ss-step"><h3 class="ch">3. Record</h3>
             <p>A pen writes the visit down. One turn of the card is the whole song: the heart line goes round while you listen, and when the music ends the pen adds one ring for each voice.</p>
-            <video class="filmvid wide" controls playsinline muted preload="metadata" poster="media/ss-step-record.jpg" src="media/ss-step-record.mp4" width="1440" height="540" aria-label="The plotter's pen and the web app's card, cut from the same frame"></video>
-            <figcaption><b>One frame, cut in two.</b> Pen and screen, filmed together on Dec 8 while the plotter replayed a heartbeat recorded at the pop-up (Dec 7, 7:48 pm). 2× speed.</figcaption></div>
+            <video class="filmvid wide" controls playsinline preload="metadata" poster="media/ss-step-record.jpg" src="media/ss-step-record.mp4" width="1440" height="540" aria-label="The plotter's pen and the web app's card, cut from the same frame"></video>
+            <figcaption><b>One frame, cut in two.</b> Pen and screen, filmed together on Dec 8 while the plotter replayed a heartbeat recorded at the pop-up (Dec 7, 7:48 pm). 2× speed, with the room's sound.</figcaption></div>
         </div>
         <details class="more"><summary>More footage: the midterm film, the plotter from above, the hat up close</summary>
           <!-- 12-22 polish: the portrait midterm film and the landscape plotter clip share one row at the same height (columns in proportion to their shapes) -->
           <div class="ss-pairv">
             <figure><video controls playsinline preload="metadata" poster="media/ss-midterm.jpg" src="media/ss-midterm.mp4" width="720" height="1194" aria-label="I. Answer at the midterm critique, Nov 18, 2026: the film, with sound"></video>
               <figcaption><b>I. Answer at the midterm critique, Nov 18.</b> The heart sensor is still held in the other hand. With sound.</figcaption></figure>
-            <figure><video controls playsinline muted preload="metadata" poster="media/ss-plotter-top.jpg" src="media/ss-plotter-top.mp4" width="1280" height="720" aria-label="The plotter drawing a card, seen from above"></video>
+            <figure><video controls playsinline preload="metadata" poster="media/ss-plotter-top.jpg" src="media/ss-plotter-top.mp4" width="1280" height="720" aria-label="The plotter drawing a card, seen from above"></video>
               <figcaption><b>II. Record, the plotter from above, Dec 8.</b> Replaying a heartbeat recorded at the pop-up.</figcaption></figure>
           </div>
         <!-- 12-22: the hat itself, filmed Nov 18 (midterm day): Downloads/IMG_6306 (12–22 s), IMG_6308 (80–90 s), IMG_6364 (0–10 s), 4:5 crops -->
         <div class="ss-three">
-          <figure><video controls playsinline muted loop preload="metadata" poster="media/ss-hat-boards.jpg" src="media/ss-hat-boards.mp4" width="640" height="800" aria-label="The boards and wiring on the brim of the hat"></video>
+          <figure><video controls playsinline preload="metadata" poster="media/ss-hat-boards.jpg" src="media/ss-hat-boards.mp4" width="640" height="800" aria-label="The boards and wiring on the brim of the hat"></video>
             <figcaption><b>On the brim.</b> The ESP32 and the servo driver ride on the cap, powered by a battery pack: no cable to a computer.</figcaption></figure>
-          <figure><video controls playsinline muted loop preload="metadata" poster="media/ss-hat-fingers.jpg" src="media/ss-hat-fingers.mp4" width="640" height="800" aria-label="The hand on the hat curling its fingers"></video>
+          <figure><video controls playsinline preload="metadata" poster="media/ss-hat-fingers.jpg" src="media/ss-hat-fingers.mp4" width="640" height="800" aria-label="The hand on the hat curling its fingers"></video>
             <figcaption><b>Five servos, five lines.</b> Each servo winds in fishing line to curl its finger; a rubber band springs it back.</figcaption></figure>
-          <figure><video controls playsinline muted loop preload="metadata" poster="media/ss-hat-screen.jpg" src="media/ss-hat-screen.mp4" width="640" height="800" aria-label="The fingers moving in front of the web app"></video>
+          <figure><video controls playsinline preload="metadata" poster="media/ss-hat-screen.jpg" src="media/ss-hat-screen.mp4" width="640" height="800" aria-label="The fingers moving in front of the web app"></video>
             <figcaption><b>In front of the page.</b> The web app plays Relax, Bossa Afternoon behind the hand; each finger follows the bar of its voice.</figcaption></figure>
         </div>
         <figcaption>Filmed on Nov 18, the day of the midterm critique, before the plotter existed.</figcaption>
@@ -1910,7 +1937,7 @@ const PROJECTS = {
       try: () => `
         <h2>Try it yourself</h2>
         <p class="lead">Everything on this page plays in the browser. Sound on.</p>
-        <p class="ss-do"><span class="ss-verb">Listen</span>Press play, then click either circle to jump between the two states at the same moment in the song.</p>
+        <p class="ss-do"><span class="ss-verb">Listen</span>Press play, then click either circle to jump between the two mixes at the same moment in the song.</p>
         ${demoPair()}
         <p class="demo-link"><a class="deep" href="https://xiz190.github.io/sound-states/" target="_blank" rel="noopener">Try the full site in your browser ↗</a></p>
         <p class="ss-do"><span class="ss-verb">Drag</span>Drag across the chart to set how open the music is; the layers come and go as you move.</p>
@@ -1923,11 +1950,13 @@ const PROJECTS = {
             <div class="live3d" id="ssMount" title="See how the hat works"><div class="loading">Loading the hat…</div></div>
             <a class="deep" href="https://xiz190.github.io/sound-states/call-and-response/hat.html" target="_blank" rel="noopener">Play the hat in 3D ↗</a>
             <p class="chnote">3D model of the midterm piece. Open it to hear the song and watch the hand follow: choose the state, how the hand moves and the heart, then click the hand or the finger to see the parts.</p>
+            <figure class="ss-real"><img src="media/ss-real-hat.jpg" width="1280" height="720" alt="The real hat: the printed hand hanging from the brim of a black cap" loading="lazy"><figcaption><b>The real one</b> · the hat before the midterm, Nov 18</figcaption></figure>
           </div>
           <div class="chap"><h3 class="ch">II. Record, the set-up</h3>
             <div class="live3d" title="Open the set-up in 3D"><iframe src="https://xiz190.github.io/sound-states/call-and-response/record.html?embed=1&amp;bg=fbfaf7" title="3D model of the pop-up set-up: the plotter drawing a card in front of the hand-drawn box, the hat on its stand above, the laptop and the heart base to the right" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
             <a class="deep" href="https://xiz190.github.io/sound-states/call-and-response/record.html" target="_blank" rel="noopener">Take the set-up apart in 3D ↗</a>
             <p class="chnote">3D model of the pop-up, rebuilt from the real machine. The plotter draws a visitor's card while the laptop screen shows the same card growing; take it apart to see the wiring inside the box, or click a part to see what it does.</p>
+            <figure class="ss-real"><img src="media/ss-real-setup.jpg" width="1280" height="720" alt="The real set-up: the hat on its stand above the drawn box, the plotter in front, the laptop and heart sensor to the right" loading="lazy"><figcaption><b>The real one</b> · the set-up, Dec 8</figcaption></figure>
           </div>
         </div>`,
       how: () => `
@@ -2013,7 +2042,7 @@ function stemGainFor(curve, a) {
             <li><b>A head is not a stand.</b> On its stand every finger moves freely. Worn, the ring finger bends into the ear and catches on it.</li>
             <li><b>It has to be explained.</b> Without a word on what is happening, the hand and the pen look like decoration. That is why this page starts with a short film and a suggested route, and why every clip shows the web app beside the machine.</li>
           </ul>
-          <figure class="ss-worn"><video controls playsinline muted preload="metadata" poster="media/ss-worn-ear.jpg" src="media/ss-worn-ear.mp4" width="1280" height="808" aria-label="The hat worn by a listener at the pop-up; the ring finger meets the ear"></video>
+          <figure class="ss-worn"><video controls playsinline preload="metadata" poster="media/ss-worn-ear.jpg" src="media/ss-worn-ear.mp4" width="1280" height="808" aria-label="The hat worn by a listener at the pop-up; the ring finger meets the ear"></video>
             <figcaption><b>Worn at the pop-up, Dec 7.</b> The hand at the ear while the listener's fingertip rests on the sensor, the plotter and the web app behind. Watch the ring finger: when it bends it meets the ear and catches. Face blurred. With the room's sound.</figcaption></figure>
           </div>
         </div>
@@ -2035,7 +2064,7 @@ function stemGainFor(curve, a) {
         </div>
         <div class="ss-mpi">
           <figure><img src="media/mano-hardware.jpg" width="1400" height="1050" alt="The hand modelled in 3D from its real parts" loading="lazy"><figcaption><b>Model</b> · every printed part, servo and line placed in 3D, Nov 8</figcaption></figure>
-          <figure><img src="media/ss-five-fingers.jpg" width="720" height="1280" alt="The printed five-finger hand on a desk" loading="lazy"><figcaption><b>Prototype</b> · five fingers on the desk, Nov 11</figcaption></figure>
+          <figure><img src="media/ss-proto-hat.jpg" width="1280" height="720" alt="The printed hand mounted on the cap, its servos and wiring on the back" loading="lazy"><figcaption><b>Prototype</b> · the hand on the cap, Nov 18</figcaption></figure>
           <figure><img src="media/ss-popup-1.jpg" width="1280" height="720" alt="The hat, plotter and laptop set up at the pop-up" loading="lazy"><figcaption><b>Installation</b> · the hat and the plotter at the pop-up, Dec 7</figcaption></figure>
         </div>
         <details class="more"><summary>Full timeline, Mar → Dec: 13 steps, with the breathing chart and build photos</summary>
@@ -2054,13 +2083,13 @@ function stemGainFor(curve, a) {
           <li><div class="when">Oct 12</div><div class="what"><b>Can the sensor see breathing?</b><p>My own heartbeat, beat by beat. Breathing normally, the intervals wander. Following a slow pace, they swing in a wave every eight seconds. That wave is what Record, the final piece, draws.</p></div>
             <div class="media"><div class="ibi dk" data-ibi><canvas width="900" height="300" aria-label="Recorded beat-to-beat intervals, normal breathing and paced breathing"></canvas><div class="ibi-k"><span><i style="background:#8b8a96"></i>normal breathing</span><span><i style="background:#d2965f"></i>slow paced breathing, 7.5 breaths a minute</span><span class="ibi-src">real data · MAX30102 · first 90 s</span></div></div></div></li>
           <li><div class="when">Oct 28</div><div class="what"><b>Three fingers</b><p>The first hand: piano, bass and strings, each on a finger, played from a phone.</p></div>
-            <div class="media"><video class="filmvid" controls playsinline muted preload="metadata" poster="media/ss-three-fingers.jpg" src="media/ss-three-fingers.mp4" style="aspect-ratio:9/16;max-width:300px;margin:0" aria-label="The first three-finger hand on a desk, moved from a laptop"></video></div></li>
+            <div class="media"><video class="filmvid" controls playsinline preload="metadata" poster="media/ss-three-fingers.jpg" src="media/ss-three-fingers.mp4" style="aspect-ratio:9/16;max-width:300px;margin:0" aria-label="The first three-finger hand on a desk, moved from a laptop"></video></div></li>
           <li><div class="when">Nov 3</div><div class="what"><b>Match briefly, then guide</b><p>A 2026 experiment (Lowe-Brown et al.) found that matching the listener first calmed people no better than going straight to calm music. So Relax now matches you for only a few seconds, and the guide toward calm does the work.</p></div>
             <div class="media"></div></li>
           <li><div class="when">Nov 8</div><div class="what"><b>The hand, modelled</b><p>Every printed part, servo, pulley and line placed in 3D from the real build, so the web version moves like the real one.</p></div>
             <div class="media"><img width="1400" height="1050" src="media/mano-hardware.jpg" alt="Isometric render of the printed hand with servos, pulleys and fishing line" loading="lazy"></div></li>
           <li><div class="when">Nov 11</div><div class="what"><b>Five fingers</b><p>The whole hand on the desk, all five fingers moving, before it went onto the hat.</p></div>
-            <div class="media"><video class="filmvid" controls playsinline muted preload="metadata" poster="media/ss-five-fingers.jpg" src="media/ss-five-fingers.mp4" style="aspect-ratio:9/16;max-width:300px;margin:0" aria-label="The full printed hand on a desk, its five fingers moving"></video></div></li>
+            <div class="media"><video class="filmvid" controls playsinline preload="metadata" poster="media/ss-five-fingers.jpg" src="media/ss-five-fingers.mp4" style="aspect-ratio:9/16;max-width:300px;margin:0" aria-label="The full printed hand on a desk, its five fingers moving"></video></div></li>
           <li><div class="when">Nov 18</div><div class="what"><b>I. Answer</b><p>The hat, worn, at the midterm critique. The boards sit on the brim, wired by hand; tidying the wiring is part of the next round.</p></div>
             <div class="media"><img width="1400" height="1050" src="media/hat-build.jpg" alt="The brim of the hat: the servo driver and the ESP32, with servo cables running to the hand" loading="lazy"></div></li>
           <li><div class="when">Dec 2026</div><div class="what"><b>II. Record</b><p>The plotter, printed and assembled; the first cards.</p></div>
@@ -2644,8 +2673,17 @@ function setSound(on) {
 sndBtn.addEventListener('click', () => {
   if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
   if (ac.state === 'suspended') ac.resume();
-  setSound(!soundOn); if (soundOn) cue('on'); else { playing?.stop(); clipNow?.pause(); }   // off means off, music included (12-21: the music clips too)
+  setSound(!soundOn); if (soundOn) cue('on'); else { playing?.stop(); clipNow?.pause(); quietVideos(); }   // off means off, music included (12-21: the music clips too; 12-23: and films)
 });
+/* 12-23: one thing sounds at a time. A film, an excerpt (Web Audio) and a music clip each knew only about themselves, so a film
+   kept playing under "Hear it settle" and the header still said Sound off. Muted loops (the cover films) are left alone. */
+const audible = m => !m.muted && m.volume > 0;
+function quietVideos(except) { document.querySelectorAll('video').forEach(v => { if (v !== except && !v.paused && audible(v)) v.pause(); }); }
+function soloMedia(m) { quietVideos(m); playing?.stop(); if (clipNow && clipNow !== m) clipNow.pause(); if (!soundOn) setSound(true); }
+const onMedia = e => { const m = e.target; if (m instanceof HTMLVideoElement && !m.paused && audible(m)) soloMedia(m); };
+document.addEventListener('play', onMedia, true); document.addEventListener('volumechange', onMedia, true);   // native controls: play, or unmute while playing
+{ const nativePlay = HTMLMediaElement.prototype.play;   // music clips are Audio objects outside the page, so their play() is caught here
+  HTMLMediaElement.prototype.play = function (...a) { if (!(this instanceof HTMLVideoElement) && audible(this)) quietVideos(); return nativePlay.apply(this, a); }; }
 function tone(freq, t0, dur, type = 'sine', peak = .06, attack = .01) {
   const o = ac.createOscillator(), g = ac.createGain();
   o.type = type; o.frequency.value = freq; o.connect(g); g.connect(ac.destination);
@@ -2775,7 +2813,7 @@ const COVER = {
       <div class="frame f-ss">
         <div class="ss-cover">
           <div class="cell sc-sound">
-            <span class="tag">One song, two states</span>
+            <span class="tag">One song, two mixes</span>
             <div class="sc-pair">
               <figure><canvas width="600" height="600" data-state="aroused" data-col="${PORTRAIT_BOARD.relax[1]}"></canvas><figcaption>Matched start</figcaption></figure>
               <span class="sc-to" aria-hidden="true">→</span>
@@ -2899,7 +2937,16 @@ function project(id, sec) {
   spyOn(id);
   wireAllDetails(app); pairTimelines(app);
   liveFigs(app); liveEmbeds(app); labelTables(app); drawPortraits(app); wirePortraitAudio(app); wireDemo(app); fillDiagrams(app); animateStem(app); drawIBI(app); drawSSData(app); wireClips(app);
-  app.querySelectorAll('.ss-film').forEach(f => { const v = f.querySelector('video'), b = f.querySelector('[data-ssplay]'); b?.addEventListener('click', () => { v.muted = false; v.play(); }); v.addEventListener('play', () => f.classList.add('playing')); });
+  app.querySelectorAll('.ss-hero').forEach(h => {   // 12-23: play/pause button, chapter jumps, current chapter follows the film
+    const v = h.querySelector('video'), b = h.querySelector('[data-ssplay]'), chs = [...app.querySelectorAll('.ss-chapters button')];
+    const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+    const sync = () => { const on = !v.paused; b.querySelector('.l').textContent = on ? 'Pause film' : 'Play film'; b.setAttribute('aria-pressed', on);
+      b.querySelector('.d').textContent = v.currentTime > 0 && v.duration ? `${fmt(v.currentTime)} / ${fmt(v.duration)}` : '0:44';
+      let cur = null; chs.forEach(c => { if (v.currentTime + .05 >= +c.dataset.t) cur = c; }); chs.forEach(c => c.classList.toggle('on', c === cur && v.currentTime > 0)); };
+    b.addEventListener('click', () => { if (v.paused) { v.muted = false; v.play(); } else v.pause(); });
+    chs.forEach(c => c.addEventListener('click', () => { v.currentTime = +c.dataset.t; v.muted = false; v.play(); }));
+    ['play', 'pause', 'timeupdate', 'ended'].forEach(e => v.addEventListener(e, sync));
+  });
   if (document.getElementById('ssPlotMount')) plotter().then(p => p.mount(document.getElementById('ssPlotMount'))).catch(console.warn);
   { const pm = document.getElementById('ssPlotMount'); let down = null;
     pm?.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
