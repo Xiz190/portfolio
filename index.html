@@ -270,11 +270,12 @@ body.w-ss .lim{max-width:none} body.w-ss .flow{display:flex; align-items:stretch
 .ss-saw{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start; margin-top:6px} .ss-saw .lim{margin-top:0} .ss-saw .lim li:first-child{margin-top:0}
 @media (max-width:760px){ .ss-pairv, .ss-saw{grid-template-columns:minmax(0,1fr); gap:20px} }
 .ss-film{position:relative} .ss-film .filmvid{margin-bottom:6px}
-.ss-view{position:relative; aspect-ratio:16/9; border:1px solid var(--w-rule); border-radius:4px; overflow:hidden; background:#efede8; margin-top:6px}
+.ss-view{position:relative; aspect-ratio:3/2; border:1px solid var(--w-rule); border-radius:4px; overflow:hidden; background:#efede8; margin-top:6px}
 .ss-view .ss-v{position:absolute; inset:0} .ss-view[data-view="real"] .ss-v-3d, .ss-view[data-view="3d"] .ss-v-real{display:none}
 .ss-view .ss-v-real img{width:100%; height:100%; object-fit:cover; display:block}
 .ss-view .ss-v-3d{background:var(--w-bg, #fbfaf7)} .ss-view .live3d{position:absolute!important; inset:0; width:100%; height:100%; aspect-ratio:auto!important}
-.ss-seg{position:absolute; top:10px; right:10px; z-index:3; display:flex; gap:2px; background:rgba(251,250,247,.94); border:1px solid var(--w-rule); border-radius:999px; padding:3px}
+.ss-vhead{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap} .ss-vhead h3.ch{margin:0}
+.ss-seg{display:flex; gap:2px; background:rgba(251,250,247,.94); border:1px solid var(--w-rule); border-radius:999px; padding:3px}
 .ss-seg button{border:0; background:none; font:500 12.5px/1 var(--sans); padding:7px 12px; border-radius:999px; cursor:pointer; color:var(--w-muted)}
 .ss-seg button[aria-pressed="true"]{background:var(--w-ink); color:#fbfaf7}
 .ss-vcap{font-size:14px; margin:10px 0 4px!important} .ss-vcap b{font-weight:500}
@@ -1361,7 +1362,7 @@ function portraits() {
       <div><div class="pt-k">Seven tracks · original mix, drawn once</div>
         <div class="pt-seven">${SEVEN.map(([n, b]) => `<div class="pt"><div class="ptc" data-play="${n}" role="button" tabindex="0" aria-pressed="false" aria-label="Play 12 seconds of ${n}"><canvas width="440" height="440" data-track="${n}" data-col="${PORTRAIT_BOARD[b][1]}"></canvas>${HAND}${PLAY}</div><b>${n}</b><small>${PORTRAIT_BOARD[b][0]}</small></div>`).join('')}</div></div>
     </div>
-    <details class="more"><summary>Method</summary><p class="nfig-foot"><b>Seven tracks</b> each track's original mix decoded in the browser (Web Audio), 64 time slices × 24 log-spaced bands (40 Hz–12 kHz), 4096-point Hann FFT, per-track normalisation; a 12-second excerpt plays on click.<br><b>One song, two mixes</b> (the pair under Experience) Bossa Afternoon's four real stems rendered offline twice with the website's own layer curves and stem low-pass, then analysed with one shared normalisation so brightness is comparable. Openness 100 is the matched start for a racing heart, 45 the calm landing; both are set, not measured from a person. The layers leaving do most of the work; the low-pass only helps. Audio: the four stems, 35–50 s (six bars at 95 BPM) on loop, mixed live with the table's gains.</p></details>
+    <details class="more"><summary>Method</summary><p class="nfig-foot"><b>Seven tracks</b> each track's original mix decoded in the browser (Web Audio), 64 time slices × 24 log-spaced bands (40 Hz–12 kHz), 4096-point Hann FFT, per-track normalisation; a 12-second excerpt plays on click.<br><b>One song, two mixes</b> (the pair on the overview) Bossa Afternoon's four real stems rendered offline twice with the website's own layer curves and stem low-pass, then analysed with one shared normalisation so brightness is comparable. Openness 100 is the matched start for a racing heart, 45 the calm landing; both are set, not measured from a person. The layers leaving do most of the work; the low-pass only helps. Audio: the four stems, 35–50 s (six bars at 95 BPM) on loop, mixed live with the table's gains.</p></details>
   </section>`;
 }
 /* Experience, first screen: one song heard in two states, plus a 20-second run from one to the other */
@@ -1987,19 +1988,19 @@ const PROJECTS = {
         <p class="ss-do"><span class="ss-verb">Turn</span>Each piece opens on a photo of the real thing. Switch to the 3D model to turn it, and click a part to see what it does.</p>
         <!-- 12-23 review: one frame per piece, photo first, the 3D model on request (also keeps the model from loading until it is wanted) -->
         <div class="ch2 ss-3d">
-          <div class="chap"><h3 class="ch">I. Answer, the hat</h3>
+          <div class="chap"><div class="ss-vhead"><h3 class="ch">I. Answer, the hat</h3>
+              <div class="ss-seg" role="group" aria-label="How to look at I. Answer"><button type="button" data-v="real" aria-pressed="true">Real prototype</button><button type="button" data-v="3d" aria-pressed="false">3D model</button></div></div>
             <div class="ss-view" data-view="real">
-              <div class="ss-seg" role="group" aria-label="How to look at I. Answer"><button type="button" data-v="real" aria-pressed="true">Real prototype</button><button type="button" data-v="3d" aria-pressed="false">3D model</button></div>
-              <div class="ss-v ss-v-real"><img src="media/ss-real-hat.jpg" width="1280" height="720" alt="Three pictures of the hat: the printed hand by the ear, the servo driver and ESP32 on the brim, and the heart sensor held in a hand over the laptop" decoding="async"></div>
+              <div class="ss-v ss-v-real"><img src="media/ss-real-hat.jpg" width="1200" height="800" alt="The hat worn, side on: the printed hand over the ear, the wearer masked and the upper face blurred; beside it, the heart sensor held in a hand over the laptop" decoding="async"></div>
               <div class="ss-v ss-v-3d"><div class="live3d" id="ssMount" title="See how the hat works"><div class="loading">Loading the hat…</div></div></div>
             </div>
-            <p class="ss-vcap"><b>Wearable prototype</b> · Nov 18, 2026 · <a class="deep" href="https://xiz190.github.io/sound-states/call-and-response/hat.html" target="_blank" rel="noopener">Explore the wearable in 3D ↗</a></p>
-            <p class="chnote">Left to right: the hand at the ear, the boards on the brim, the heart sensor held in the other hand. The full 3D page plays the song: choose the state, how the hand moves and the heart, then click the hand or the finger to see the parts.</p>
+            <p class="ss-vcap"><b>Wearable prototype</b> · worn, Dec 7, 2026 · <a class="deep" href="https://xiz190.github.io/sound-states/call-and-response/hat.html" target="_blank" rel="noopener">Explore the wearable in 3D ↗</a></p>
+            <p class="chnote">Left, the hat worn (face blurred); right, the heart sensor held in the hand at the midterm, Nov 18. The full 3D page plays the song: choose the state, how the hand moves and the heart, then click the hand or the finger to see the parts.</p>
           </div>
-          <div class="chap"><h3 class="ch">II. Record, the set-up</h3>
+          <div class="chap"><div class="ss-vhead"><h3 class="ch">II. Record, the set-up</h3>
+              <div class="ss-seg" role="group" aria-label="How to look at II. Record"><button type="button" data-v="real" aria-pressed="true">Real installation</button><button type="button" data-v="3d" aria-pressed="false">3D model</button></div></div>
             <div class="ss-view" data-view="real">
-              <div class="ss-seg" role="group" aria-label="How to look at II. Record"><button type="button" data-v="real" aria-pressed="true">Real installation</button><button type="button" data-v="3d" aria-pressed="false">3D model</button></div>
-              <div class="ss-v ss-v-real"><img src="media/ss-real-setup.jpg" width="1280" height="720" alt="The set-up: the hat on its stand above the drawn box, the plotter in front, the laptop and heart sensor to the right" decoding="async"></div>
+              <div class="ss-v ss-v-real"><img src="media/ss-real-setup.jpg" width="1200" height="800" alt="The set-up: the hat on its stand above the drawn box, the plotter in front, the laptop and heart sensor to the right" decoding="async"></div>
               <div class="ss-v ss-v-3d"><div class="live3d" title="Open the set-up in 3D"><iframe src="https://xiz190.github.io/sound-states/call-and-response/record.html?embed=1&amp;bg=fbfaf7" title="3D model of the pop-up set-up: the plotter drawing a card in front of the hand-drawn box, the hat on its stand above, the laptop and the heart base to the right" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div></div>
             </div>
             <p class="ss-vcap"><b>Installation setup</b> · Dec 8, 2026 · <a class="deep" href="https://xiz190.github.io/sound-states/call-and-response/record.html" target="_blank" rel="noopener">Explore the installation in 3D ↗</a></p>
@@ -2972,10 +2973,10 @@ function project(id, sec) {
       ${nextLink(id)}
     </div>`;
   const m = document.getElementById('ssMount'); hat3d.mount(m);
-  app.querySelectorAll('.ss-view').forEach(view => view.querySelectorAll('.ss-seg button').forEach(b => b.addEventListener('click', () => {   // 12-23: photo / 3D
-    view.dataset.view = b.dataset.v; view.querySelectorAll('.ss-seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  app.querySelectorAll('.ss-vhead .ss-seg').forEach(seg => { const view = seg.closest('.chap').querySelector('.ss-view'); seg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {   // 12-23: photo / 3D; the switch sits in the title row
+    view.dataset.view = b.dataset.v; seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
     const mt = view.querySelector('#ssMount'); if (mt && b.dataset.v === '3d') requestAnimationFrame(() => hat3d.mount(mt));
-  })));
+  })); });
   spyOn(id);
   wireAllDetails(app); pairTimelines(app);
   liveFigs(app); liveEmbeds(app); labelTables(app); drawPortraits(app); wirePortraitAudio(app); wireDemo(app); fillDiagrams(app); animateStem(app); drawIBI(app); drawSSData(app); wireClips(app);
