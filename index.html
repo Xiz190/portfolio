@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<link rel="preload" href="figs/state-portrait-data.json" as="fetch" crossorigin>
 <title>Xingchen Zhou Portfolio</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -300,7 +301,7 @@ body.w-ss .lim{max-width:none} body.w-ss .flow{display:flex; align-items:stretch
 .ptl.list .media > .ibi{display:flex; flex-direction:column; justify-content:center; border:1px solid var(--rule)!important; padding:14px 14px 12px!important}
 @media (max-width:860px){ .ptl.list .media{max-width:520px} }
 .ss-hero{display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr); gap:clamp(28px,3.5vw,52px); align-items:center; margin:6px 0 0}
-.ss-hero .ss-film .filmvid{margin:0}
+.ss-hero .ss-film .filmvid{margin:0; background:#ece7dc url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAASACADASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAMEBgX/xAAkEAABAwMDBQEBAAAAAAAAAAABAAIDBAURBhITISIxUWEUcf/EABcBAAMBAAAAAAAAAAAAAAAAAAABAwL/xAAYEQEBAQEBAAAAAAAAAAAAAAAAARFBAv/aAAwDAQACEQMRAD8A0+oL5BZmRGbkJfkgMx4H9VU6gZtbLHyPYdpPcOmffRQ6tstbd6inNO1ro4mnIJAySVBBaLjA6Zv5HbHkbdkjQPH1S9W8UknWhpLhzw8jmOaPRVqKYS5wPC51FT1Rgc2eIxHPaC4E4x8V+nidHnKJpXE6Ii0QiIgP/9k=) center / cover no-repeat}   /* 12-23 review: a 32x18 blurred copy of the cover (595 bytes) shows at once; the real poster (72 KB, progressive) draws over it */
 .ss-hero h2{font:500 clamp(40px,4.3vw,62px)/1 var(--display); letter-spacing:-.035em; margin:0 0 22px}
 .ss-tag{font:400 clamp(19px,1.7vw,23px)/1.35 var(--display); color:var(--w-ink); margin:0 0 16px!important; max-width:none!important}
 .ss-hero-p{font-size:15px; line-height:1.55; color:var(--w-muted); margin:0 0 26px!important}
@@ -1404,7 +1405,7 @@ function wireDemo(root) {
     if (cur) return cur.stop();
     ensureAC(); btn.disabled = true; label('Loading…');
     try {
-      const [, St] = await portraitData, A = St.aroused, C = St.calm;
+      const St = await stateData, A = St.aroused, C = St.calm;
       const p = await stemSet(BOSSA, { offset: .5, length: 20, gains: order.map(n => A.gains[n]) });   // 11-15: one straight 20 s run, no loop (the loop made the hand jump back at 15 s)
       if (!sec.isConnected) return p.stop();
       p.cutoff(A.cutoff, .01); p.clip = CLIPS['Bossa Afternoon']; p.onstop = reset; cur = p;
@@ -1419,7 +1420,11 @@ function wireDemo(root) {
     finally { btn.disabled = false; }
   });
 }
-let portraitData = null;
+/* 12-23 review: the two circles on the overview waited for both files, the seven tracks' one too, so on a slow line only the play
+   triangles showed for a second or two. The state file now starts in <head> (preload) and each file paints its own circles. */
+const stateData = fetch('figs/state-portrait-data.json').then(r => r.json());
+let coverData = null;
+const loadCover = () => coverData ??= fetch('figs/cover-data.json').then(r => r.json());
 function drawPortraits(root) {
   const cvs = root.querySelectorAll('canvas[data-track], canvas[data-state]'); if (!cvs.length) return;
   const paint = (cv, d) => { const S = cv.width, g = cv.getContext('2d'), c = S / 2, r0 = S * .13, r1 = S * .47, [R, G, B] = cv.dataset.col.split(',').map(Number);
@@ -1429,8 +1434,10 @@ function drawPortraits(root) {
       g.beginPath(); g.arc(c, c, rb, a0, a1); g.arc(c, c, ra, a1, a0, true); g.closePath();
       g.fillStyle = `rgba(${Math.round(R * (.5 - .4 * v))},${Math.round(G * (.5 - .4 * v))},${Math.round(B * (.5 - .4 * v))},${Math.min(1, .18 + v * 1.9)})`; g.fill(); }   // on the light page: louder = deeper, quiet bands still read
     g.strokeStyle = 'rgba(29,28,25,.18)'; g.lineWidth = S / 300; g.beginPath(); g.arc(c, c, r0 - S * .015, 0, 7); g.stroke(); };
-  (portraitData ??= Promise.all([fetch('figs/cover-data.json').then(r => r.json()), fetch('figs/state-portrait-data.json').then(r => r.json())])).then(([D, St]) => {
-    cvs.forEach(cv => { const d = cv.dataset.track ? D[cv.dataset.track] : St[cv.dataset.state]; if (d) paint(cv, d); });
+  const tracks = [...cvs].filter(cv => cv.dataset.track), states = [...cvs].filter(cv => cv.dataset.state);
+  if (tracks.length) loadCover().then(D => tracks.forEach(cv => { const d = D[cv.dataset.track]; if (d) paint(cv, d); })).catch(err => console.warn('portrait data', err));
+  stateData.then(St => {
+    states.forEach(cv => { const d = St[cv.dataset.state]; if (d) paint(cv, d); });
     const tb = root.querySelector('[data-spec-table]');
     if (tb && St.calm && St.aroused) {
       const n = x => (+x).toFixed(2), lp = d => d.cutoff >= 18000 ? 'open' : (d.cutoff / 1000).toFixed(1) + ' kHz';
@@ -1517,7 +1524,7 @@ function wirePortraitGroup(sec) {
   const big = [...sec.querySelectorAll('.ptc[data-state]')];
   let state = null, sp = null;
   const apply = async (k, tau) => {
-    const [, St] = await portraitData, d = St[k];
+    const St = await stateData, d = St[k];
     if (!sp) return;
     ['piano', 'synth', 'bass', 'drums'].forEach((n, i) => sp.gain(i, d.gains[n], tau)); sp.cutoff(d.cutoff, tau);
     state = k; big.forEach(b => on([b], b.dataset.state === k)); sp.hands = big.filter(b => b.dataset.state === k).map(b => b.querySelector('.hand'));
@@ -2926,7 +2933,7 @@ function home() {
     <section class="intro">
       <p class="intro-l">${clauses("I write songs, and I build the systems around them: music that answers the listener's body, and tools that keep musicians up to date with the AI they work with.")}</p>
       <p class="intro-s">Interdisciplinary Computing and the Arts (Music), UC San Diego, 2027 · <a href="#about">About me</a></p>
-      <p class="intro-s wip">Work in progress · updated Dec 2026. The pieces are still being built; this site follows them.</p>
+      <p class="intro-s wip">Selected works · updated Dec 2026</p>
     </section>
     <div class="covers">${['ss', 'mu', 'rd'].filter(id => !PROJECTS[id].teaser).map(id => {
       const c = COVER[id], p = PROJECTS[id];
@@ -2958,6 +2965,7 @@ function home() {
   plotter().then(p => p.mount(document.getElementById('plotMount'))).catch(err => {
     const l = document.querySelector('#plotMount .loading'); if (l) l.textContent = '3D model could not load here.'; console.warn(err); });
   setNav('work');
+  if (!window.__posterWarm) { window.__posterWarm = 1; (window.requestIdleCallback || setTimeout)(() => { new Image().src = 'media/ss-film-poster-hero.jpg'; }); }   // 12-23: the Sound States film cover is ready before the first click
 }
 
 /* the final piece: Plotlet card plotter, loaded once and moved between pages */
