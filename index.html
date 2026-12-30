@@ -1020,7 +1020,7 @@ body.w-mu .mu-sync-box img{min-width:0; border:1px solid var(--w-rule); border-r
 .vz-two{margin-top:26px}
 .vz-proj{margin-top:18px} .vz-proj img{border:0!important}
 .vz-three{grid-template-columns:repeat(3,minmax(0,1fr))}
-#visorSync .mu-sync-box{cursor:ew-resize; touch-action:none; user-select:none} #visorSync img{pointer-events:none}
+#visorSync .mu-sync-box, #visorSync2 .mu-sync-box{cursor:ew-resize; touch-action:none; user-select:none} #visorSync img, #visorSync2 img{pointer-events:none}
 h4.vz-h{margin:22px 0 6px; font-size:15px; font-weight:500; color:var(--w-ink)}
 .vz-strip{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin:12px 0 0} .vz-strip figure{margin:0}
 .vz-strip img{display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border:0!important; border-radius:3px}
@@ -2414,8 +2414,8 @@ function stemGainFor(curve, a) {
             <p>Studio recording with a band: drums and percussion programmed by ear, vocals, and a rough mix made only with edits.</p>
             ${coverOpen ? '<a class="mu-open" href="#mu-cover">Open →</a>' : ''}</li>
           <li><div class="mu-media"><video class="filmvid" controls playsinline preload="metadata" poster="media/mu-visor-poster.jpg" src="media/mu-visor.mp4" width="1280" height="720" aria-label="MP3 Visor animation, 31 seconds, with sound"></video></div>
-            <h3><a href="#mu-visor">MP3 Visor</a></h3><p class="mu-meta">Score and animation for a group project · Ableton Live, Blender</p>
-            <p>Music for picture: my score drives the light in the scene, stem by stem.</p>
+            <h3><a href="#mu-visor">MP3 Visor</a></h3><p class="mu-meta">Audiovisual experiment / sound-driven animation · group project, then my solo re-cut · Ableton Live, Blender</p>
+            <p>Glasses that hear the band: each instrument becomes part of the city.</p>
             <a class="mu-open" href="#mu-visor">Open →</a></li>
         </ol>`; },
       /* 12-05 pilot of the three reading layers: a takeaway line + the key figure and clips stay open,
@@ -2424,7 +2424,7 @@ function stemGainFor(curve, a) {
         <h2>Losing You</h2>
         <p class="mu-meta">Original song · from piano sketch to Ableton arrangement</p>
         <p class="take">One five-note hook, from a phone sketch to my own arrangement.</p>
-        <p class="lead">An electronic song in English: my melody, lyrics and lead vocal. The hook, B–D–E–A–F♯, runs through every version below. My rebuild isn't mixed yet; a rough mix goes up in December.</p>
+        <p class="lead">An electronic song in English: my melody, lyrics and lead vocal. The hook, B–D–E–A–F♯, runs through every version below. My rebuild isn't mixed yet; a rough mix will go up here once it's ready.</p>
         <p><em class="draft">[What it's about: two or three sentences, and why it leans toward the mood of Alan Walker's Faded.]</em></p>
         <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="629" src="figs/mu-hook-four-versions.svg" alt="Piano-roll strips for four versions of Losing You; in each, the five hook notes B, D, E, A and F sharp are drawn in red on the same pitch scale" loading="lazy"></div>
           <figcaption><b>The same hook in four versions, October 2025 to November 2026.</b> Red: the hook; grey: everything else in the same eight beats.</figcaption></figure>
@@ -2506,7 +2506,7 @@ function stemGainFor(curve, a) {
         <p class="mu-meta">Original instrumental · in progress, in Logic Pro</p>
         <p class="lead">A guofeng (国风) piece: contemporary music in a traditional Chinese style, with the bamboo flute in the lead. The melody started as my own humming. I'm aiming for the sound of wuxia game and film scores like <i>Chinese Paladin</i> and <i>JX3</i>.</p>
         <p><span lang="zh">长街向晚，繁华未央。</span><br><i>Dusk settles over the long street, and still the city glows.</i></p>
-        <p>The clips below are my own recordings and Suno's drafts from along the way, not the finished piece. My version is being built in Logic; a rough mix goes up at the top of this page in December.</p>
+        <p>The clips below are my own recordings and Suno's drafts from along the way, not the finished piece. My version is being built in Logic; a rough mix will go up at the top of this page once it's ready.</p>
         <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="360" src="figs/mu-gf-source-chain.svg" alt="Where the Chinese-style piece came from: my humming, my voice and my piano, the Suno drafts made from them, and the Logic project that joins them" loading="lazy"></div>
           <figcaption><b>Where the Chinese-style piece came from.</b> Red: my material. Open circles: Suno drafts made from my uploads; dates come from the files. Solid lines can be seen in the files or on Suno's pages; the dashed one is my account, still to be checked against the final mix.</figcaption></figure>
         <ol class="ptl">
@@ -2643,10 +2643,26 @@ function stemGainFor(curve, a) {
          Credits from the group's slides (~/Downloads/MP3 VISUALIZER (1).pdf): concept sketches and both base models by Mae McCallum. */
       visor: () => `
         <h2>MP3 Visor</h2>
-        <p class="mu-meta">Score and animation for a hands-on group project · Dec 2026 · Ableton Live, Blender</p>
-        <p class="take">My music drives the light: each part of the score lights a different part of the scene.</p>
-        <figure class="mu-fig"><video class="filmvid" controls playsinline preload="metadata" poster="media/mu-visor-poster.jpg" src="media/mu-visor.mp4" width="1280" height="720" aria-label="MP3 Visor animation, 31 seconds, with sound"></video>
-          <figcaption><b>MP3 Visor, 0:31, with sound.</b> Further down, the same film plays beside a chart of what the lights read.</figcaption></figure>
+        <p class="mu-meta">Audiovisual experiment / sound-driven animation · a group project (Oct–Dec 2026), then my solo re-cut (Dec 2026) · Ableton Live, Blender, Python</p>
+        <p class="take">Glasses that hear the band: each instrument becomes part of the city.</p>
+        <figure class="mu-fig"><video class="filmvid" controls playsinline preload="metadata" poster="media/mu-visor-poster.jpg" src="media/mu-visor.mp4" width="1280" height="720" data-sync="visorSync2" aria-label="MP3 Visor, solo re-cut, 31 seconds, with sound"></video>
+          <figcaption><b>MP3 Visor, solo re-cut, 0:31, with sound.</b> Most of it is seen through the visor; the chart below follows it. The class version is further down.</figcaption></figure>
+        <p class="lead">After the class I re-cut the film on my own, around the one thing the visor is for: what it shows. Through the glass the city plays along. Piano notes light windows, low on the left and high on the right; each new sax note draws a note in the sky; the guitar runs a row of street lamps, the bass glows behind the skyline, and every kick sends a ripple and makes the whole city flash. Each instrument's icon, my own drawing redrawn with AI assistance, pops up the first time it plays.</p>
+        <h3 class="mu-h3">How the city plays along</h3>
+        <figure class="mu-fig mu-sync full" id="visorSync2" data-x0="17.79" data-x1="99.64" data-dur="31.792"><div class="nfig-scroll"><div class="mu-sync-box"><img src="figs/mu-visor-stems-v2.svg" width="1200" height="296" alt="Timeline of the 32-second re-cut: frames every 3.2 seconds; the shots, green where we look through the visor; one row each for guitar, piano MIDI, saxophone, bass and drums, with what each becomes in the city; circles where each instrument first plays" loading="lazy"><i class="mu-head" aria-hidden="true"></i></div></div>
+          <figcaption><b>What the city reads.</b> Play the film above and watch the chart. The city only plays while we look through the visor (green). Instruments join in the order they enter the song; the cuts, the spin and the title sit on the 108 BPM grid. Drag along it to scrub, or click to jump.</figcaption></figure>
+        <div class="vz-grid">
+          <figure><img width="960" height="540" src="media/mu-visor2-join.jpg" alt="Through the visor at 0:12: the piano icon pops up over the windows it lights, with the word piano" loading="lazy"></figure>
+          <figure><img width="960" height="540" src="media/mu-visor2-end.jpg" alt="The last frame: a close-up of the glowing visor, with MP3 Visor, the city becomes the band, and the five instrument icons" loading="lazy"></figure>
+        </div>
+        <p class="vz-cap"><b>Left: the first piano note, at 0:12. Right: the last hit;</b> the camera pushes in during the spin, and the five icons arrive on the five drum hits after it.</p>
+        <details class="more"><summary>Who did what in the re-cut</summary>
+          <p><b>Me:</b> the re-cut around the view through the visor; what each instrument becomes in the city; the cuts, the spin and the end on the beat; every decision to keep or change a pass.</p>
+          <p><b>AI:</b> Claude Code wrote the Blender scripts that read my stems and piano MIDI and place each event. AI also suggested later refinements to my scene's lighting mood, character and camera, which I kept or changed pass by pass. Mae McCallum's bench and visor head are still in it.</p>
+        </details>
+        <h3 class="mu-h3">The class version (Oct–Dec 2026)</h3>
+        <figure class="mu-fig"><video class="filmvid" controls playsinline preload="metadata" poster="media/mu-visor-class-poster.jpg" src="media/mu-visor-class.mp4" width="1280" height="720" aria-label="MP3 Visor animation, 31 seconds, with sound"></video>
+          <figcaption><b>The class version, 0:31, with sound.</b> Further down, it plays beside a chart of what the lights read.</figcaption></figure>
         <p class="lead">Our group imagined a visor that changes the world you see with the music you hear. A person on a bench puts it on: the city starts cool and blue, then warms as the music builds, until a spotlight finds them and they stand up. The score is mine, an original jazz demo; so is the animation.</p>
         <h3 class="mu-h3">From sketch to scene</h3>
         <div class="vz-grid">
@@ -2658,15 +2674,15 @@ function stemGainFor(curve, a) {
         <p class="vz-cap"><b>Top: Mae McCallum's concept sketches. Bottom: the same two moments in the film,</b> at 0:01 and 0:30.</p>
         <h3 class="mu-h3">From Mae's models to my scene</h3>
         <div class="vz-grid vz-three">
-          <figure><img width="1198" height="674" src="media/mu-visor-mae-bench.jpg" alt="Mae McCallum's bench scene: the bench, railing and street lamp, with her rig of a seated figure on the bench" loading="lazy"></figure>
+          <figure><img width="1198" height="674" src="media/mu-visor-mae-bench.jpg" alt="Mae McCallum's bench scene: the bench, railing and street lamp, with a rigged seated figure on the bench" loading="lazy"></figure>
           <figure><img width="1280" height="720" src="media/mu-visor-mae-head.jpg" alt="Mae McCallum's MP3 Visor head model in Blender" loading="lazy"></figure>
           <figure><img width="1280" height="720" src="media/mu-visor-my-scene.jpg" alt="My finished scene from above, at 0:25: Mae's bench and lamp in the middle, a ring of glowing spectrum columns around them, a city with red windows behind" loading="lazy"></figure>
         </div>
-        <p class="vz-cap"><b>Left and middle: Mae's two models, as she handed them over. Right: my scene from above, at 0:25.</b> Her models are linked in unchanged; around them I added the lights, the city, the cameras and the ring of spectrum columns. All three rendered from the .blend files for this page.</p>
+        <p class="vz-cap"><b>Left and middle: Mae's two models, as handed over to me. Right: my scene from above, at 0:25.</b> Mae's models are linked in unchanged; around them I added the lights, the city, the cameras and the ring of spectrum columns. All three rendered from the .blend files for this page.</p>
         <figure class="mu-fig vz-proj"><img width="1600" height="1006" src="media/mu-visor-project.jpg" alt="The project in Blender at frame 600: the scene with the ring of columns; the outliner listing Mae's two linked files and my collections; the timeline with ten camera markers and keyframes" loading="lazy">
           <figcaption><b>Inside the project file, at 0:25.</b> Right: Mae's two files linked in unchanged (bench.blend, mp3Visor), then my collections: Character Rig, Environment, Lights, Cameras, Visor POV Overlay. Bottom: the ten camera markers, 01 Push In to 10 Pull Out; the keyframes (the figure's poses) crowd in from 20 s, where it stands and moves with the beat.</figcaption></figure>
         <h3 class="mu-h3">How the music moves the light</h3>
-        <figure class="mu-fig"><video class="filmvid" controls playsinline preload="metadata" poster="media/mu-visor-poster.jpg" src="media/mu-visor.mp4" width="1280" height="720" data-sync="visorSync" aria-label="MP3 Visor animation, 31 seconds, with sound"></video>
+        <figure class="mu-fig"><video class="filmvid" controls playsinline preload="metadata" poster="media/mu-visor-class-poster.jpg" src="media/mu-visor-class.mp4" width="1280" height="720" data-sync="visorSync" aria-label="MP3 Visor animation, 31 seconds, with sound"></video>
           <figcaption><b>MP3 Visor, 0:31, with sound.</b> Play it and watch the chart below.</figcaption></figure>
         <figure class="mu-fig mu-sync full" id="visorSync" data-x0="20.83" data-x1="98.33" data-dur="31.375"><div class="nfig-scroll"><div class="mu-sync-box"><img src="figs/mu-visor-stems.svg" width="1200" height="400" alt="Timeline of the 31-second film: the shots coloured from cool blue to warm red; below, the loudness of the sax, the bass and the full mix, the drum hits, and a 16-band spectrum, with what each one lights" loading="lazy"><i class="mu-head" aria-hidden="true"></i></div></div>
           <figcaption><b>What the lights read, frame by frame.</b> Each row is the loudness the lights were keyed from, 24 times a second; the top row is the colour of each shot, taken from the film. Drag along it to scrub through the film, or click to jump. The cuts and the figure's movements land on the 108 BPM grid and on the moments the sax and the drums come in.</figcaption></figure>
@@ -2920,10 +2936,10 @@ const COVER = {
           ${card('ly', 'Losing You', 'Songwriting', 'Original, sung in English. My melody, lyrics and vocals; the AI-drafted arrangement rebuilt in Ableton.')}
           ${card('gf', 'Where the Night Lingers', 'Production', 'Original, in a traditional Chinese style. My melody; AI-drafted parts rebuilt as my own in Logic Pro.')}
           ${card('cover', 'Studio cover', 'Studio recording', 'Recorded with a band. Drums and percussion programmed by ear, vocals, and the rough mix.')}
-          ${card('visor', 'Score for an animation', 'Music for picture', 'A group project: a short animation. My score drives the light in the scene, stem by stem.')}
+          ${card('visor', 'MP3 Visor', 'Audiovisual experiment', 'Glasses that hear the band: my score plays the city, instrument by instrument.')}
         </div>
       </div>`; },
-    one: 'Four pieces, four sides of production: an original electronic song, an original Chinese-style instrumental, a studio cover recorded with a band, and a score that lights an animation.' },
+    one: 'Four pieces, four sides of production: an original electronic song, an original Chinese-style instrumental, a studio cover recorded with a band, and an audiovisual experiment driven by its score.' },
 };
 
 function home() {
@@ -3362,7 +3378,7 @@ function about() {
         <p>Today I write and produce music, play keys and guzheng, and record my own vocals. Courses in recording, computer music, and interactive electronics led me to ask how a listener might shape what they hear. In ${projLink('ss', 'Sound States')}, the listener picks a state, such as Relax or Sleep, and their heart rate changes how the music unfolds. Its physical chapter, Answer, is a hat: a robotic hand at one ear moves with the music, while a single finger at the other taps the wearer's heartbeat.</p>
         <h2 class="ab-h">Currently</h2>
         <ul class="now">
-          <li><span>Dec 7</span>A public pop-up of Record, a machine that draws the listener's heartbeat.</li>
+          <li><span>Now</span>Mixing my two originals, Losing You and Where the Night Lingers.</li>
           <li><span>Winter 2027</span>Starting my senior project in computing arts (MUS 160A).</li>
         </ul>
         <h2 class="ab-h" id="about-contact">Contact</h2>
@@ -3376,13 +3392,13 @@ function about() {
     <div class="cv" id="cv">
       <h2 class="cv-top">CV</h2>
       <h2>Education</h2>
-      ${item('University of California San Diego', 'Expected June 2027', 'B.A. in Interdisciplinary Computing and the Arts (Music) · GPA 3.82 · Major GPA 4.0', ['Relevant coursework: Electronic Music Production and Composition (MUS 173A), Musical Psychoacoustics (MUS 175), Electronic Technologies for Art I (VIS 147A).', 'In progress, Fall 2026: Audio and MIDI Studio Techniques I (MUS 174A), Electronic Technologies for Art II (VIS 147B), History of Speculative Design (VIS 103D).'])}
+      ${item('University of California San Diego', 'Expected June 2027', 'B.A. in Interdisciplinary Computing and the Arts (Music) · GPA 3.83 · Major GPA 4.00', ['Selected coursework: Electronic Music Production and Composition (MUS 173A), The Art of Sound (MUS 170), Musical Psychoacoustics (MUS 175), Audio and MIDI Studio Techniques I (MUS 174A), Electronic Technologies for Art I and II (VIS 147A, 147B), History of Speculative Design (VIS 103D).', 'Winter 2027 (enrolled): Senior Project in Computing Arts I (MUS 160A), Audio and MIDI Studio Techniques II (MUS 174B), Computer Music I (MUS 171), Practices in the Computing Arts (VIS 142).'])}
       <h2>Selected Projects</h2>
       ${item(projLink('ss', 'Sound States'), '', 'Music on the web that rearranges itself: the listener picks a state, and their heart rate shapes the arrangement in real time. The songs began as AI generations from my keywords; I iterated on them, joined the best sections, and mixed them, pulling back sudden jumps that would jolt a listener, then split the Relax songs into stems for the system to rearrange. Two physical pieces follow: Answer (Nov 2026), a hat whose robotic hand moves with the music, and Record (Dec 2026), a machine that draws the listener’s heartbeat.')}
-      ${item(projLink('mu', PROJECTS.mu.title), '', 'Four pieces in production. Two are originals, each starting from a melody I hum or play: an electronic song in English that I write, produce and sing, and a guofeng instrumental, contemporary music in a traditional Chinese style. AI drafts arrangements under my melodies, and I take them apart and rebuild them in Ableton Live and Logic Pro. The third is a studio cover recorded with my MUS 174 group, for which I programmed the drums and percussion by ear, sang, and made the rough mix. The fourth is my score for a group animation, where each part of the music lights a different part of the scene.')}
+      ${item(projLink('mu', PROJECTS.mu.title), '', 'Four pieces in production. Two are originals, each starting from a melody I hum or play: an electronic song in English that I write, produce and sing, and a guofeng instrumental, contemporary music in a traditional Chinese style. AI drafts arrangements under my melodies, and I take them apart and rebuild them in Ableton Live and Logic Pro. The third is a studio cover recorded with my MUS 174 group: I programmed the drums and percussion by ear and sang, and after we recorded together I did all the editing and the rough mix myself. The fourth is MP3 Visor, an audiovisual experiment in which my score drives a city seen through a pair of glasses, first in a group film and then in my own solo re-cut.')}
       ${item(projLink('rd', 'Creator Radar and Policy Radar'), '', 'Two personal dashboards that track updates in AI music tools and creative technology policy, with short bilingual notes on what those changes mean for creators. Crawlers run every six hours, and an LLM adds the notes. The idea came from my ByteDance internship: on my own time, I built a first version to follow public policy news.')}
       <h2>Experience</h2>
-      ${item('Development and Reform Commission of Liangshan Prefecture', 'Jul – Aug 2026', 'Low-Altitude Economy Intern', ['Compiled meeting minutes, helped coordinate work meetings, and organized materials for aviation-related competitions.', 'Reviewed public-facing copy for drone and low-altitude events, and official notices for a national aircraft design competition, before release; kept non-public material out of AI tools.'])}
+      ${item('Development and Reform Commission of Liangshan Yi Autonomous Prefecture', 'Jul – Aug 2026', 'Low-Altitude Economy Intern', ['Compiled meeting minutes, helped coordinate work meetings, and organized materials for aviation-related competitions.', 'Reviewed public-facing copy for drone and low-altitude events, and official notices for a national aircraft design competition, before release; kept non-public material out of AI tools.'])}
       ${item('ByteDance', 'Mar – Jul 2026', 'Public Affairs Intern, Beijing–Tianjin–Hebei Region', ['Rebuilt an AI-generated poster for a major cultural industries fair as a layered, editable Photoshop file and refined it over several rounds of feedback; it passed client and internal review and was used at the fair.', 'Made and retouched charts and images for internal reports and meeting minutes, including fixing AI-generated charts; coordinated meeting logistics and prepared minutes.'])}
       ${item('China Shuhua Channel', 'Dec 2025 – Mar 2026', 'Events &amp; New Media Intern · Beijing · a television channel for calligraphy, painting, and the visual arts', ['Helped coordinate calligraphy and painting exhibitions and the 2026 Damei Zhichun Spring Festival Symphony Concert, with nearly 2,000 attendees. Checked artworks before exhibitions, assisted with venue setup and guest reception, and designed seating charts, name cards, and photo-wall layouts in Photoshop.', 'Checked and transcribed program recordings, wrote and published articles for the channel’s WeChat Official Account, and edited event videos, including AI voiceover and audio–video synchronization.'])}
       <h2>Skills</h2>
