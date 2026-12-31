@@ -142,7 +142,7 @@ figure.worn img{aspect-ratio:4/5; object-fit:cover; object-position:50% 35%}
 .frame iframe.film{position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none}
 .frame video.film{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none}
 .f-rd .tag{color:var(--ink)}
-.f-ssfilm{background:#ecebe7 center/cover no-repeat; border:1px solid var(--rule)} .f-ssfilm .tag{color:var(--ink)} .f-ssfilm .hint{color:var(--muted)}   /* 12-22: the new loop sits on paper, so dark labels */   /* 12-05: the Sound States film cover */
+.f-ssfilm{background:#ecebe7 center/cover no-repeat; border:1px solid var(--rule)} .f-ssfilm .tag{color:var(--ink); background:rgba(250,249,246,.88); padding:3px 8px; border-radius:3px}   /* 12-31: dark text sat on the dark hand */ .f-ssfilm .hint{color:var(--muted)}   /* 12-22: the new loop sits on paper, so dark labels */   /* 12-05: the Sound States film cover */
 .f-rd .hint{color:var(--muted); left:16px; right:auto; top:34px; bottom:auto}   /* under the label: the film's lower right is where the devices pass */
 @media (max-width:560px){ .f-rd .hint{display:none} }   /* 11-20: on a phone the second line ran into the laptop in the film */
 
@@ -160,7 +160,9 @@ figure.worn img{aspect-ratio:4/5; object-fit:cover; object-position:50% 35%}
 /* 12-05: the three cards share rows (line, title, text, link), so a title that wraps to two lines doesn't push its card down */
 .mu-song.open{margin:-14px; padding:14px; border-radius:4px; transition:background .2s; cursor:pointer}
 .mu-song b a, .mu-song a.mu-go{color:inherit; text-decoration:none} .mu-song a.mu-go{color:var(--mu-accent)}
-.mu-song{display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0; align-content:start}
+.mu-song{display:grid; grid-row:span 6; grid-template-rows:subgrid; row-gap:0; align-content:start}
+.mu-img{display:block; aspect-ratio:16/9; border:1px solid var(--rule); border-radius:4px; overflow:hidden; margin-bottom:18px; background:#fbfaf7}
+.mu-img img{width:100%; height:100%; object-fit:contain; display:block} .mu-img.ph img{object-fit:cover}
 .mu-song b{align-self:start} .mu-song .mu-go{align-self:end}
 .mu-song .mu-go{display:block; margin-top:16px; font-style:normal; font-size:13px; color:var(--mu-accent)}
 .mu-song.soon .mu-go{color:var(--muted)}
@@ -2930,9 +2932,14 @@ const COVER = {
       const CLIP = { ly: ['audio/home-ly.mp3', 'The class prototype, first 20 s'], gf: ['audio/home-gf.mp3', 'My humming, the first sketch'],
                      cover: ['audio/home-cover.mp3', 'Rough mix, the opening'], visor: ['audio/home-visor.mp3', 'The score, first 15 s'] };
       const strip = k => `<div class="mu-strip" data-src="${CLIP[k][0]}" data-peaks="${PEAKS[k]}"><button type="button" class="ms-btn" aria-pressed="false" aria-label="Play: ${CLIP[k][1]}">▶︎</button><canvas class="ms-wave" width="600" height="56" aria-hidden="true"></canvas><span class="ms-l">${CLIP[k][1]}</span></div>`;
+      /* 12-31 (user chose B): each card leads with its own picture. LY / GF use the hook and pitch-line walls until the user's
+         Ableton and Logic screenshots arrive; the cover = the studio night (group agreed 12-21); the visor = the solo re-cut's view. */
+      const IMG = {ly: ['figs/mu-wall-ly.svg', 'The five-note hook of Losing You'], gf: ['figs/mu-wall-gf.svg', 'The melody line of Where the Night Lingers'],
+                   cover: ['media/mu-cover-vocals-jl.jpg', 'Jacob Butler and London Stech singing in the studio'], visor: ['media/mu-visor2-pov.jpg', 'The night city seen through the visor']};
+      const pic = k => `<a class="mu-img${IMG[k][0].endsWith('.jpg') ? ' ph' : ''}" href="#mu-${k}"><img src="${IMG[k][0]}" alt="${IMG[k][1]}" loading="lazy"></a>`;
       const card = (k, name, kind, text) => { const open = secsOf('mu').some(([x]) => x === k);
-        return open ? `<div class="mu-song open" data-href="#mu-${k}">${strip(k)}<i></i><b><a href="#mu-${k}">${name}</a></b><span>${text}</span><a class="mu-go" href="#mu-${k}">${kind} →</a></div>`
-                    : `<div class="mu-song soon">${strip(k)}<i></i><b>${name}</b><span>${text}</span><em class="mu-go">Recording December 2026</em></div>`; };
+        return open ? `<div class="mu-song open" data-href="#mu-${k}">${pic(k)}${strip(k)}<i></i><b><a href="#mu-${k}">${name}</a></b><span>${text}</span><a class="mu-go" href="#mu-${k}">${kind} →</a></div>`
+                    : `<div class="mu-song soon">${pic(k)}${strip(k)}<i></i><b>${name}</b><span>${text}</span><em class="mu-go">Recording December 2026</em></div>`; };
       return `
       <div class="frame f-mu">
         <div class="mu-type">
