@@ -1044,7 +1044,7 @@ body.w-rd .intro2{display:block} body.w-rd .intro2 > *{margin:0 0 14px!important
 .sk-st b{display:block; margin-top:6px; font:400 clamp(19px,1.9vw,25px)/1.15 var(--display); letter-spacing:-.01em; color:var(--ink)}
 .sk-box{height:clamp(150px,16vw,220px); margin-top:12px; border-top:1px solid var(--rule); padding-top:12px; display:flex; align-items:center; justify-content:center}
 .sk-box svg{width:100%; height:80%} .sk-box img{max-width:100%; max-height:100%; display:block}
-.sk-ph{padding-top:0; border-top:0} .sk-ph img{width:100%; height:100%; object-fit:cover; border-radius:3px}
+.sk-ph{padding-top:0; border-top:0} .sk-ph img, .sk-vid{width:100%; height:100%; object-fit:cover; border-radius:3px; display:block; background:#e9e5dc}
 .sk-pulse{fill:none; stroke:var(--mu-accent); stroke-width:2.2; stroke-dasharray:1000; stroke-dashoffset:0; animation:skDraw 6s linear infinite}
 @keyframes skDraw{0%{stroke-dashoffset:1000} 70%,100%{stroke-dashoffset:0}}
 .sk-lanes{display:block; padding-top:6px}
@@ -1069,7 +1069,12 @@ body.w-rd .intro2{display:block} body.w-rd .intro2 > *{margin:0 0 14px!important
 .rk-ft{margin:16px 0 0; font:12.5px var(--mono); color:var(--muted); text-align:left}
 @media (max-width:760px){ .rk-row{grid-template-columns:1fr} .rk-ar{transform:rotate(90deg); height:44px} }
 
-/* 12-31 key-visual covers double as the films' posters */
+/* 12-31 key-visual covers double as the films' posters; on hover a large play mark shows they open a film */
+.frame[data-film]::after{content:''; position:absolute; left:50%; top:50%; width:78px; height:78px; margin:-39px 0 0 -39px; border-radius:50%; z-index:5; pointer-events:none;
+  background:rgba(29,28,25,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23fff'/%3E%3C/svg%3E") 54% 50%/30px no-repeat;
+  opacity:0; transform:scale(.9); transition:opacity .2s, transform .2s}
+@media (hover:hover){ .frame[data-film]:hover::after{opacity:1; transform:none} }
+.frame.playing::after{display:none}
 .cover.split .frame[data-film]{cursor:pointer}
 .frame[data-film]:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
 .kv-play{position:absolute; right:clamp(14px,1.8vw,24px); top:clamp(12px,1.5vw,20px); z-index:4; font:500 13px var(--mono); color:#fff; background:#1d1c19; border-radius:999px; padding:7px 14px; transition:background .2s}
@@ -2929,7 +2934,7 @@ const secsOf = id => PUBLIC ? allSecs(id).filter(([k]) => PROJECTS[id].ready.inc
 const projLink = (id, label) => secsOf(id).length ? `<a href="#${id}-${secsOf(id)[0][0]}">${label}</a>` : label;
 /* 12-31 Sound States cover: four steps, each drawn from the work itself. Pulse = 14 real beats from the 7:48 pm pop-up take
    (147B/takes/2026-12-07/real/take-1948-relax.json); bars = the four stem gains, calm → aroused (stemGainFor, as in the PDF index);
-   hand = the hat at the midterm; card = the web app's saved pen path for card A (7:57 pm). */
+   12-31 (user): steps 03 / 04 are short real loops (ss-hat-fingers 0.5–8.5 s; ss-plotter-top at 2×), so the cover also proves it works. */
 function ssKeyCover() {
   const lanes = `<div class="sk-ln"><span>Rhodes</span><div class="sk-tr"><i style="--calm:87%;--now:98%"></i></div></div><div class="sk-ln"><span>Bass</span><div class="sk-tr"><i style="--calm:34%;--now:96%"></i></div></div><div class="sk-ln"><span>Color</span><div class="sk-tr"><i style="--calm:25%;--now:95%"></i></div></div><div class="sk-ln"><span>Drums</span><div class="sk-tr"><i style="--calm:5%;--now:77%"></i></div></div>`;
   return `
@@ -2940,9 +2945,9 @@ function ssKeyCover() {
           <span class="sk-ar" aria-hidden="true">→</span>
           <div class="sk-st"><i>02</i><b>reshapes the music</b><div class="sk-box sk-lanes">${lanes}<span class="sk-leg">grey: calm · red: as your pulse rises</span></div><p>You choose the state; your heart rate turns four parts up or down within it.</p></div>
           <span class="sk-ar" aria-hidden="true">→</span>
-          <div class="sk-st"><i>03</i><b>a hand answers</b><div class="sk-box sk-ph"><img src="media/ss-proto-hat.jpg" alt="The 3D-printed hand on the hat, servos and wiring on top" loading="lazy"></div><p>Five fingers at your ear move with the parts and your heartbeat.</p></div>
+          <div class="sk-st"><i>03</i><b>a hand answers</b><div class="sk-box sk-ph"><video class="sk-vid" src="media/ss-key-hand.mp4" poster="media/ss-key-hand.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The hand on the hat, its fingers moving with the music"></video></div><p>Five fingers at your ear move with the parts and your heartbeat.</p></div>
           <span class="sk-ar" aria-hidden="true">→</span>
-          <div class="sk-st"><i>04</i><b>a pen keeps it</b><div class="sk-box"><img src="figs/ss-cover-card.svg" alt="A plotted card: wavy rings for the music inside, the heart line around them" loading="lazy"></div><p>One turn of the card is the whole song: your heart outside, the music inside.</p></div>
+          <div class="sk-st"><i>04</i><b>a pen keeps it</b><div class="sk-box sk-ph"><video class="sk-vid" src="media/ss-key-pen.mp4" poster="media/ss-key-pen.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The plotter drawing the heart line on a card, twice real speed"></video></div><p>The pen draws your heartbeat as you listen; when the song ends, it adds a ring for each part.</p></div>
         </div>
       </div>`;
 }
@@ -3050,6 +3055,7 @@ function home() {
       const name = first ? `<a href="#${id}-${first[0]}">${p.title}</a>` : p.title;
       return `<p class="also"><span>In progress</span><b>${name}</b> ${COVER[id].one} 2026–27.</p>`; }).join('')}`;
   wireStrips(app);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) app.querySelectorAll('.sk-vid').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
   app.querySelectorAll('.frame[data-film]').forEach(f => {   // 12-31: key-visual cover → the film, in place, with sound
     const play = () => {
       if (f.classList.contains('playing')) return;
