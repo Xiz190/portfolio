@@ -2988,9 +2988,9 @@ const COVER = {
                      cover: ['audio/home-cover.mp3', 'Rough mix, the opening'], visor: ['audio/home-visor.mp3', 'The score, first 15 s'] };
       const strip = k => `<div class="mu-strip" data-src="${CLIP[k][0]}" data-peaks="${PEAKS[k]}"><button type="button" class="ms-btn" aria-pressed="false" aria-label="Play: ${CLIP[k][1]}">▶︎</button><canvas class="ms-wave" width="600" height="56" aria-hidden="true"></canvas><span class="ms-l">${CLIP[k][1]}</span></div>`;
       /* 12-31 (user chose B): each card leads with its own picture. LY / GF use the hook and pitch-line walls until the user's
-         Ableton and Logic screenshots arrive; the cover = the studio night (group agreed 12-21); the visor = the solo re-cut's view. */
+         Ableton and Logic screenshots arrive; the cover = the control room on the recording night (user's own photo, 12-31); the visor = the solo re-cut's view. */
       const IMG = {ly: ['figs/mu-wall-ly.svg', 'The five-note hook of Losing You'], gf: ['figs/mu-wall-gf.svg', 'The melody line of Where the Night Lingers'],
-                   cover: ['media/mu-cover-vocals-jl.jpg', 'Jacob Butler and London Stech singing in the studio'], visor: ['media/mu-visor2-pov.jpg', 'The night city seen through the visor']};
+                   cover: ['media/mu-cover-control-room.jpg', 'The studio control room on the recording night: the Nord piano, the console, our Ableton session on the screen, the live room through the window'], visor: ['media/mu-visor2-pov.jpg', 'The night city seen through the visor']};
       const pic = k => `<a class="mu-img${IMG[k][0].endsWith('.jpg') ? ' ph' : ''}" href="#mu-${k}"><img src="${IMG[k][0]}" alt="${IMG[k][1]}" loading="lazy"></a>`;
       const card = (k, name, kind, text) => { const open = secsOf('mu').some(([x]) => x === k);
         return open ? `<div class="mu-song open" data-href="#mu-${k}">${pic(k)}${strip(k)}<i></i><b><a href="#mu-${k}">${name}</a></b><span>${text}</span><a class="mu-go" href="#mu-${k}">${kind} →</a></div>`
