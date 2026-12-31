@@ -942,6 +942,7 @@ body.w-mu .slot, body.w-mu .grid2 .slot, body.w-mu .ptl .media .slot{aspect-rati
 .panel h2.mu-h2b{margin-top:64px}
 body.w-mu .ptl .what p + p{margin-top:8px!important}
 .mu-meta{font-size:13px; color:var(--w-muted); margin:0 0 12px!important}
+.clip-top{margin:14px 0 18px}
 .coming{font-size:13.5px; color:var(--w-muted); border-top:1px dashed var(--w-rule); padding-top:10px; margin:18px 0 0!important}
 .coming b{color:var(--w-ink); font-weight:500; margin-right:8px}
 .mu-fig{margin:22px 0 10px}
@@ -1948,11 +1949,6 @@ const PROJECTS = {
         <div class="ss-public">
           <h2>In use</h2>
           <p class="lead">About 20 to 25 people tried it, at the final critique and at a pop-up on Dec 7. Each chose a state, rested a fingertip on the sensor and listened while the hand moved and the pen drew.</p>
-          <div class="ss-pair ss-trio">
-            <figure><img src="media/ss-popup-1.jpg" width="1280" height="720" alt="A listener at the pop-up, the hat and plotter in front of them, the laptop to the side" loading="lazy"><figcaption><b>The pop-up, 7:48 pm</b> · a listener, shown with permission</figcaption></figure>
-            <figure><img src="media/ss-popup-3.jpg" width="1280" height="720" alt="A second listener at the pop-up with a fingertip on the heart sensor, the hat on its stand and the laptop in front of them" loading="lazy"><figcaption><b>The pop-up, 7:57 pm</b> · a listener, shown with permission</figcaption></figure>
-            <figure><img src="media/ss-paper-pair.jpg" width="1280" height="720" alt="Two plotted cards side by side, on white and on yellow paper: wavy rings for the music and an outer heart line" loading="lazy"><figcaption><b>On paper</b> · two of the cards, plotted in ink</figcaption></figure>
-          </div>
           <h3 class="sub-h">Three steps, filmed</h3>
           <p>In each clip the machine is on the left and the web app on the right at the same moment, so one can be checked against the other. In Listen and Answer the screen is the laptop's own recording, lined up with the camera by sound.</p>
         <div class="ss-steps">
@@ -1970,6 +1966,12 @@ const PROJECTS = {
               <p>A pen writes the visit down. One turn of the card is the whole song: the heart line goes round while you listen, and when the music ends the pen adds one ring for each voice.</p>
               <video class="filmvid wide" controls playsinline preload="metadata" poster="media/ss-step-record.jpg" src="media/ss-step-record.mp4" width="1440" height="540" aria-label="The plotter's pen and the web app's card, cut from the same frame"></video>
               <figcaption><b>Dec 8 · one frame, cut in two.</b> Pen and screen, replaying a pop-up heartbeat (Dec 7, 7:48 pm). 2× speed.</figcaption></div>
+          </div>
+          <h3 class="sub-h">At the pop-up</h3>   <!-- 12-31: photos moved below the films, so "Watch" from the PDF lands on video first -->
+          <div class="ss-pair ss-trio">
+            <figure><img src="media/ss-popup-1.jpg" width="1280" height="720" alt="A listener at the pop-up, the hat and plotter in front of them, the laptop to the side" loading="lazy"><figcaption><b>The pop-up, 7:48 pm</b> · a listener, shown with permission</figcaption></figure>
+            <figure><img src="media/ss-popup-3.jpg" width="1280" height="720" alt="A second listener at the pop-up with a fingertip on the heart sensor, the hat on its stand and the laptop in front of them" loading="lazy"><figcaption><b>The pop-up, 7:57 pm</b> · a listener, shown with permission</figcaption></figure>
+            <figure><img src="media/ss-paper-pair.jpg" width="1280" height="720" alt="Two plotted cards side by side, on white and on yellow paper: wavy rings for the music and an outer heart line" loading="lazy"><figcaption><b>On paper</b> · two of the cards, plotted in ink</figcaption></figure>
           </div>
           <h3 class="sub-h">What I saw</h3>
           <div class="ss-saw">
@@ -2424,7 +2426,8 @@ function stemGainFor(curve, a) {
         <h2>Losing You</h2>
         <p class="mu-meta">Original song · from piano sketch to Ableton arrangement</p>
         <p class="take">One five-note hook, from a phone sketch to my own arrangement.</p>
-        <p class="lead">An electronic song in English: my melody, lyrics and lead vocal. The hook, B–D–E–A–F♯, runs through every version below. My rebuild isn't mixed yet; a rough mix will go up here once it's ready.</p>
+        <p class="lead">An electronic song in English: my melody, lyrics and lead vocal. The hook, B–D–E–A–F♯, runs through every version below. First, my rough mix from December 2026.</p>
+        <div class="clip clip-top" data-clip="audio/mu-ly-roughmix-2026-12-11.mp3" data-title="Losing You"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Rough mix, Dec 11, 2026 · still in production</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">3:38</span></div>
         <p><em class="draft">[What it's about: two or three sentences, and why it leans toward the mood of Alan Walker's Faded.]</em></p>
         <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="629" src="figs/mu-hook-four-versions.svg" alt="Piano-roll strips for four versions of Losing You; in each, the five hook notes B, D, E, A and F sharp are drawn in red on the same pitch scale" loading="lazy"></div>
           <figcaption><b>The same hook in four versions, October 2025 to November 2026.</b> Red: the hook; grey: everything else in the same eight beats.</figcaption></figure>
@@ -2500,13 +2503,14 @@ function stemGainFor(curve, a) {
         <details class="more"><summary>How I measured it</summary>
           <p>The stem is split along the MIDI of the three synth parts; whatever none of them explains counts as "everything else". In the gaps, the leftover sound rises and falls with the drums (correlation 0.61) and the percussion (0.51). For comparison, the guitar stem of a jazz track from the same tool is almost silent in its gaps, 68 dB down.</p>
         </details>
-        <p class="coming"><b>Coming</b>Arrangement maps of both originals, drawn from the exported stems · the Ableton and Logic sessions · this chart for the Chinese-style piece</p>`,
+        `,   /* 12-31: "Coming" line removed (arrangement maps are in the PDFs; rough mixes are now at the top of both pages) */
       gf: () => `
         <h2>Where the Night Lingers <span lang="zh">长街未央</span></h2>
         <p class="mu-meta">Original instrumental · in progress, in Logic Pro</p>
         <p class="lead">A guofeng (国风) piece: contemporary music in a traditional Chinese style, with the bamboo flute in the lead. The melody started as my own humming. I'm aiming for the sound of wuxia game and film scores like <i>Chinese Paladin</i> and <i>JX3</i>.</p>
+        <div class="clip clip-top" data-clip="audio/mu-gf-roughmix-2026-12-11.mp3" data-title="Where the Night Lingers"><button class="mx-play" type="button" aria-pressed="false">Play</button><span class="clip-l">Rough mix, Dec 11, 2026 · built in Logic · still in production</span><span class="clip-bar" aria-hidden="true"><i></i></span><span class="clip-t">2:56</span></div>
         <p><span lang="zh">长街向晚，繁华未央。</span><br><i>Dusk settles over the long street, and still the city glows.</i></p>
-        <p>The clips below are my own recordings and Suno's drafts from along the way, not the finished piece. My version is being built in Logic; a rough mix will go up at the top of this page once it's ready.</p>
+        <p>The clips further down are my own recordings and Suno's drafts from along the way. My own version, built in Logic, is the rough mix above.</p>
         <figure class="mu-fig"><div class="nfig-scroll"><img width="1200" height="360" src="figs/mu-gf-source-chain.svg" alt="Where the Chinese-style piece came from: my humming, my voice and my piano, the Suno drafts made from them, and the Logic project that joins them" loading="lazy"></div>
           <figcaption><b>Where the Chinese-style piece came from.</b> Red: my material. Open circles: Suno drafts made from my uploads; dates come from the files. Solid lines can be seen in the files or on Suno's pages; the dashed one is my account, still to be checked against the final mix.</figcaption></figure>
         <ol class="ptl">
